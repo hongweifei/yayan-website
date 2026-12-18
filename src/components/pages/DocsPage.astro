@@ -33,8 +33,8 @@ let prev: any = null;
 let next: any = null;
 if (isSpec) {
   const index = spec.findIndex((item) => item.slug === chapter.slug);
-  prev = index > 0 ? { title: `${spec[index - 1].number}. ${spec[index - 1].title}`, href: `/docs/${spec[index - 1].slug}/` } : null;
-  next = index < spec.length - 1 ? { title: `${spec[index + 1].number}. ${spec[index + 1].title}`, href: `/docs/${spec[index + 1].slug}/` } : null;
+  prev = index > 0 ? { title: `${spec[index - 1].number}. ${spec[index - 1].title}`, href: L(`docs/${spec[index - 1].slug}/`) } : null;
+  next = index < spec.length - 1 ? { title: `${spec[index + 1].number}. ${spec[index + 1].title}`, href: L(`docs/${spec[index + 1].slug}/`) } : null;
 } else {
   const index = guides.findIndex((item) => item.slug === guide.slug);
   prev = index > 0 ? { title: guides[index - 1].title, href: L(`docs/${guides[index - 1].slug}/`) } : null;
@@ -46,9 +46,9 @@ const editHref = isSpec
   : `https://github.com/hongweifei/yayan`;
 const toc = doc.toc || [];
 const specAlternates = {
-  zh: `/docs/${chapter?.slug || ''}/`,
-  en: '/en/docs/',
-  ja: '/ja/docs/',
+  zh: localizePath('zh', `docs/${chapter?.slug || ''}/`),
+  en: localizePath('en', 'docs/'),
+  ja: localizePath('ja', 'docs/'),
 };
 ---
 

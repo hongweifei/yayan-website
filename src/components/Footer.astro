@@ -1,5 +1,5 @@
 ---
-import { SITE, localizePath } from '../data/site';
+import { SITE, localizePath, rssPath } from '../data/site';
 import type { Lang } from '../data/site';
 import { getCommon } from '../i18n';
 import Icon from './Icon.astro';
@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const c = getCommon(lang);
 const L = (path: string) => localizePath(lang, path);
-const rssHref = lang === 'zh' ? '/rss.xml' : `/${lang}/rss.xml`;
+const rssHref = rssPath(lang);
 ---
 
 <footer class="site-footer">

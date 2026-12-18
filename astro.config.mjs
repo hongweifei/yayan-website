@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://yayan.dev',
+  site: 'https://hongweifei.github.io',
+  base: '/yayan-website',
   trailingSlash: 'always',
   build: {
     format: 'directory',

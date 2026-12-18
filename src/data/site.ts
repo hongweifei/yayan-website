@@ -11,7 +11,9 @@ export const LANG_META: Record<Lang, { label: string; short: string; htmlLang: s
 export const SITE = {
   name: '雅言',
   latin: 'YAYAN',
-  url: 'https://yayan.dev',
+  origin: 'https://hongweifei.github.io',
+  base: '/yayan-website',
+  url: 'https://hongweifei.github.io/yayan-website',
   version: '0.50',
   devVersion: '0.51',
   releaseDate: '2026-12-16',
@@ -70,9 +72,9 @@ export const DOWNLOADS = {
     version: '0.51',
     channel: 'dev',
     file: 'yayan-0.51-dev-windows-x86_64.zip',
-    url: '/downloads/yayan-0.51-dev-windows-x86_64.zip',
+    url: `${SITE.base}/downloads/yayan-0.51-dev-windows-x86_64.zip`,
     sha256: '41c14deceabb5bade4d8510cdb60b10fd7c99935b2248147f18cbec8d454f3d7',
-    shaUrl: '/downloads/yayan-0.51-dev-windows-x86_64.zip.sha256',
+    shaUrl: `${SITE.base}/downloads/yayan-0.51-dev-windows-x86_64.zip.sha256`,
     size: '1.13 MB',
     sizeBytes: 1185681,
   },
@@ -95,16 +97,27 @@ export function normalizeLang(value: string | undefined | null): Lang {
   return value === 'en' || value === 'ja' ? value : 'zh';
 }
 
+/** 给站点内以 `/` 开头的公共资源路径加上部署子路径。 */
+export function assetPath(path: string): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  return clean.startsWith(`${SITE.base}/`) ? clean : `${SITE.base}${clean}`;
+}
+
+export function rssPath(lang: Lang, section?: 'news' | 'blog'): string {
+  const prefix = lang === 'zh' ? '' : `${lang}/`;
+  return `${SITE.base}/${prefix}${section ? `${section}/` : ''}rss.xml`;
+}
+
 export function localizePath(lang: Lang, path: string): string {
   const [rawPath, ...hashParts] = path.split('#');
   const clean = rawPath.replace(/^\/+|\/+$/g, '');
   const hash = hashParts.length ? `#${hashParts.join('#')}` : '';
   // 语言规范只有中文权威版本，三种语言的文档统一链接到中文规范页。
   if (clean.startsWith('docs/spec-')) {
-    return `/${clean}/${hash}`;
+    return `${SITE.base}/${clean}/${hash}`;
   }
   const base = clean ? `/${clean}/` : '/';
-  return `${lang === 'zh' ? base : `/${lang}${base}`}${hash}`;
+  return `${SITE.base}${lang === 'zh' ? base : `/${lang}${base}`}${hash}`;
 }
 
 export function stripLocale(pathname: string): { lang: Lang; rest: string } {

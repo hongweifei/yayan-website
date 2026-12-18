@@ -9,7 +9,7 @@ import '../styles/home.css';
 import '../styles/content.css';
 import '../styles/playground.css';
 
-import { SITE, LANGS, LANG_META, localizePath } from '../data/site';
+import { SITE, LANGS, LANG_META, localizePath, rssPath } from '../data/site';
 import type { Lang } from '../data/site';
 import { getCommon } from '../i18n';
 import Header from '../components/Header.astro';
@@ -45,16 +45,16 @@ const {
 } = Astro.props;
 
 const c = getCommon(lang);
-const siteUrl = SITE.url.replace(/\/$/, '');
+const siteOrigin = SITE.origin;
 const canonicalPath = localizePath(lang, currentPath);
-const canonical = `${siteUrl}${canonicalPath}`;
-const ogImage = `${siteUrl}/og-image.png`;
-const rssHref = lang === 'zh' ? '/rss.xml' : `/${lang}/rss.xml`;
+const canonical = `${siteOrigin}${canonicalPath}`;
+const ogImage = `${siteOrigin}${SITE.base}/og-image.png`;
+const rssHref = rssPath(lang);
 const fullTitle = title.includes('雅言') || title.includes('Yayan') ? title : `${title} — ${lang === 'en' ? 'Yayan' : lang === 'ja' ? '雅言' : '雅言'}`;
 const alternates: Record<Lang, string> = {
-  zh: `${siteUrl}${alternatePaths.zh ?? localizePath('zh', currentPath)}`,
-  en: `${siteUrl}${alternatePaths.en ?? localizePath('en', currentPath)}`,
-  ja: `${siteUrl}${alternatePaths.ja ?? localizePath('ja', currentPath)}`,
+  zh: `${siteOrigin}${alternatePaths.zh ?? localizePath('zh', currentPath)}`,
+  en: `${siteOrigin}${alternatePaths.en ?? localizePath('en', currentPath)}`,
+  ja: `${siteOrigin}${alternatePaths.ja ?? localizePath('ja', currentPath)}`,
 };
 ---
 
@@ -87,10 +87,10 @@ const alternates: Record<Lang, string> = {
     {!noindex && <meta name="robots" content="index, follow" />}
     <link rel="canonical" href={canonical} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href={`${SITE.base}/favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${SITE.base}/favicon-32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${SITE.base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${SITE.base}/site.webmanifest`} />
 
     {LANGS.map((code) => (
       <link rel="alternate" hreflang={code === 'zh' ? 'zh-CN' : code} href={alternates[code]} />

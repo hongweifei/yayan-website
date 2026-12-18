@@ -1,4 +1,5 @@
 // 全站搜索：基于构建期生成的 Pagefind 索引，支持多语言与键盘操作。
+import { SITE } from '../data/site';
 
 interface PagefindResultData {
   url: string;
@@ -72,7 +73,7 @@ async function loadPagefind(): Promise<any> {
   if (pagefindPromise) return pagefindPromise;
   pagefindPromise = (async () => {
     try {
-      const moduleUrl = '/pagefind/pagefind.js';
+      const moduleUrl = `${SITE.base}/pagefind/pagefind.js`;
       const module = await import(/* @vite-ignore */ moduleUrl);
       pagefind = module;
       if (typeof module.options === 'function') await module.options();
@@ -155,8 +156,11 @@ async function performSearch(rawQuery: string) {
     results = filtered.slice(0, 12).map((item) => {
       const section = sectionFromUrl(item.url);
       const rawExcerpt = item.excerpt || (item.content ? escapeHtml(item.content.slice(0, 160)) : '');
+      const basePrefixed = item.url.startsWith(`${SITE.base}/`) || item.url === SITE.base
+        ? item.url
+        : `${SITE.base}${item.url.startsWith('/') ? item.url : `/${item.url}`}`;
       return {
-        url: item.url,
+        url: basePrefixed,
         title: item.meta?.title || item.url,
         excerpt: rawExcerpt,
         section: `${section.label} · ${labels[currentLang === 'zh' ? 'home' : 'home'] ? '' : ''}`.trim(),

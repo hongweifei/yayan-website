@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const BASE = process.env.BASE_URL || 'http://127.0.0.1:4322';
+const BASE = (process.env.BASE_URL || 'http://127.0.0.1:4323/yayan-website').replace(/\/+$/, '');
 const executablePath = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const routes = [
   '/', '/en/', '/ja/',
@@ -81,7 +81,7 @@ for (const route of ['/', '/download/', '/learn/', '/playground/', '/docs/', '/a
   const { context, page } = await newPage();
   await page.goto(`${BASE}/about/`, { waitUntil: 'networkidle' });
   await page.click('.lang-switch [data-dropdown-toggle]');
-  await page.click('.lang-switch .dropdown-panel a[href="/en/about/"]');
+  await page.click('.lang-switch .dropdown-panel a[href$="/en/about/"]');
   await page.waitForLoadState('networkidle');
   if (!page.url().includes('/en/about/')) failures.push('语言切换未跳转到 /en/about/');
   const lang = await page.evaluate(() => document.documentElement.lang);

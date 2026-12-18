@@ -119,6 +119,11 @@ function renderMarkdown(source, { linkRefs = false } = {}) {
   if (linkRefs) html = linkSpecReferences(html);
   // 规范只有中文权威版本；其他语言的文档链接一律回到中文规范页。
   html = html.replaceAll('/en/docs/spec-', '/docs/spec-').replaceAll('/ja/docs/spec-', '/docs/spec-');
+  // 站点部署在 GitHub Pages 项目子路径下，正文中的站内链接统一补上基础路径。
+  html = html.replace(/(href|src)="(\/(?!\/)[^"]*)"/g, (match, attr, url) => {
+    if (url === '/yayan-website' || url.startsWith('/yayan-website/')) return match;
+    return `${attr}="/yayan-website${url}"`;
+  });
   return { html, headings: env.headings };
 }
 

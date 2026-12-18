@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../data/site';
+import { localizePath } from '../data/site';
 import { getCommon } from '../i18n';
 import Icon from './Icon.astro';
 
@@ -9,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = getCommon(lang);
-const home = lang === 'zh' ? '/' : `/${lang}/`;
+const href = (path: string) => localizePath(lang, path);
 ---
 
 <dialog class="search-dialog" id="search-dialog" data-search-dialog data-lang={lang} aria-label={c.search.title}>
@@ -41,23 +42,23 @@ const home = lang === 'zh' ? '/' : `/${lang}/`;
       <div class="search-suggestions">
         <p class="search-section-label">{c.search.suggestions}</p>
         <div class="search-suggestion-grid">
-          <a class="search-suggestion" href={`${home}docs/`} data-search-suggestion>
+          <a class="search-suggestion" href={href('docs/')} data-search-suggestion>
             <span class="search-suggestion-icon"><Icon name="book-open" size={17} /></span>
             <span class="search-suggestion-text"><strong>{c.search.suggestionDocs}</strong><small>{c.docGroups.gettingStarted || ''}</small></span>
           </a>
-          <a class="search-suggestion" href={`${home}playground/`} data-search-suggestion>
+          <a class="search-suggestion" href={href('playground/')} data-search-suggestion>
             <span class="search-suggestion-icon"><Icon name="flask-conical" size={17} /></span>
             <span class="search-suggestion-text"><strong>{c.search.suggestionPlayground}</strong><small>{c.search.placeholder}</small></span>
           </a>
-          <a class="search-suggestion" href={`${home}learn/`} data-search-suggestion>
+          <a class="search-suggestion" href={href('learn/')} data-search-suggestion>
             <span class="search-suggestion-icon"><Icon name="graduation-cap" size={17} /></span>
             <span class="search-suggestion-text"><strong>{c.search.suggestionLearn}</strong><small>{c.docGroups.gettingStarted || ''}</small></span>
           </a>
-          <a class="search-suggestion" href={`${home}download/`} data-search-suggestion>
+          <a class="search-suggestion" href={href('download/')} data-search-suggestion>
             <span class="search-suggestion-icon"><Icon name="download" size={17} /></span>
-            <span class="search-suggestion-text"><strong>{c.search.suggestionDownload}</strong><small>v0.50</small></span>
+            <span class="search-suggestion-text"><strong>{c.search.suggestionDownload}</strong><small>v0.51</small></span>
           </a>
-          <a class="search-suggestion" href={`${home}blog/`} data-search-suggestion>
+          <a class="search-suggestion" href={href('blog/')} data-search-suggestion>
             <span class="search-suggestion-icon"><Icon name="pen-line" size={17} /></span>
             <span class="search-suggestion-text"><strong>{c.search.suggestionBlog}</strong><small>{c.common.allArticles}</small></span>
           </a>

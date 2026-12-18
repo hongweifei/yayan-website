@@ -36,6 +36,15 @@ BASE_URL=http://127.0.0.1:4323 npm run verify
 
 `tests/verify.mjs` 检查三语路由、页面标题与主标题、控制台错误、桌面与移动端横向溢出、主题切换、语言切换、搜索、实验场运行、RSS、robots 与 sitemap，并输出各页面截图到 `.cache/shots`。
 
+## 上线
+
+站点由 GitHub Actions 自动构建并部署到 GitHub Pages：
+
+- 仓库：<https://github.com/hongweifei/yayan-website>
+- 访问地址：<https://hongweifei.github.io/yayan-website/>
+- 推送 `main` 分支后，`.github/workflows/deploy.yml` 会安装依赖、执行 `npm run build`，并发布 `dist/` 到 Pages。
+- 站点部署在项目子路径 `/yayan-website` 下；`src/data/site.ts` 的 `SITE.origin`、`SITE.base`、`astro.config.mjs` 的 `site`/`base` 以及 `scripts/postbuild.mjs` 的基础路径保持一致。改为独立自定义域名时，把 `base` 调整为根路径并同步这三处。
+
 ## 结构
 
 - `src/pages/[...slug].astro`：全部静态路由，按页面类型分发。

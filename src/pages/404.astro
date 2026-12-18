@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { getCommon } from '../i18n';
+import { localizePath } from '../data/site';
 
 const lang = 'zh';
 const c = getCommon(lang);
 ---
 
-<Base lang={lang} title={`404 — ${c.common.notFoundTitle} — 雅言`} description={c.common.notFoundDesc} currentPath="/404/" section="404" alternatePaths={{ zh: '/', en: '/en/', ja: '/ja/' }} noindex pagefind={false}>
+<Base lang={lang} title={`404 — ${c.common.notFoundTitle} — 雅言`} description={c.common.notFoundDesc} currentPath="/404/" section="404" alternatePaths={{ zh: localizePath('zh', '/'), en: localizePath('en', '/'), ja: localizePath('ja', '/') }} noindex pagefind={false}>
   <section class="not-found">
     <div class="container-narrow not-found-inner">
       <div class="not-found-code" aria-hidden="true">四〇四</div>
@@ -15,8 +16,8 @@ const c = getCommon(lang);
       <h1 class="page-hero-title">{c.common.notFoundTitle}</h1>
       <p class="page-hero-desc">{c.common.notFoundDesc}</p>
       <div class="not-found-actions">
-        <a class="btn btn-primary btn-lg" href="/"><Icon name="house" size={16} /> {c.common.backHome}</a>
-        <a class="btn btn-secondary btn-lg" href="/docs/"><Icon name="book-open" size={16} /> {c.common.browseDocs}</a>
+        <a class="btn btn-primary btn-lg" href={localizePath(lang, '/')}><Icon name="house" size={16} /> {c.common.backHome}</a>
+        <a class="btn btn-secondary btn-lg" href={localizePath(lang, 'docs/')}><Icon name="book-open" size={16} /> {c.common.browseDocs}</a>
       </div>
     </div>
   </section>

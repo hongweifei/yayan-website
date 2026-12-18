@@ -48,7 +48,7 @@ const groups = ['getting-started', 'language', 'tooling', 'internals', 'referenc
     <ul class="docs-sidebar-spec">
       {spec.map((chapter: any) => (
         <li>
-          <a class:list={['docs-sidebar-link docs-sidebar-spec-link', { 'is-active': current === chapter.slug }]} href={`/docs/${chapter.slug}/`} aria-current={current === chapter.slug ? 'page' : undefined}>
+          <a class:list={['docs-sidebar-link docs-sidebar-spec-link', { 'is-active': current === chapter.slug }]} href={L(`docs/${chapter.slug}/`)} aria-current={current === chapter.slug ? 'page' : undefined}>
             <span class="docs-sidebar-num">{chapter.number}</span>
             <span>{chapter.title}</span>
           </a>

@@ -26,7 +26,7 @@ const prev = index > 0 ? posts[index - 1] : null;
 const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
 const related = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
 const canonicalPath = `/${kind}/${post.slug}/`;
-const canonicalUrl = `${SITE.url}${L(canonicalPath)}`;
+const canonicalUrl = `${SITE.origin}${L(canonicalPath)}`;
 const toc = post.toc || [];
 const jsonLd = {
   '@context': 'https://schema.org',

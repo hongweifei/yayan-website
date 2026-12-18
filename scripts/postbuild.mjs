@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import content from '../src/generated/content.json' with { type: 'json' };
 
-const SITE = 'https://yayan.dev';
+const ORIGIN = 'https://hongweifei.github.io';
+const BASE_PATH = '/yayan-website';
+const SITE = `${ORIGIN}${BASE_PATH}`;
 const dist = 'dist';
 const langs = ['zh', 'en', 'ja'];
 
@@ -20,11 +22,11 @@ function rfc822(date) {
   return new Date(`${date}T00:00:00+08:00`).toUTCString();
 }
 
-function feedXml(items, { title, description, link, lang }) {
+function feedXml(items, { title, description, link, self, lang }) {
   const itemsXml = items.map((item) => `    <item>
       <title>${escapeXml(item.title)}</title>
-      <link>${SITE}${item.url}</link>
-      <guid isPermaLink="true">${SITE}${item.url}</guid>
+      <link>${ORIGIN}${BASE_PATH}${item.url}</link>
+      <guid isPermaLink="true">${ORIGIN}${BASE_PATH}${item.url}</guid>
       <pubDate>${rfc822(item.date)}</pubDate>
       <description>${escapeXml(item.summary)}</description>
       <category>${escapeXml(item.category)}</category>
@@ -33,11 +35,11 @@ function feedXml(items, { title, description, link, lang }) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(title)}</title>
-    <link>${SITE}${link}</link>
+    <link>${ORIGIN}${link}</link>
     <description>${escapeXml(description)}</description>
     <language>${lang === 'zh' ? 'zh-CN' : lang}</language>
     <lastBuildDate>${rfc822(items[0]?.date || '2026-12-18')}</lastBuildDate>
-    <atom:link href="${SITE}${link}" rel="self" type="application/rss+xml" />
+    <atom:link href="${ORIGIN}${self}" rel="self" type="application/rss+xml" />
 ${itemsXml}
   </channel>
 </rss>
@@ -67,9 +69,12 @@ for (const lang of langs) {
   const news = content.news[lang] || [];
   const blog = content.blog[lang] || [];
   const all = [...news, ...blog].sort((a, b) => (a.date < b.date ? 1 : -1));
-  writeFeed(`${prefix}rss.xml`, feedXml(all, { title: langFeeds.all, description: feedDescriptions[lang], link: `/${prefix}`, lang }));
-  writeFeed(`${prefix}news/rss.xml`, feedXml(news, { title: langFeeds.news, description: feedDescriptions[lang], link: `/${prefix}news/`, lang }));
-  writeFeed(`${prefix}blog/rss.xml`, feedXml(blog, { title: langFeeds.blog, description: feedDescriptions[lang], link: `/${prefix}blog/`, lang }));
+  const writeSection = (file, items, title, link) => {
+    writeFeed(file, feedXml(items, { title, description: feedDescriptions[lang], link, self: `${BASE_PATH}/${file}`, lang }));
+  };
+  writeSection(`${prefix}rss.xml`, all, langFeeds.all, `${BASE_PATH}/${prefix}`);
+  writeSection(`${prefix}news/rss.xml`, news, langFeeds.news, `${BASE_PATH}/${prefix}news/`);
+  writeSection(`${prefix}blog/rss.xml`, blog, langFeeds.blog, `${BASE_PATH}/${prefix}blog/`);
 }
 writeFeed('feed.xml', fs.readFileSync(path.join(dist, 'rss.xml'), 'utf8'));
 

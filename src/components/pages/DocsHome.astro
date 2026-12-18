@@ -88,7 +88,7 @@ const groups = ['getting-started', 'language', 'tooling', 'internals', 'referenc
         </div>
         <div class="spec-chapter-grid">
           {spec.map((chapter) => (
-            <a class="spec-chapter-card reveal" href={`/docs/${chapter.slug}/`}>
+            <a class="spec-chapter-card reveal" href={L(`docs/${chapter.slug}/`)}>
               <span class="spec-chapter-num">{String(chapter.number).padStart(2, '0')}</span>
               <span class="spec-chapter-body">
                 <strong>{chapter.title}</strong>
