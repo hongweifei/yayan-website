@@ -61,6 +61,15 @@ for (const route of ['/', '/download/', '/learn/', '/playground/', '/docs/', '/a
   await context.close();
 }
 
+// FAQ 展开项必须有答案文本
+for (const route of ['/download/', '/learn/', '/sponsors/']) {
+  const { context, page } = await newPage();
+  await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+  const answer = await page.locator('.faq-item[open] p').first().innerText();
+  if (answer.trim().length < 10) failures.push(`${route}: FAQ 展开项答案为空`);
+  await context.close();
+}
+
 // 主题切换与持久化
 {
   const { context, page } = await newPage();

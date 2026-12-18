@@ -106,7 +106,7 @@ const tierHref = (tier: any) => tier.name.includes('企业') || tier.name.includ
         {p.faq.items.map((item: any, index: number) => (
           <details class="faq-item" open={index === 0}>
             <summary>{item.q} <Icon name="plus" size={16} /></summary>
-            <p>{item.a}</p>
+            <p>{item.desc}</p>
           </details>
         ))}
       </div>
