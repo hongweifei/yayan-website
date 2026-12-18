@@ -3,7 +3,7 @@
     "siteName": "Yayan",
     "latin": "YAYAN",
     "tagline": "The most natural, most native, most AI-native Chinese programming language",
-    "description": "Yayan is a general-purpose programming language written in the prose style of natural language. Define functions, describe state, and express logic in complete Chinese sentences, and compile directly to native executables."
+    "description": "Yayan is a general-purpose programming language written in the prose style of natural language. Punctuation follows national standards, grammar follows Chinese usage, and natural language is a native tongue for both people and AI. Definitions, states, and logic are written as complete Chinese sentences and compiled directly into native executables."
   },
   "nav": {
     "home": "Home",
