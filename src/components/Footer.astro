@@ -74,9 +74,12 @@ const rssHref = rssPath(lang);
         <h3 class="footer-col-title">{c.footer.groups.connect}</h3>
         <p class="footer-connect-text">{c.footer.connectText}</p>
         <a class="footer-rss" href={rssHref}>
-          <Icon name="rss" size={15} />
-          <span>{c.footer.rssLabel}</span>
-          <span class="footer-rss-path">{rssHref}</span>
+          <span class="footer-rss-icon"><Icon name="rss" size={15} /></span>
+          <span class="footer-rss-text">
+            <span class="footer-rss-label">{c.footer.rssLabel}</span>
+            <span class="footer-rss-path">{rssHref}</span>
+          </span>
+          <Icon name="arrow-up-right" size={14} class="footer-rss-arrow" />
         </a>
       </div>
     </div>
