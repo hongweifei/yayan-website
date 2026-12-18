@@ -8,7 +8,7 @@ updated: 2026-12-16
 
 # Multi-Language Frontends
 
-Yayan 0.51 development build ships three source frontends: Chinese, English, and Japanese. They differ in keywords, punctuation, and word order, but all three produce the same canonical token stream and AST, share one symbol table, one type checker, and one native backend. A function written in one language follows the same typing and runtime semantics as the same function written in another.
+Yayan 0.51 ships three source frontends: Chinese, English, and Japanese. They differ in keywords, punctuation, and word order, but all three produce the same canonical token stream and AST, share one symbol table, one type checker, and one native backend. A function written in one language follows the same typing and runtime semantics as the same function written in another.
 
 ## How the source language is chosen
 

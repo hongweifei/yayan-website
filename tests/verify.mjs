@@ -16,7 +16,7 @@ const routes = [
   '/docs/spec-08/', '/docs/spec-13/',
   '/news/', '/en/news/', '/ja/news/',
   '/news/release-0-50/', '/en/news/release-0-50/', '/ja/news/release-0-50/',
-  '/news/roadmap-0-51/', '/blog/', '/blog/why-ai-native/',
+  '/news/release-0-51/', '/blog/', '/blog/why-ai-native/',
   '/community/', '/communicate/', '/team/', '/jobs/', '/sponsors/',
 ];
 
@@ -152,7 +152,7 @@ const shots = [
   ['/docs/', 'docs', 1440, 960, 'light'],
   ['/docs/spec-08/', 'spec', 1440, 960, 'light'],
   ['/news/', 'news', 1440, 960, 'light'],
-  ['/news/roadmap-0-51/', 'roadmap', 1440, 960, 'light'],
+  ['/news/release-0-51/', 'roadmap', 1440, 960, 'light'],
   ['/blog/', 'blog', 1440, 960, 'light'],
   ['/blog/why-ai-native/', 'blog-article', 1440, 960, 'light'],
   ['/community/', 'community', 1440, 960, 'light'],

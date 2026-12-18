@@ -1,6 +1,6 @@
 ---
 title: "Command-Line Reference"
-description: "Complete reference for Yayan 0.51 development build commands, options, English aliases, targets, output paths, JSON diagnostics, transpile modes, and exit codes."
+description: "Complete reference for Yayan 0.51 commands, options, English aliases, targets, output paths, JSON diagnostics, transpile modes, and exit codes."
 group: "tooling"
 order: 3
 updated: 2026-12-16
@@ -29,7 +29,7 @@ The Yayan compiler is driven from a single executable. Commands and options can 
 | `检查项目` | `check-project` | Analyze and type-check every `.雅` file in the project |
 | `转译 源文件` | `transpile` | Output intermediate representation text (`.ir`) instead of an executable |
 | `语法树 源文件` | `ast` | Output the normalized syntax tree as JSON without type checking |
-| `版本` | `version` | Print the compiler version (`雅言编译器 0.51 开发版`) |
+| `版本` | `version` | Print the compiler version (`雅言编译器 0.51`) |
 | `帮助` | `help` | Print command usage |
 
 Project commands read the manifest and let command-line `--后端` override `项目.后端`. `运行` and `测试` do not run cross-target products and return exit code 1 with a message; with `--目标 裸机` they boot the ISO image through QEMU.

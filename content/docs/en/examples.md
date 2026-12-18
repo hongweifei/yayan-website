@@ -8,7 +8,7 @@ updated: 2026-12-18
 
 # Example Gallery
 
-This page describes Yayan 0.51, the current development version; 0.50 is the latest stable release. The repository's `示例/` directory contains 31 `.雅` source files covering basic sentence patterns, types, containers, multilingual frontends, and bare metal. The ten representative programs below are taken from that directory. The code is quoted from the source files (longer examples are excerpts), and every output shown was verified by compiling the program with `构建/雅言.exe` and running the resulting executable. You can also edit and run these programs in the [Playground](/en/playground/) or read them line by line with the [Learn](/en/learn/) guide.
+This page describes Yayan 0.51, the current release; 0.50 is the previous release. The repository's `示例/` directory contains 31 `.雅` source files covering basic sentence patterns, types, containers, multilingual frontends, and bare metal. The ten representative programs below are taken from that directory. The code is quoted from the source files (longer examples are excerpts), and every output shown was verified by compiling the program with `构建/雅言.exe` and running the resulting executable. You can also edit and run these programs in the [Playground](/en/playground/) or read them line by line with the [Learn](/en/learn/) guide.
 
 ## 你好: the smallest program
 

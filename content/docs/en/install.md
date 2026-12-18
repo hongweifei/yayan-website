@@ -1,6 +1,6 @@
 ---
 title: "Install Yayan"
-description: "Install Yayan 0.51 development build on Windows, Linux, or macOS, inspect the Windows x86_64 package, build the compiler from source, create release archives, and configure standard library, runtime, and optional bare-metal tools."
+description: "Install Yayan 0.51 on Windows, Linux, or macOS, inspect the Windows x86_64 package, build the compiler from source, create release archives, and configure standard library, runtime, and optional bare-metal tools."
 group: "getting-started"
 order: 1
 updated: 2026-12-16
@@ -8,11 +8,11 @@ updated: 2026-12-16
 
 # Install Yayan
 
-Yayan (雅言) 0.51 development build is a general-purpose programming language written in a natural-language article style. The compiler itself is written in D and built with DUB. You do not need an external compiler to compile Yayan programs: the built-in native backend writes PE32+, ELF64, and Mach-O 64 executables directly, so neither an external compiler, zig, nor any external toolchain is required on the machine that runs the compiler.
+Yayan (雅言) 0.51 is a general-purpose programming language written in a natural-language article style. The compiler itself is written in D and built with DUB. You do not need an external compiler to compile Yayan programs: the built-in native backend writes PE32+, ELF64, and Mach-O 64 executables directly, so neither an external compiler, zig, nor any external toolchain is required on the machine that runs the compiler.
 
 ## Windows x86_64 package
 
-Release archives are produced as `发行/雅言-<version>-<platform>.zip` together with a `.sha256` checksum file. The Windows x86_64 package for 0.51 development build contains the following items.
+Release archives are produced as `发行/雅言-<version>-<platform>.zip` together with a `.sha256` checksum file. The Windows x86_64 package for 0.51 contains the following items.
 
 | Item | Purpose |
 | --- | --- |
@@ -31,7 +31,7 @@ There is no installer and no setup step. Extract the archive and run the compile
 .\雅言.exe 帮助
 ```
 
-`版本` prints `雅言编译器 0.51 开发版`. Add the directory to your `PATH` if you want to invoke `雅言` from anywhere. Command names and options also have English aliases such as `build`, `run`, and `--target`; see the [Command-Line Reference](/en/docs/cli/).
+`版本` prints `雅言编译器 0.51`. Add the directory to your `PATH` if you want to invoke `雅言` from anywhere. Command names and options also have English aliases such as `build`, `run`, and `--target`; see the [Command-Line Reference](/en/docs/cli/).
 
 ## Build from source
 

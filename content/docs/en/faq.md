@@ -8,7 +8,7 @@ updated: 2026-12-18
 
 # Frequently Asked Questions
 
-This page describes Yayan 0.51 (development; 0.50 is the latest stable release). The built-in native backend is available and registered by default; answers follow the README and the Chinese specification.
+This page describes Yayan 0.51, the current release (0.50 is the previous release). The built-in native backend is available and registered by default; answers follow the README and the Chinese specification.
 
 ## Why is there no need for spaces or indentation to group code?
 

@@ -8,7 +8,7 @@ updated: 2026-12-18
 
 # Compiler Architecture
 
-This page describes Yayan 0.51 (development; 0.50 is the latest stable release). The compiler, written in D, has its core library under `源/核心` and entry at `入口/主程序.d`; one executable writes native binaries directly, with no external toolchain, compiler, assembler, or linker.
+This page describes Yayan 0.51, the current release (0.50 is the previous release). The compiler, written in D, has its core library under `源/核心` and entry at `入口/主程序.d`; one executable writes native binaries directly, with no external toolchain, compiler, assembler, or linker.
 
 ## Six layers
 

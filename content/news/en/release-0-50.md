@@ -42,4 +42,4 @@ Three built-ins join the language: `文本地址` returns the starting address o
 
 The new sentence forms are backwards compatible. Sections 3.7, 6.2, 13 and the release notes in section 16 of the spec were updated in sync; AST shape and snapshots are unchanged. Run `雅言 版本`, then rebuild.
 
-Read the [syntax reference](/docs/spec-13/) and [release notes](/docs/spec-16/). For the native backend under development, see [0.51 progress](/en/news/roadmap-0-51/).
+Read the [syntax reference](/docs/spec-13/) and [release notes](/docs/spec-16/). See the [0.51 release notes](/en/news/release-0-51/) for the native backend and natural Chinese syntax.

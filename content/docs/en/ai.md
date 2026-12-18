@@ -8,7 +8,7 @@ updated: 2026-12-18
 
 # AI-Native Guide
 
-This page describes Yayan 0.51 (development; 0.50 is the latest stable release). "AI-native" in Yayan refers to a design orientation for the language and toolchain, not an embedded model. Complete sentences, indentation-independent syntax, a deterministic specification, stable diagnostic codes, and machine-readable check and syntax-tree output reduce uncertainty when models and tools generate, check, and repair code. Yayan exposes no built-in model-calling interface, and has no keyword or runtime function named after AI.
+This page describes Yayan 0.51, the current release (0.50 is the previous release). "AI-native" in Yayan refers to a design orientation for the language and toolchain, not an embedded model. Complete sentences, indentation-independent syntax, a deterministic specification, stable diagnostic codes, and machine-readable check and syntax-tree output reduce uncertainty when models and tools generate, check, and repair code. Yayan exposes no built-in model-calling interface, and has no keyword or runtime function named after AI.
 
 ## Features designed for models and tools
 

@@ -15,7 +15,7 @@ interface Props {
 const { lang, section, currentPath, alternatePaths = {} } = Astro.props;
 const c = getCommon(lang);
 const home = localizePath(lang, '/');
-const announceDismissedKey = `yayan-announcement-${SITE.version}-${SITE.devVersion}`;
+const announceDismissedKey = `yayan-announcement-${SITE.version}`;
 
 const localized = (path: string) => localizePath(lang, path);
 const langHref = (target: Lang) => alternatePaths[target] ?? localizePath(target, currentPath);
@@ -29,8 +29,8 @@ const moreActive = moreKeys.includes(section);
 <header class="site-header" data-header>
   <div class="announcement" data-announcement data-key={announceDismissedKey}>
     <div class="container-wide announcement-inner">
-      <a class="announcement-link" href={localized('news/roadmap-0-51/')}>
-        <span class="announcement-badge">{c.announcement.badge} {SITE.devVersion}</span>
+      <a class="announcement-link" href={localized('news/release-0-51/')}>
+        <span class="announcement-badge">{c.announcement.badge} {SITE.version}</span>
         <span class="announcement-text">{c.announcement.text}</span>
         <Icon name="arrow-right" size={14} class="icon-shift" />
       </a>

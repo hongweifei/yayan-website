@@ -8,7 +8,7 @@ updated: 2026-12-18
 
 # Runtime and Memory Management
 
-This page describes Yayan 0.51 (development; 0.50 is the latest stable release). The runtime is written in Yayan under `运行库/雅言`; the compiler loads `运行库.雅` and the platform adapter in raw-function mode. User programs use sixteen-byte boxed values and runtime primitives.
+This page describes Yayan 0.51, the current release (0.50 is the previous release). The runtime is written in Yayan under `运行库/雅言`; the compiler loads `运行库.雅` and the platform adapter in raw-function mode. User programs use sixteen-byte boxed values and runtime primitives.
 
 ## Module organization
 

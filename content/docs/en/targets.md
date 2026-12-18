@@ -8,7 +8,7 @@ updated: 2026-12-18
 
 # Targets, Cross-Compilation, and Bare Metal
 
-This page describes Yayan 0.51 (development; 0.50 is the latest stable release). The built-in native backend writes target executables directly, with no external toolchain, compiler, assembler, or linker. Omitting `--目标` or writing `宿主` builds for the host; `system-architecture` or `裸机` selects cross or bare-metal compilation.
+This page describes Yayan 0.51, the current release (0.50 is the previous release). The built-in native backend writes target executables directly, with no external toolchain, compiler, assembler, or linker. Omitting `--目标` or writing `宿主` builds for the host; `system-architecture` or `裸机` selects cross or bare-metal compilation.
 
 ## The seven targets
 

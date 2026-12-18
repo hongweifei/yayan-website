@@ -8,7 +8,7 @@ updated: 2026-12-16
 
 # Quick Start
 
-This page takes you from a first program to a compiled native executable with Yayan 0.51 development build. Yayan source reads like an article: in Chinese, words are written without spaces and punctuation alone groups statements; line breaks and indentation are for readability and do not affect the grammar. The examples below assume `雅言` is available as `.\构建\雅言.exe` on Windows or `./构建/雅言` on Linux and macOS; a packaged install uses the same commands with its own `雅言.exe` path.
+This page takes you from a first program to a compiled native executable with Yayan 0.51. Yayan source reads like an article: in Chinese, words are written without spaces and punctuation alone groups statements; line breaks and indentation are for readability and do not affect the grammar. The examples below assume `雅言` is available as `.\构建\雅言.exe` on Windows or `./构建/雅言` on Linux and macOS; a packaged install uses the same commands with its own `雅言.exe` path.
 
 ## Your first program
 

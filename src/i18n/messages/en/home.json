@@ -4,21 +4,21 @@
     "description": "Yayan is a general-purpose programming language written in the prose style of natural language — the purest, most standard, most natural, most native, and most AI-native Chinese programming language. Punctuation follows national standards, grammar follows Chinese usage, and natural language is a native tongue for both people and AI."
   },
   "hero": {
-    "badge": "v0.51 native dev build available · v0.50 stable release",
-    "badgeLink": "See 0.51 progress",
+    "badge": "v0.51 officially released",
+    "badgeLink": "Read the 0.51 release notes",
     "eyebrow": "Purest · Most Standard · Most Natural · Most Native · Most AI-Native",
     "titleBefore": "Write programs ",
     "titleEm": "like prose",
     "titleAfter": ".",
     "lead": "Yayan is the purest, most standard Chinese programming language — and the most natural, most native, most AI-native one. Define functions, describe state, and express logic in complete sentences, and a self-developed native backend turns them straight into executables.",
     "ctaPrimary": "Start learning",
-    "ctaSecondary": "Download native dev build",
+    "ctaSecondary": "Download Yayan 0.51",
     "ctaPlayground": "Open playground",
-    "note": "Windows native dev snapshot, 1.13 MB · Self-developed backend · No external toolchain",
+    "note": "Windows package, 1.14 MB · Self-developed native backend · No external toolchain",
     "stats": [
       {
         "value": "0.51",
-        "label": "Native dev build"
+        "label": "Current release"
       },
       {
         "value": "7",
@@ -384,13 +384,13 @@
   "download": {
     "eyebrow": "Download and install",
     "title": "From one sentence to a native executable.",
-    "lead": "Download the v0.51 native dev snapshot, which bundles the self-developed native backend and produces executables directly for Windows, Linux, macOS, and bare-metal targets; the unified frontend, intermediate representation, and optimization pipeline drive all seven targets.",
-    "versionLabel": "Current dev build",
+    "lead": "Yayan 0.51 is officially released with an official Windows x86_64 package. It bundles the self-developed native backend and produces executables directly for Windows, Linux, macOS and bare-metal targets; the unified frontend, intermediate representation and optimizer drive all seven targets.",
+    "versionLabel": "Current release",
     "version": "0.51",
-    "dateLabel": "Stable release",
-    "date": "v0.50 · December 16, 2026",
-    "primary": "Download v0.51 native dev build",
-    "size": "1.13 MB archive",
+    "dateLabel": "Release date",
+    "date": "December 19, 2026",
+    "primary": "Download Yayan 0.51 for Windows",
+    "size": "1.14 MB archive",
     "secondary": "See all downloads and checksums",
     "source": "Build from source",
     "sha": "SHA-256",

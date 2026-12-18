@@ -70,7 +70,7 @@ const alternates: Record<Lang, string> = {
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
           document.documentElement.dataset.theme = theme;
-          var dismissed = localStorage.getItem('yayan-announcement-0.50-0.51');
+          var dismissed = localStorage.getItem('yayan-announcement-0.51');
           if (dismissed === '1') document.documentElement.dataset.announcement = 'hidden';
         } catch (error) {
           document.documentElement.dataset.theme = 'light';

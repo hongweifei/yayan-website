@@ -17,8 +17,8 @@
   },
   "news": {
     "meta": {
-      "title": "News & Releases — Yayan 0.51 Progress and the 0.50 Release",
-      "description": "Yayan releases, syntax evolution, and toolchain updates: v0.51 native development progress, the v0.50 stable release, and what changed across 0.45–0.49."
+      "title": "News & Releases — Yayan 0.51 Release and Version History",
+      "description": "Yayan releases, syntax evolution and toolchain updates: the 0.51 release, 0.50, and earlier changes."
     },
     "hero": {
       "eyebrow": "News",
@@ -63,10 +63,10 @@
       "title": "A programming language born for your mother tongue.",
       "lead": "Yayan does not merely swap English keywords for Chinese ones. From sentence structure and the division of labor among punctuation marks to types and memory, it is redesigned around the way Chinese prose works — and its own native backend turns every sentence into machine code.",
       "meta": [
-        "v0.50 stable release",
-        "v0.51 native dev build",
+        "v0.51 release",
         "7 native targets",
-        "3 frontend languages"
+        "3 frontend languages",
+        "1 semantics"
       ],
       "primary": "Start learning",
       "secondary": "Read the language specification"
@@ -148,7 +148,7 @@
     "native": {
       "eyebrow": "Native",
       "title": "The self-developed native backend is available today.",
-      "lead": "The v0.51 native dev build enables the self-developed native compiler backend: the unified frontend lowers a source program to a target-independent low-level intermediate representation, the optimization pipeline iterates to a fixed point, and then the x86_64 and AArch64 architecture backends, image material, and format writers produce executables directly.",
+      "lead": "Yayan 0.51 uses a self-developed native compiler backend: the unified frontend lowers a source program to a target-independent low-level intermediate representation, the optimization pipeline iterates to a global fixed point, and the x86_64 and AArch64 architecture backends, image materials and format writers emit executables directly.",
       "points": [
         {
           "title": "Two architectures, three formats",
@@ -243,39 +243,39 @@
   },
   "download": {
     "meta": {
-      "title": "Download & Install — Yayan 0.51 Native Dev Build",
-      "description": "Download the Yayan 0.51 native dev snapshot, check the seven compile targets, checksums, and installation steps, and learn about the v0.50 stable release and building from source."
+      "title": "Download & Install — Yayan 0.51",
+      "description": "Download the official Yayan 0.51 Windows x86_64 package, check the seven compile targets, SHA-256 checksum, installation steps, previous release notes and building from source."
     },
     "hero": {
       "eyebrow": "Download & install",
-      "title": "Get the Yayan native dev build",
-      "lead": "A Windows native dev snapshot that works right after unzipping, bundling the self-developed native compiler backend and the complete runtime. It produces executables for target platforms directly, with no extra toolchain to install.",
+      "title": "Download Yayan 0.51",
+      "lead": "An official Windows package that works right after unzipping, bundling the self-developed native compiler backend and the complete runtime. It produces target executables directly with no extra toolchain to install.",
       "badges": [
-        "Native dev build 0.51",
-        "Stable release v0.50 · December 16, 2026",
-        "1.13 MB archive"
+        "v0.51 release",
+        "December 19, 2026",
+        "1.14 MB archive"
       ]
     },
     "latest": {
-      "windowsTitle": "Windows x86_64 · Native dev snapshot",
-      "windowsDesc": "Includes 雅言.exe (self-developed native backend), the standard library, the runtime, platform adaptation modules, documentation, and 31 example source files. Works on 64-bit Windows 10 and later; dev snapshots track the mainline and are less stable than official releases.",
-      "windowsCta": "Download yayan-0.51-dev-windows-x86_64.zip",
-      "windowsFile": "yayan-0.51-dev-windows-x86_64.zip",
+      "windowsTitle": "Windows x86_64 · Official release",
+      "windowsDesc": "Includes 雅言.exe (self-developed native backend, version 0.51), the standard library, runtime, platform adaptation modules, documentation and 31 example source files. Works on 64-bit Windows 10 and later.",
+      "windowsCta": "Download yayan-0.51-windows-x86_64.zip",
+      "windowsFile": "yayan-0.51-windows-x86_64.zip",
       "shaLabel": "SHA-256 checksum",
-      "notesCta": "See 0.51 progress",
+      "notesCta": "Read the 0.51 release notes",
       "releasesCta": "View all releases on GitHub"
     },
     "stable": {
-      "badge": "Stable release",
+      "badge": "Previous release",
       "title": "v0.50 · December 16, 2026",
-      "desc": "v0.50 is the current stable release (commit d631ff9), bringing the “用” preposition in tool sentences, “记作” result capture in verb-object sentences, and built-in functions for text addresses and memory value reads and writes.",
+      "desc": "v0.50 (commit d631ff9) brought the “用” preposition in instrumental sentences, “记作” result capture in verb-object sentences, and built-ins for text addresses and memory value access; all of these are included in 0.51.",
       "commitLabel": "Release commit",
       "releaseCta": "View v0.50 release notes",
       "sourceCta": "View source on GitHub"
     },
     "platforms": {
       "title": "Compile target matrix",
-      "desc": "One self-developed native backend covers seven targets. The official site hosts the Windows x86_64 native dev snapshot; other targets can be built from source or produced with the cross-build tools included in the project.",
+      "desc": "One self-developed native backend covers seven targets. The official site hosts the Windows x86_64 release package; other targets can be built from source or produced with the cross-build tools included in the project.",
       "note": "Compiling user programs requires no external toolchain; DUB and DMD/LDC are needed only when building the compiler itself from source or cross-building the compiler.",
       "columns": {
         "target": "Target",
@@ -304,7 +304,7 @@
         }
       ],
       "steps": [
-        "Unzip the archive and enter the yayan-0.51-dev-windows-x86_64 directory.",
+        "Unzip the archive and enter the yayan-0.51-windows-x86_64 directory.",
         "Confirm the version in a terminal: .\\雅言.exe 版本",
         "Compile and run the example: .\\雅言.exe 编译 .\\示例\\文章体.雅 -o .\\文章体.exe, then run .\\文章体.exe; it prints 245."
       ],
@@ -331,7 +331,7 @@
     "requirements": {
       "title": "Requirements",
       "items": [
-        "64-bit Windows 10 or later (the current native dev snapshot is x86_64)",
+        "64-bit Windows 10 or later (the official x86_64 package is provided)",
         "No external compiler, assembler, or linker is required",
         "A UTF-8 terminal is recommended (on Windows the console code page is switched automatically)",
         "Building the compiler from source requires DUB 1.43.0+ and DMD 2.114.0+ or LDC",
@@ -398,7 +398,7 @@
       "items": [
         {
           "q": "What other platforms are available?",
-          "desc": "The official site currently hosts the Windows x86_64 native dev snapshot directly. The self-developed native backend already covers Linux, macOS, and bare-metal targets; compilers for other platforms can be built from source following the installation guide, and user programs can be cross-compiled on any platform."
+          "desc": "The official site hosts the 0.51 Windows x86_64 package directly. The self-developed native backend already covers Linux, macOS and bare-metal targets; compilers for other platforms can be built from source following the installation guide, and user programs can also be cross-compiled on any platform."
         },
         {
           "q": "Do I need a D language toolchain to use the compiler?",
@@ -675,7 +675,7 @@
       "title": "From your first sentence to compiler internals.",
       "lead": "The guides help you install, write programs, and organize projects; the language specification gives authoritative definitions for every syntax and semantics rule. Switch chapters in the sidebar, and search the whole site from the top right.",
       "search": "Search docs…",
-      "version": "Covers the v0.51 dev build and the v0.50 language specification"
+      "version": "Covers Yayan 0.51"
     },
     "guidesTitle": "Guides",
     "guidesDesc": "Topic-based documentation for users, arranged in learning order.",
@@ -983,7 +983,7 @@
     "template": {
       "title": "Bug report template",
       "desc": "Copy the template below and fill in your environment and reproducing code.",
-      "code": "## 环境\n- 雅言版本：0.51 开发版（或 0.50 稳定发布）\n- 操作系统与架构：Windows 11 x86_64\n- 获取方式：官网安装包 / 源码构建\n\n## 复现\n```雅言\n平方函数接受甲（数值），返回甲乘甲。\n输出求五的平方。\n```\n\n## 执行命令\n```sh\n.\\雅言.exe 编译 .\\复现.雅 -o .\\复现.exe\n.\\复现.exe\n```\n\n## 期望输出\n25\n\n## 实际输出\n错误码、完整消息或输出内容",
+      "code": "## 环境\n- 雅言版本：0.51\n- 操作系统与架构：Windows 11 x86_64\n- 获取方式：官网安装包 / 源码构建\n\n## 复现\n```雅言\n平方函数接受甲（数值），返回甲乘甲。\n输出求五的平方。\n```\n\n## 执行命令\n```sh\n.\\雅言.exe 编译 .\\复现.雅 -o .\\复现.exe\n.\\复现.exe\n```\n\n## 期望输出\n25\n\n## 实际输出\n错误码、完整消息或输出内容",
       "eyebrow": "Bug report template"
     },
     "response": {

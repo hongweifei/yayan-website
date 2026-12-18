@@ -4,21 +4,21 @@
     "description": "雅言是一门以自然语言文章体书写的通用编程语言，最纯粹、最标准、最自然、最原生、最 AI 原生的中文编程语言。标点用法遵循国家标准，语法贴合汉语习惯；自然语言既是人的母语，也是 AI 的母语。"
   },
   "hero": {
-    "badge": "v0.51 原生开发版已可用 · v0.50 稳定发布",
-    "badgeLink": "查看 0.51 开发进展",
+    "badge": "v0.51 正式发布",
+    "badgeLink": "查看 0.51 发布说明",
     "eyebrow": "最纯粹 · 最标准 · 最自然 · 最原生 · 最 AI 原生",
     "titleBefore": "以文章的方式，",
     "titleEm": "写程序",
     "titleAfter": "。",
     "lead": "雅言是最纯粹、最标准的中文编程语言，也是最自然、最原生、最 AI 原生的那一门。用完整的句子定义函数、描述状态、表达逻辑，由自研原生后端直接生成可执行文件。",
     "ctaPrimary": "开始学习",
-    "ctaSecondary": "下载原生开发版",
+    "ctaSecondary": "下载雅言 0.51",
     "ctaPlayground": "打开实验场",
-    "note": "Windows 原生开发快照 1.13 MB · 自研后端 · 无需额外工具链",
+    "note": "Windows 安装包 1.14 MB · 自研原生后端 · 无需额外工具链",
     "stats": [
       {
         "value": "0.51",
-        "label": "原生开发版"
+        "label": "正式版本"
       },
       {
         "value": "7",
@@ -384,13 +384,13 @@
   "download": {
     "eyebrow": "下载与安装",
     "title": "从一句话，到原生可执行文件。",
-    "lead": "下载 v0.51 原生开发快照，内置自研原生后端，直接生成 Windows、Linux、macOS 与裸机目标的可执行文件；统一前端、中间表示与优化管线驱动全部七个目标。",
-    "versionLabel": "当前开发版",
+    "lead": "雅言 0.51 正式发布，提供 Windows x86_64 官方安装包，内置自研原生后端，直接生成 Windows、Linux、macOS 与裸机目标的可执行文件；统一前端、中间表示与优化管线驱动全部七个目标。",
+    "versionLabel": "当前版本",
     "version": "0.51",
-    "dateLabel": "稳定发布",
-    "date": "v0.50 · 2026 年 12 月 16 日",
-    "primary": "下载 v0.51 原生开发版",
-    "size": "压缩包 1.13 MB",
+    "dateLabel": "发布日期",
+    "date": "2026 年 12 月 19 日",
+    "primary": "下载 v0.51 Windows 版",
+    "size": "压缩包 1.14 MB",
     "secondary": "查看全部下载与校验",
     "source": "从源码构建",
     "sha": "SHA-256",

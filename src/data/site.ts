@@ -14,9 +14,8 @@ export const SITE = {
   origin: 'https://hongweifei.github.io',
   base: '/yayan-website',
   url: 'https://hongweifei.github.io/yayan-website',
-  version: '0.50',
-  devVersion: '0.51',
-  releaseDate: '2026-12-16',
+  version: '0.51',
+  releaseDate: '2026-12-19',
   license: '开源语言项目',
   github: 'https://github.com/hongweifei/yayan',
   gitee: 'https://gitee.com/hongweifei/ya-language',
@@ -67,16 +66,16 @@ export const TARGETS: TargetInfo[] = [
 ];
 
 export const DOWNLOADS = {
-  // 当前可用的原生开发快照：由主线原生后端构建，直接生成目标平台可执行文件。
+  // 当前官方正式版：0.51 自研原生后端直接生成目标平台可执行文件。
   windows: {
     version: '0.51',
-    channel: 'dev',
-    file: 'yayan-0.51-dev-windows-x86_64.zip',
-    url: `${SITE.base}/downloads/yayan-0.51-dev-windows-x86_64.zip`,
-    sha256: '41c14deceabb5bade4d8510cdb60b10fd7c99935b2248147f18cbec8d454f3d7',
-    shaUrl: `${SITE.base}/downloads/yayan-0.51-dev-windows-x86_64.zip.sha256`,
-    size: '1.13 MB',
-    sizeBytes: 1185681,
+    channel: 'stable',
+    file: 'yayan-0.51-windows-x86_64.zip',
+    url: `${SITE.base}/downloads/yayan-0.51-windows-x86_64.zip`,
+    sha256: 'ae36bcab618ce6575f84fbe600b495ad8f1681e5a4ac59e8e7e6a48577976869',
+    shaUrl: `${SITE.base}/downloads/yayan-0.51-windows-x86_64.zip.sha256`,
+    size: '1.14 MB',
+    sizeBytes: 1197215,
   },
 };
 

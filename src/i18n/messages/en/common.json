@@ -89,9 +89,9 @@
     "suggestionBlog": "Blog"
   },
   "announcement": {
-    "badge": "Native dev build",
-    "text": "The Yayan 0.51 native dev build is now available: our self-developed native backend emits all seven targets directly. The v0.50 stable release notes are also available.",
-    "link": "See 0.51 progress",
+    "badge": "Release",
+    "text": "Yayan 0.51 is officially released: the self-developed native backend emits all seven targets directly, with global optimization, precise root frames and versioned AST JSON.",
+    "link": "Read the 0.51 release notes",
     "dismiss": "Dismiss announcement"
   },
   "footer": {

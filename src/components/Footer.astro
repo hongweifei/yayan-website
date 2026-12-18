@@ -92,7 +92,7 @@ const rssHref = rssPath(lang);
       <span class="footer-slogan">{c.footer.slogan}</span>
     </div>
     <div class="footer-bottom-right">
-      <span class="footer-version">v{SITE.devVersion} {lang === 'en' ? 'dev build' : lang === 'ja' ? '開発版' : '开发版'} · v{SITE.version} {lang === 'en' ? 'stable' : lang === 'ja' ? '安定版' : '稳定发布'}</span>
+      <span class="footer-version">v{SITE.version} {lang === 'en' ? 'stable release' : lang === 'ja' ? '正式版' : '正式版'}</span>
       <a href={L('download/')}>{c.footer.links.download}</a>
       <a href={L('sponsors/')}>{c.footer.links.sponsors}</a>
     </div>
