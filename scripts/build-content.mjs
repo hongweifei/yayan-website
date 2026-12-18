@@ -200,7 +200,7 @@ function loadCollection(section) {
         url: localizedUrl(lang, `${section}/${slug}`),
       });
     }
-    byLang[lang].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
+    byLang[lang].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.slug.localeCompare(a.slug)));
   }
   return byLang;
 }
