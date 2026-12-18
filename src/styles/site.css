@@ -765,7 +765,7 @@ body.search-open {
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.018);
   pointer-events: none;
   user-select: none;
   white-space: nowrap;

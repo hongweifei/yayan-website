@@ -30,7 +30,7 @@ const external = (href: string) => /^https?:/.test(href);
   <section class="section section--flush-top">
     <div class="container">
       <div class="community-stats reveal">
-        <div class="community-stats-title"><span class="eyebrow">Repository</span><h2>{p.stats.title}</h2></div>
+        <div class="community-stats-title"><span class="eyebrow">{p.stats.eyebrow}</span><h2>{p.stats.title}</h2></div>
         <div class="community-stats-grid">
           {p.stats.items.map((stat: any) => (
             <div class="community-stat">

@@ -39,7 +39,7 @@
   font-size: min(44vw, 620px);
   line-height: 1;
   color: var(--ink);
-  opacity: 0.032;
+  opacity: 0.022;
   pointer-events: none;
   user-select: none;
 }

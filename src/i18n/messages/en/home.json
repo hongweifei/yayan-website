@@ -126,7 +126,7 @@
         "index": "05",
         "title": "AI-Native",
         "latin": "AI-NATIVE",
-        "desc": "Natural language is a native tongue for people and for AI alike. Yayan programs are written in complete sentences with explicit patterns closer to the natural language models read fluently; stable diagnostic codes come with --json output, and the AST exports directly as JSON, so people and models can write, check, and fix reliably.",
+        "desc": "Natural language is a native tongue for people and for AI alike. Yayan programs use complete sentences and explicit patterns; stable diagnostic codes come with --json output, and the AST exports directly as JSON, making programs easier for people and models to read, check and fix.",
         "href": "about/#ai",
         "link": "Explore AI-native design",
         "icon": "brain-circuit"
@@ -350,11 +350,11 @@
   "ai": {
     "eyebrow": "AI-Native",
     "title": "Written for humans. Written for models.",
-    "lead": "Natural language is a native tongue for AI. Yayan builds “can be reliably understood and repaired by machines” into the language design: prose-style phrasing stays close to natural language, sentence structures are explicit, diagnostics are machine-readable, and the syntax tree is normalized. Model-generated code is more likely to pass type checking, and deterministic feedback guides automatic repair when it fails.",
+    "lead": "Natural language is a native tongue for AI. Yayan builds “readable, checkable, and repairable” into the language design: prose-style phrasing stays close to natural language, sentence structures are explicit, diagnostics are machine-readable, and the syntax tree is normalized. Models can generate and revise code using explicit sentence patterns and type-check results.",
     "points": [
       {
         "title": "Complete natural-language sentences, explicit intent",
-        "desc": "Definitions, states, conditions, and calls are written as full sentences closer to the natural language AI already speaks, with no need to guess structure from indentation or symbols."
+        "desc": "Definitions, states, conditions, and calls are written as complete sentences consistent with natural-language phrasing, with no need to guess structure from indentation or symbols."
       },
       {
         "title": "Machine-readable diagnostics",

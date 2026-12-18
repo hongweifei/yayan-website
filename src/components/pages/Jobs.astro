@@ -16,7 +16,7 @@ const m: any = getPage(lang, 'site');
 const c: any = getCommon(lang);
 const p = m.jobs;
 const L = (path: string) => localizePath(lang, path);
-const applyHref = `${SITE.github}/issues/new?title=${encodeURIComponent('[申请] ')}`;
+const applyHref = `${SITE.github}/issues/new?title=${encodeURIComponent('[自荐] ')}`;
 ---
 
 <Base lang={lang} title={p.meta.title} description={p.meta.description} section="jobs" currentPath="/jobs/" alternatePaths={alternatePaths} bodyClass="jobs-page">
@@ -95,7 +95,7 @@ const applyHref = `${SITE.github}/issues/new?title=${encodeURIComponent('[申请
     <div class="container">
       <div class="section-head reveal">
         <div class="section-head-main">
-          <span class="eyebrow">Process</span>
+          <span class="eyebrow">{p.process.eyebrow}</span>
           <h2 class="section-title">{p.process.title}</h2>
         </div>
       </div>
@@ -121,14 +121,14 @@ const applyHref = `${SITE.github}/issues/new?title=${encodeURIComponent('[申请
     <div class="container">
       <div class="apply-card reveal">
         <div>
-          <span class="eyebrow">Apply</span>
+          <span class="eyebrow">{p.apply.eyebrow}</span>
           <h2 class="section-title">{p.apply.title}</h2>
           <p class="section-desc">{p.apply.lead}</p>
           <p class="apply-note">{p.apply.note}</p>
         </div>
         <div class="apply-actions">
           <a class="btn btn-primary btn-lg" href={applyHref} target="_blank" rel="noopener noreferrer"><Icon name="brand:github" size={17} /> {p.apply.primary}</a>
-          <a class="btn btn-secondary btn-lg" href={L('team/')}>{p.apply.secondary}</a>
+          <a class="btn btn-secondary btn-lg" href={`${SITE.github}/issues`} target="_blank" rel="noopener noreferrer">{p.apply.secondary}</a>
         </div>
       </div>
     </div>

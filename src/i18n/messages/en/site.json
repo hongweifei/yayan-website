@@ -56,7 +56,7 @@
   "about": {
     "meta": {
       "title": "About the Language — The Purest, Most Standard Chinese Programming Language",
-      "description": "Yayan is the purest, most standard Chinese programming language, and the most natural, most native, most AI-native one: punctuation follows national standards, grammar follows Chinese usage, and prose-style programs are a native tongue for AI as well as people."
+      "description": "Yayan is the purest, most standard Chinese programming language, and the most natural, most native, most AI-native one: punctuation follows national standards, grammar follows Chinese usage, and prose-style programs stay close to Chinese expression while remaining easy for AI to read and write."
     },
     "hero": {
       "eyebrow": "About Yayan",
@@ -181,11 +181,11 @@
     "ai": {
       "eyebrow": "AI-Native",
       "title": "Written for humans. Written for models.",
-      "lead": "Natural language is a native tongue for AI. Yayan builds “can be reliably understood and repaired by machines” into the language design: complete prose-style sentences stay close to natural language and reduce guesswork; stable error codes and JSON output give automated repair deterministic feedback; a normalized AST lets tools consume structure directly.",
+      "lead": "Natural language is a native tongue for AI. Yayan builds “readable, checkable, and repairable” into the language design: complete prose-style sentences stay close to natural language and sentence structures are explicit; stable error codes and JSON output give deterministic checking feedback, and a normalized AST lets tools read structure directly.",
       "points": [
         {
-          "title": "Natural-language sentences models already read",
-          "desc": "Subjects, objects, and predicates are all written as complete sentences, without relying on indentation or punctuation stacking — matching Chinese grammar and staying close to the natural language AI knows best."
+          "title": "Natural-language sentences",
+          "desc": "Subjects, objects, and predicates are written as complete sentences, without relying on indentation or punctuation stacking — matching Chinese grammar and natural-language expression."
         },
         {
           "title": "Machine-readable diagnostics",
@@ -413,6 +413,14 @@
           "desc": "The built-in registry currently registers only the native backend. An LLVM backend can join by implementing and registering the compiler backend interface; selecting LLVM today returns an error before analyzing source files and lists the available backend, 原生."
         }
       ]
+    },
+    "eyebrows": {
+      "platforms": "Platforms",
+      "getStarted": "Get Started",
+      "cli": "CLI",
+      "source": "Source",
+      "history": "History",
+      "faq": "FAQ"
     }
   },
   "learn": {
@@ -715,13 +723,13 @@
     },
     "hero": {
       "eyebrow": "Community",
-      "title": "Writers, compiler engineers, and AI researchers.",
-      "lead": "Yayan evolves in public repositories, from the language specification to the runtime. Whether you write code, write docs, design, or simply have an idea, you can join through any entry point below.",
+      "title": "A community that starts in public repositories.",
+      "lead": "Yayan evolves from specification to runtime in public repositories. For now the community runs mainly on public issues, commit history and documentation discussions. Whether you write code, docs or design, or just have an idea, you can start from any entry below.",
       "primary": "Contribute on GitHub",
       "secondary": "View discussion channels"
     },
     "stats": {
-      "title": "Real numbers from the repository",
+      "title": "What is in the public repository",
       "items": [
         {
           "value": "185",
@@ -739,7 +747,8 @@
           "value": "7",
           "label": "Compile targets"
         }
-      ]
+      ],
+      "eyebrow": "Repository"
     },
     "ways": {
       "eyebrow": "Ways to contribute",
@@ -768,7 +777,7 @@
         },
         {
           "title": "Share your work",
-          "desc": "Tools, teaching examples, and experiments written in Yayan deserve to be seen — show them in the discussions.",
+          "desc": "Tools, teaching examples and experiments written in Yayan can be shared in discussions or issues.",
           "href": "learn/#examples",
           "label": "Browse examples",
           "icon": "sparkles"
@@ -906,13 +915,13 @@
     "hero": {
       "eyebrow": "Connect",
       "title": "State the problem clearly, and answers come faster.",
-      "lead": "Yayan communicates through public issue tracking and repository discussions. Below are the channels, how to ask, the issue template, and response conventions to help your feedback get pinpointed quickly.",
+      "lead": "Yayan uses GitHub and Gitee issue tracking, public repositories and documentation for communication. Below are the channels, how to ask a good question, and a bug report template so issues can be reproduced and solved accurately.",
       "primary": "Open the GitHub repository",
       "secondary": "View the bug template"
     },
     "channels": {
       "title": "Communication channels",
-      "lead": "All technical discussions stay public and searchable so others can find them later.",
+      "lead": "Technical discussions stay in public issues and repositories where they can be searched and read later.",
       "items": [
         {
           "name": "GitHub Issues",
@@ -946,7 +955,8 @@
           "tag": "In depth",
           "icon": "pen-line"
         }
-      ]
+      ],
+      "eyebrow": "Channels"
     },
     "ask": {
       "eyebrow": "How to ask",
@@ -973,29 +983,30 @@
     "template": {
       "title": "Bug report template",
       "desc": "Copy the template below and fill in your environment and reproducing code.",
-      "code": "## 环境\n- 雅言版本：0.51 开发版（或 0.50 稳定发布）\n- 操作系统与架构：Windows 11 x86_64\n- 获取方式：官网安装包 / 源码构建\n\n## 复现\n```雅言\n平方函数接受甲（数值），返回甲乘甲。\n输出求五的平方。\n```\n\n## 执行命令\n```sh\n.\\雅言.exe 编译 .\\复现.雅 -o .\\复现.exe\n.\\复现.exe\n```\n\n## 期望输出\n25\n\n## 实际输出\n错误码、完整消息或输出内容"
+      "code": "## 环境\n- 雅言版本：0.51 开发版（或 0.50 稳定发布）\n- 操作系统与架构：Windows 11 x86_64\n- 获取方式：官网安装包 / 源码构建\n\n## 复现\n```雅言\n平方函数接受甲（数值），返回甲乘甲。\n输出求五的平方。\n```\n\n## 执行命令\n```sh\n.\\雅言.exe 编译 .\\复现.雅 -o .\\复现.exe\n.\\复现.exe\n```\n\n## 期望输出\n25\n\n## 实际输出\n错误码、完整消息或输出内容",
+      "eyebrow": "Bug report template"
     },
     "response": {
-      "title": "Response and handling",
+      "title": "How issues are handled",
       "items": [
         {
-          "title": "Issue confirmation",
-          "desc": "Bugs with complete reproductions are usually labeled first and then reproduced locally or in CI."
+          "title": "Tracked in issues",
+          "desc": "Bugs, docs and build issues are recorded publicly on GitHub or Gitee Issues; fixes follow issues and commits."
         },
         {
-          "title": "Fixes and tests",
-          "desc": "Fixes come with corresponding test cases; changes touching syntax must update the language specification and snapshots at the same time."
+          "title": "Fixes include tests",
+          "desc": "Code fixes aim to include a reproducible test case; syntax changes update the specification and snapshots together."
         },
         {
-          "title": "Release notes",
-          "desc": "User-facing changes are written up in release notes and on the technical blog."
+          "title": "Changes go into release notes",
+          "desc": "User-facing syntax and behavior changes are recorded in release notes or on the blog."
         }
       ]
     },
     "security": {
       "title": "Security disclosure",
-      "desc": "If you find an issue that may affect user security, please do not disclose details publicly; report it privately through Security Advisories on the GitHub repository, explaining the scope of impact and steps to reproduce.",
-      "link": "Open Security Advisories"
+      "desc": "If you find a security issue, do not publish exploit details. Contact the maintainer through the repository Security page with the version, environment and reproduction conditions; disclosure timing can be agreed separately.",
+      "link": "Open the Security page"
     },
     "cta": {
       "title": "No account yet?",
@@ -1007,62 +1018,62 @@
   "team": {
     "meta": {
       "title": "Team — The People Building Yayan",
-      "description": "Meet the Yayan project's founder and working groups: frontend and types, native backend, runtime, developer experience, and docs and community."
+      "description": "Meet the Yayan founder, long-term work areas, and how public collaboration works. There are no separate full-time teams; every area accepts community contributions."
     },
     "hero": {
       "eyebrow": "Team",
       "title": "Small, focused, and open.",
-      "lead": "Yayan's day-to-day maintenance is carried forward by the founder and five working groups. Each group's responsibilities, outputs, and ways of working are public, making it easy for contributors to find an entry point.",
-      "primary": "View open roles",
+      "lead": "Yayan is maintained by its founder and accepts community contributions in public repositories. This page lists the actual maintainer, long-term work areas, and how collaboration works, so you can find a concrete place to start.",
+      "primary": "See ways to take part",
       "secondary": "Join the community"
     },
     "founder": {
       "tag": "Founder · Maintainer",
       "name": "hongweifei",
-      "role": "Language design, compiler, and runtime",
-      "bio": "Initiated and continues to maintain the Yayan language, compiler, runtime, and toolchain, and is responsible for the language specification and releases. All design and code are discussed and evolved in public repositories.",
+      "role": "Founder · language design, compiler and runtime",
+      "bio": "Created and maintains the Yayan language, compiler, runtime and toolchain, and owns the language specification and releases. Design and code are discussed and evolved in public repositories.",
       "link": "Follow on GitHub",
       "repo": "View commit history"
     },
     "groups": {
-      "eyebrow": "Working groups",
-      "title": "Five areas, one common thread.",
-      "lead": "From a line of source to machine code, every stage has clear ownership and review.",
+      "eyebrow": "Work areas",
+      "title": "Six long-term work areas.",
+      "lead": "These are areas of work rather than separate staffed teams. Each is maintained by the founder and open to public contributions. A documentation fix, a test case, or one concrete issue is a good place to start.",
       "items": [
         {
-          "name": "Frontend & Types Group",
-          "en": "Frontend & Types",
-          "desc": "Language packs, lexing and parsing, dialect sentence patterns, symbol tables, type checking, and refinement types.",
+          "name": "Frontend & Types",
+          "en": "FRONTEND & TYPES",
+          "desc": "Language configuration, lexing and parsing, dialect sentence patterns, symbol tables, type checking and refinement types under 源/核心/前端 and 源/核心/语言.",
           "tags": [
-            "Lexing",
+            "Lexer",
             "AST",
             "Type checking"
           ]
         },
         {
-          "name": "Native Backend Group",
-          "en": "Native Backend",
-          "desc": "x86_64 and AArch64 backends, instruction selection, register allocation, image material, and PE/ELF/Mach-O writers.",
+          "name": "Native Backend",
+          "en": "NATIVE BACKEND",
+          "desc": "x86_64 and AArch64 backends, register allocation, image materials, and PE32+/ELF64/Mach-O 64 writers under 源/核心/后端.",
           "tags": [
             "x86_64",
             "AArch64",
-            "Format writers"
+            "Object formats"
           ]
         },
         {
-          "name": "Runtime Group",
-          "en": "Runtime",
-          "desc": "Boxed values, block allocation, precise root frames, mark-sweep, text and containers, numeric algorithms, and platform adaptation.",
+          "name": "Runtime & GC",
+          "en": "RUNTIME & GC",
+          "desc": "Boxed values, block allocation, precise root frames, mark-sweep, text containers, numeric algorithms and platform adapters, mostly under 运行库/ and written in Yayan.",
           "tags": [
             "Root frames",
-            "GC",
-            "Platform adaptation"
+            "Collection",
+            "Platforms"
           ]
         },
         {
-          "name": "Developer Experience Group",
-          "en": "Developer Experience",
-          "desc": "Command line, project builds, caching, diagnostics and JSON, AST output, packaging tools, and the playground.",
+          "name": "Developer Tools",
+          "en": "DEVELOPER TOOLS",
+          "desc": "CLI, project builds and caching, diagnostics and JSON, AST output, packaging tools, website docs and the playground.",
           "tags": [
             "CLI",
             "Diagnostics",
@@ -1070,13 +1081,23 @@
           ]
         },
         {
-          "name": "Docs & Community Group",
-          "en": "Docs & Community",
-          "desc": "Language specification, guides, tutorials, translations, the example library, the website, and community guidelines.",
+          "name": "Docs & Localization",
+          "en": "DOCS & LOCALIZATION",
+          "desc": "The language specification, guides, example verification, and English/Japanese documentation maintenance.",
           "tags": [
-            "Specification",
-            "Localization",
-            "Community"
+            "Spec",
+            "Guides",
+            "Translation"
+          ]
+        },
+        {
+          "name": "Community & Ecosystem",
+          "en": "COMMUNITY & ECOSYSTEM",
+          "desc": "Issue tracking, contribution workflow, external projects, teaching materials and sponsorship administration.",
+          "tags": [
+            "Issues",
+            "Contributing",
+            "Ecosystem"
           ]
         }
       ]
@@ -1104,277 +1125,272 @@
       ]
     },
     "cta": {
-      "title": "We're looking for people like you.",
-      "lead": "Roles are open in compiler, runtime, toolchain, documentation, and community work — and self-nominations are welcome.",
-      "primary": "View open roles",
+      "title": "Start with one concrete issue.",
+      "lead": "Contributions do not have to be large features; fixing a docs mistake, adding a test, or reproducing an issue is valuable.",
+      "primary": "See ways to take part",
       "secondary": "Sponsor Yayan"
     }
   },
   "jobs": {
     "meta": {
-      "title": "Careers — Join Yayan",
-      "description": "Open roles at Yayan: compiler frontend, native backend, runtime and GC, developer tools, and docs and community. Remote collaboration, open applications."
+      "title": "Work and Collaboration — Take Part in Yayan",
+      "description": "How to take part in Yayan today: collaboration in public repositories, long-term contributions and project partnerships across compiler, runtime, tooling, docs and community."
     },
     "hero": {
       "eyebrow": "Careers",
-      "title": "Join us in writing Chinese into the machine.",
-      "lead": "Yayan is growing from a fully designed language into an everyday tool. We are looking for people ready to invest long-term in the compiler, runtime, toolchain, and community.",
-      "note": "Location: remote-first · Full-time, part-time, and long-term contributors welcome",
-      "primary": "View open roles",
-      "secondary": "Meet the team"
+      "title": "Help maintain a language that works.",
+      "lead": "Yayan runs on open collaboration in public repositories and community contributions, without a separate formal hiring track. If you want to invest in the compiler, runtime, tooling, docs or community, start with a concrete issue or send a self-introduction or partnership note.",
+      "note": "Open collaboration first · long-term contributors and partners welcome",
+      "primary": "See ways to take part",
+      "secondary": "Meet the maintainer"
     },
     "why": {
       "eyebrow": "Why join",
-      "title": "Build a language people will use in earnest.",
+      "title": "What you can work on.",
       "items": [
         {
-          "title": "A self-developed stack from zero to one",
-          "desc": "The frontend, intermediate representation, optimizer, register allocator, native backend, runtime, and standard library are all designed and built in-house, so you can touch the entire pipeline."
+          "title": "A complete compiler chain",
+          "desc": "From unified frontend, IR and optimizer to native backends and runtime, source and specifications are public."
         },
         {
-          "title": "Your code has a definite impact",
-          "desc": "A small team and short decision chains mean every change goes straight into the language specification, compiler, and release archive."
+          "title": "Changes reach real programs",
+          "desc": "Your tests, fixes and docs ship with the next build of the compiler, runtime or website."
         },
         {
-          "title": "Language design for the age of AI",
-          "desc": "Stable diagnostics, JSON output, AST normalization, and natural-language frontends are all new problems still taking shape."
+          "title": "Spec and implementation matter equally",
+          "desc": "Syntax changes update the specification and snapshots; docs and code are reviewed by the same standard."
         },
         {
-          "title": "Remote and open collaboration",
-          "desc": "Docs, discussions, and decisions are public, working hours are flexible, and we value deep work and clear written communication."
+          "title": "Public collaboration",
+          "desc": "Discussions, commits and issues stay on the public record instead of relying on private meetings."
         }
       ]
     },
     "roles": {
-      "eyebrow": "Open roles",
-      "title": "Find your place.",
-      "lead": "No exact match? Send an open application with your area of interest and your work.",
+      "eyebrow": "Areas to join",
+      "title": "Find a place to start.",
+      "lead": "There are no fixed headcounts; every area can start from a concrete issue, a test, or a self-introduction.",
       "items": [
         {
           "id": "frontend",
-          "title": "Compiler Frontend Engineer",
-          "team": "Frontend & Types Group",
-          "type": "Full-time / Remote",
-          "summary": "Own the unified frontend, dialect sentence patterns, type checking, and refinement types, keeping the three language frontends on one reliable semantics.",
+          "title": "Compiler Frontend",
+          "team": "Frontend & Types",
+          "type": "Long-term contribution / self-introduction",
+          "summary": "Lexing, parsing, dialect sentence patterns, type checking, refinement types and the matching specification chapters.",
           "responsibilities": [
-            "Design and implement lexing, parsing, and type-checking rules",
-            "Maintain the corresponding specification chapters and conformance snapshots",
-            "Improve diagnostic codes, line and column locations, and JSON output"
+            "Implement and fix lexing, parsing and type-checking rules",
+            "Add diagnostic cases and conformance snapshots",
+            "Keep spec and guide wording in sync"
           ],
           "requirements": [
-            "Familiar with the lexer, parser, or type checker of at least one compiler",
-            "Solid grounding in type systems and programming languages",
-            "Able to write design and specification documents in clear, formal Chinese"
+            "Familiarity with at least one compiler frontend",
+            "Able to read the spec and verify changes with tests",
+            "Clear written explanations in Chinese or English"
           ]
         },
         {
           "id": "backend",
-          "title": "Native Backend Engineer",
-          "team": "Native Backend Group",
-          "type": "Full-time / Remote",
-          "summary": "Own the x86_64/AArch64 architecture backends, register allocation, instruction selection, and the PE32+/ELF64/Mach-O 64 writers.",
+          "title": "Native Backend",
+          "team": "Native Backend",
+          "type": "Long-term contribution / self-introduction",
+          "summary": "x86_64 and AArch64 backends, register allocation, object writers and bare-metal support.",
           "responsibilities": [
-            "Improve register allocation, liveness analysis, and optimization passes",
-            "Implement and maintain object file formats and platform ABIs",
-            "Improve bare-metal images and cross-architecture validation"
+            "Improve register allocation, liveness analysis and optimizer passes",
+            "Maintain PE32+, ELF64, Mach-O 64 and bare-metal images",
+            "Verify target behavior on real hardware or emulators"
           ],
           "requirements": [
-            "Familiar with x86_64 or AArch64 machine code and ABIs",
-            "Understand linking, relocation, and executable file formats",
-            "Experience with compiler backends or assembly optimization is a plus"
+            "Familiarity with x86_64 or AArch64 machine code and ABI",
+            "Knowledge of linking, relocations and executable formats",
+            "Compiler backend or low-level optimization experience is a plus"
           ]
         },
         {
           "id": "runtime",
-          "title": "Runtime and Garbage Collection Engineer",
-          "team": "Runtime Group",
-          "type": "Full-time / Remote",
-          "summary": "Own precise root frames, mark-sweep, value representation, text and container implementations, and platform adaptation for Windows/Linux/macOS/bare metal.",
+          "title": "Runtime and Memory Reclamation",
+          "team": "Runtime & GC",
+          "type": "Long-term contribution / self-introduction",
+          "summary": "Precise root frames, mark-sweep, text containers, numeric algorithms and platform adapters written in Yayan.",
           "responsibilities": [
-            "Maintain root frames, root plans, and safepoint reclamation",
-            "Improve maps, text, numeric algorithms, and the allocator",
-            "Fill gaps in tests for cross-platform and bare-metal behavior differences"
+            "Maintain root frames, root planning and collection",
+            "Improve maps, text, numeric algorithms and the allocator",
+            "Cover platform differences across Windows, Linux, macOS and bare metal"
           ],
           "requirements": [
-            "Understand memory management, GC, or manual memory management mechanisms",
-            "Willing to read and write Yayan runtime source",
-            "Familiar with systems programming and debugging tools"
+            "Understanding of memory management, GC or manual allocation",
+            "Willing to read and write Yayan runtime sources",
+            "Familiarity with systems programming and debugging tools"
           ]
         },
         {
           "id": "dx",
-          "title": "Developer Tools Engineer",
-          "team": "Developer Experience Group",
-          "type": "Full-time / Remote",
-          "summary": "Own the command line, project cache, JSON diagnostics, AST output, editor support, and the website playground.",
+          "title": "Developer Tools",
+          "team": "Developer Tools",
+          "type": "Long-term contribution / self-introduction",
+          "summary": "CLI, project cache, JSON diagnostics, AST output, packaging tools and the website playground.",
           "responsibilities": [
-            "Improve the CLI experience, error messages, and JSON interfaces",
-            "Build editor syntax support and debugging tools",
-            "Maintain the website, playground, and search experience"
+            "Improve the CLI, error messages and JSON output",
+            "Maintain the playground, search and website tooling",
+            "Expand structured output useful to editors"
           ],
           "requirements": [
-            "Familiar with tool development in TypeScript or D",
-            "Care about developer experience and details",
-            "Able to independently deliver a tool project from design to launch"
+            "TypeScript, Node.js or D tooling experience",
+            "Attention to detail and developer experience",
+            "Able to ship small tools independently"
           ]
         },
         {
           "id": "docs",
-          "title": "Technical Writer",
-          "team": "Docs & Community Group",
-          "type": "Full-time / Part-time / Remote",
-          "summary": "Own the Chinese language specification, guides, English and Japanese documentation, and the ongoing improvement of the example library and tutorials.",
+          "title": "Documentation and Localization",
+          "team": "Docs & Localization",
+          "type": "Long-term contribution / self-introduction",
+          "summary": "Chinese spec and guides, example verification, and English/Japanese translation and proofreading.",
           "responsibilities": [
-            "Write and maintain the specification, guides, and release notes",
-            "Proofread examples against real compiler output",
-            "Drive localization of English and Japanese documentation"
+            "Maintain the spec, guides and release notes",
+            "Compile and verify example outputs",
+            "Keep English and Japanese docs in sync"
           ],
           "requirements": [
-            "Excellent Chinese technical writing skills",
-            "Able to understand compiler behavior and verify it by actually running it",
-            "Fluency in reading and writing English or Japanese is a plus"
+            "Clear technical writing in Chinese",
+            "Able to understand compiler behavior and verify it by running it",
+            "Fluent English or Japanese is a plus"
           ]
         },
         {
           "id": "community",
-          "title": "Community and Ecosystem Manager",
-          "team": "Docs & Community Group",
-          "type": "Full-time / Remote",
-          "summary": "Own community operations, contributor support, ecosystem partnerships, and online and offline events.",
+          "title": "Community and Ecosystem",
+          "team": "Community & Ecosystem",
+          "type": "Long-term contribution / self-introduction",
+          "summary": "Issue triage, contribution guides, external project listings and teaching materials.",
           "responsibilities": [
-            "Maintain communication channels and community guidelines",
-            "Support external projects, tutorials, and courses",
-            "Organize release notes and community events"
+            "Triage issue reproductions and labels",
+            "Maintain contribution guides and the example index",
+            "Collect external projects, tutorials and course materials"
           ],
           "requirements": [
-            "Experience in open-source or developer communities",
-            "Clear communication and an organized working style",
-            "Understand programming languages and developer tools"
+            "Open-source community or technical writing experience",
+            "Clear communication and organized habits",
+            "Understanding of programming languages and developer tools"
           ]
         }
       ],
-      "responsibilitiesLabel": "What you'll do",
-      "requirementsLabel": "What we're looking for",
-      "apply": "Apply for this role"
+      "responsibilitiesLabel": "What you can do",
+      "requirementsLabel": "Useful background",
+      "apply": "Introduce yourself or join the discussion"
     },
     "process": {
-      "eyebrow": "Hiring process",
-      "title": "Four steps to get to know each other.",
+      "eyebrow": "How we work",
+      "title": "Start with an issue, not an interview.",
       "steps": [
         {
-          "title": "Apply",
-          "desc": "Send an open application through GitHub with your area, experience, and any public work or code."
+          "title": "Pick one concrete issue",
+          "desc": "Choose a docs mistake, failing test or small scoped request from GitHub or Gitee issues."
         },
         {
-          "title": "Background conversation",
-          "desc": "A roughly 45-minute online chat about your experience, interests, and how you understand Yayan."
+          "title": "Send a small change",
+          "desc": "Follow the spec and existing style, and explain why the change is needed and how you verified it."
         },
         {
-          "title": "Practical task",
-          "desc": "A small, real task related to the role — fixing an issue or writing a doc, for example — paid at normal rates."
+          "title": "Review and verify",
+          "desc": "Maintainer and contributors check tests, edge cases and spec sync; syntax changes update snapshots."
         },
         {
-          "title": "Mutual fit",
-          "desc": "Talk with the team about how we work and our goals; if both sides agree, collaboration begins."
+          "title": "Keep collaborating",
+          "desc": "Sustained contributors can join broader review and design discussions; paid work or sponsorship is discussed separately."
         }
       ]
     },
     "benefits": {
-      "title": "What we offer",
+      "title": "What we can offer",
       "items": [
-        "Remote-first with flexible hours",
-        "Competitive compensation and incentives for long-term contributors",
-        "Equipment and learning budget",
-        "One in-person team gathering each year (when conditions allow)",
-        "Direct involvement in language design and release decisions"
+        "A public record and credit for contributions",
+        "Direct technical discussion with the maintainer",
+        "Acknowledgment in release notes when you wish",
+        "Separate discussion for company partnerships, sponsorship or custom support"
       ]
     },
     "apply": {
-      "title": "How to apply",
-      "lead": "Applications are currently accepted through the public GitHub repository. Open an issue whose title starts with [申请], stating the role, your time zone, relevant experience, and links to your work. We will reply within a week of receiving it.",
-      "primary": "Apply on GitHub",
-      "secondary": "Meet the team",
-      "note": "Yayan is an equal-opportunity project and does not discriminate on the basis of gender, region, education, age, or physical condition."
+      "title": "How to introduce yourself or discuss collaboration",
+      "lead": "Open a GitHub issue starting with [Introduction] or [Partnership], stating your area, availability and relevant experience or work. Whether paid, the rate and scope are discussed case by case; there is no fixed hiring process or headcount.",
+      "primary": "Open an introduction issue on GitHub",
+      "secondary": "Browse repository issues",
+      "note": "Do not include phone numbers, home addresses or other private information in a public issue; public work or code links are enough.",
+      "eyebrow": "Self-introduction and partnership"
     }
   },
   "sponsors": {
     "meta": {
-      "title": "Sponsor Yayan — Support Chinese Programming Infrastructure",
-      "description": "Sponsor the Yayan project: support the long-term maintenance of the language specification, compiler, runtime, documentation localization, and community infrastructure."
+      "title": "Sponsor Yayan — Support Ongoing Maintenance",
+      "description": "Support ongoing Yayan maintenance through GitHub Sponsors or company partnerships, covering hosting, test hardware, documentation localization and maintenance time."
     },
     "hero": {
       "eyebrow": "Sponsorship",
-      "title": "Take mother-tongue programming further.",
-      "lead": "Yayan is sustained by continuous maintenance in public repositories. Sponsorships go toward infrastructure, documentation localization, community operations, and developer experience, so the language and toolchain can evolve steadily over the long term.",
+      "title": "Support ongoing Yayan maintenance.",
+      "lead": "Yayan advances through maintenance and contributions in public repositories. Sponsorship covers real costs such as domain and hosting, test hardware, documentation localization and maintenance time. Language design still follows the public spec and review, independent of sponsorship.",
       "primary": "Sponsor via GitHub Sponsors",
       "secondary": "Corporate partnerships"
     },
     "why": {
       "eyebrow": "Why sponsor",
-      "title": "You're supporting more than a language.",
+      "title": "Make routine maintenance more sustainable.",
       "items": [
         {
-          "title": "Long-term specification maintenance",
-          "desc": "The specification needs ongoing proofreading, example verification, and conformance snapshots; sponsorship lets maintainers commit steady time to it."
+          "title": "Hosting and infrastructure",
+          "desc": "Domain and server costs for the website, download packages, search index and docs hosting."
         },
         {
-          "title": "Trilingual docs and localization",
-          "desc": "Guides, specification annotations, and teaching examples in Chinese, English, and Japanese all need professional writing and localization."
+          "title": "Test hardware and cross-platform checks",
+          "desc": "Real devices or virtual machines are needed to verify Windows, Linux, macOS and bare-metal targets."
         },
         {
-          "title": "Cross-platform validation",
-          "desc": "Windows, Linux, macOS, and bare-metal targets need real devices and CI resources for testing."
+          "title": "Documentation and localization",
+          "desc": "Spec proofreading, guide maintenance, and translation updates for English and Japanese docs."
         },
         {
-          "title": "Open infrastructure",
-          "desc": "The website, search, playground, release packaging, and community events all depend on stable infrastructure."
+          "title": "Maintenance time",
+          "desc": "Issue replies, code review, releases and dependency updates take sustained time."
         }
       ]
     },
     "tiers": {
-      "eyebrow": "Sponsorship tiers",
-      "title": "Choose the way that fits you.",
-      "lead": "Individuals, teams, and companies can all sponsor. All tiers are processed through GitHub Sponsors and can be changed or canceled at any time.",
+      "eyebrow": "Ways to support",
+      "title": "Three support paths.",
+      "lead": "Individuals and teams can support monthly through GitHub Sponsors; company partnerships can discuss focus areas and attribution separately.",
       "items": [
         {
-          "name": "Individual Supporter",
-          "price": "¥30",
-          "period": "per month",
-          "desc": "For individual developers who use Yayan and want the project to keep improving.",
+          "name": "Individual supporter",
+          "period": "GitHub Sponsors · monthly",
+          "desc": "Support ongoing maintenance at whatever level you choose.",
           "features": [
-            "Supports ongoing language and documentation maintenance",
-            "Name listed as a sponsor (optional)",
-            "Community progress updates"
+            "Support hosting, testing and docs maintenance",
+            "Public or anonymous support",
+            "No fixed amount"
           ],
-          "cta": "Become a supporter",
+          "cta": "Open GitHub Sponsors",
           "featured": false
         },
         {
-          "name": "Team Sponsor",
-          "price": "¥300",
-          "period": "per month",
-          "desc": "For teams using Yayan in internal tools, teaching, or products.",
+          "name": "Team support",
+          "period": "GitHub Sponsors · monthly",
+          "desc": "For teams using Yayan in internal tools, teaching or products.",
           "features": [
-            "Everything in Individual Supporter",
-            "Team name and link displayed",
-            "Priority on monthly issue feedback",
-            "Acknowledgement in release notes"
+            "Support through GitHub Sponsors",
+            "Team name can be listed among supporters",
+            "Describe your use case in discussions"
           ],
-          "cta": "Sponsor as a team",
-          "featured": true
+          "cta": "Open GitHub Sponsors",
+          "featured": false
         },
         {
-          "name": "Corporate Sponsor",
-          "price": "Custom",
-          "period": "Annual partnership",
-          "desc": "For companies that want to engage deeply with language direction, ecosystem building, or talent partnerships.",
+          "name": "Company partnership",
+          "period": "Discussed separately",
+          "desc": "For companies that want to support a specific area, co-create content or discuss talent collaboration.",
           "features": [
-            "Everything in Team Sponsor",
-            "Corporate partner placement on the website",
-            "Technical exchange and tailored support",
-            "Joint ecosystem events and content"
+            "Agree focus areas and attribution separately",
+            "Open a GitHub issue starting with [Sponsorship]",
+            "Contracts, invoices and settlement depend on region"
           ],
-          "cta": "Contact for partnerships",
+          "cta": "Start a partnership discussion",
           "featured": false
         }
       ]
@@ -1384,60 +1400,57 @@
       "title": "Where every sponsorship goes.",
       "items": [
         {
-          "label": "Docs and localization",
-          "percent": 30,
-          "desc": "Specification, guides, trilingual translation, and example proofreading"
+          "label": "Hosting and infrastructure",
+          "desc": "Hosting for the website, download packages, docs and search index."
         },
         {
-          "label": "Infrastructure and domains",
-          "percent": 25,
-          "desc": "Website, builds, CI, and release hosting"
+          "label": "Test hardware and verification",
+          "desc": "Real devices or virtual machines across architectures and systems."
         },
         {
-          "label": "Community and events",
-          "percent": 20,
-          "desc": "Contributor support, online and offline exchange, and teaching materials"
+          "label": "Documentation and localization",
+          "desc": "Spec proofreading, guide maintenance and trilingual doc updates."
         },
         {
-          "label": "Hardware and cross-platform testing",
-          "percent": 15,
-          "desc": "Real test devices across architectures and operating systems"
+          "label": "Maintenance time",
+          "desc": "Issue replies, code review and releases."
         },
         {
           "label": "Reserve",
-          "percent": 10,
-          "desc": "Unexpected expenses and long-term maintenance"
+          "desc": "For unexpected costs and long-term maintenance."
         }
-      ]
+      ],
+      "lead": "No fixed percentages; these are priority uses, and actual allocation depends on yearly needs and income."
     },
     "faq": {
       "title": "Sponsorship FAQ",
       "items": [
         {
           "q": "How are sponsorship funds used?",
-          "desc": "Mainly for documentation localization, infrastructure, community operations, cross-platform testing, and a reserve. A brief annual review of how funds were used is published on the blog and in the news."
+          "desc": "For real expenses such as hosting, test hardware, documentation localization and maintenance. Actual use follows the GitHub Sponsors page and real spending; no fixed percentages are promised."
         },
         {
-          "q": "Can I designate how my sponsorship is used?",
-          "desc": "Yes. Corporate sponsors can agree on a specific area during partnership discussions, such as documentation localization or cross-platform testing."
+          "q": "Can I direct my sponsorship to a specific use?",
+          "desc": "Company partnerships can agree on focus areas; individual support goes into the general pool for the most pressing routine costs."
         },
         {
           "q": "Are invoices or contracts available?",
-          "desc": "Annual corporate partnerships can negotiate contracts and payment arrangements; please state your country or region and requirements in your partnership inquiry."
+          "desc": "Company partnerships can discuss contracts, invoices and settlement. Individual support runs through GitHub Sponsors; invoice availability depends on the platform and region, so please ask first."
         },
         {
           "q": "Does sponsorship influence language design?",
-          "desc": "Language design still follows the public specification, technical review, and community consensus. Sponsors get communication and feedback channels, but do not buy technical decision-making power."
+          "desc": "No. Language design follows the public spec, technical review and real usage feedback. Sponsors can give input but do not buy technical decision-making."
         },
         {
-          "q": "How do I cancel a sponsorship?",
-          "desc": "Adjust your tier or cancel at any time through GitHub Sponsors subscription management; charges already incurred are handled under the platform's rules."
+          "q": "How do I cancel?",
+          "desc": "Manage or cancel your subscription in GitHub Sponsors; charges already made follow the platform rules."
         }
-      ]
+      ],
+      "eyebrow": "FAQ"
     },
     "cta": {
       "title": "Become a Yayan supporter.",
-      "lead": "Individual support starts at one tier per month; for corporate partnerships, feel free to get in touch directly.",
+      "lead": "Individuals can start with GitHub Sponsors; company partnerships can open a discussion directly.",
       "primary": "Open GitHub Sponsors",
       "secondary": "Meet the team"
     }

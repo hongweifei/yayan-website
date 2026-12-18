@@ -428,24 +428,17 @@
 .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .tier-card { position: relative; display: flex; flex-direction: column; padding: 28px 26px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
 .tier-card--featured { border-color: var(--accent); box-shadow: var(--shadow-md); }
-.tier-badge { position: absolute; top: -11px; left: 26px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-contrast); font-size: 10.5px; font-weight: 600; }
 .tier-card h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--ink); }
-.tier-price { display: flex; align-items: baseline; gap: 6px; margin-top: 12px; }
-.tier-price strong { font-family: var(--font-serif); font-size: 38px; font-weight: 800; color: var(--ink); line-height: 1; }
-.tier-price span { color: var(--faint); font-size: 12px; }
+.tier-period { display: inline-flex; align-self: flex-start; margin-top: 10px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .tier-desc { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.8; flex: 1; }
 .tier-card .check-list { margin: 18px 0 22px; }
 .tier-card .btn { width: 100%; }
 .funds-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
 .funds-copy .section-desc { margin-top: 12px; }
-.funds-bars { display: flex; flex-direction: column; gap: 18px; }
-.fund-row { display: flex; flex-direction: column; gap: 5px; }
-.fund-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.fund-head strong { font-size: 14px; color: var(--ink); }
-.fund-head span { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
-.fund-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-.fund-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--gold))); }
-.fund-row p { color: var(--muted); font-size: 11.5px; }
+.funds-list { display: flex; flex-direction: column; border-top: 1px solid var(--line-strong); }
+.fund-item { padding: 16px 2px; border-bottom: 1px solid var(--line); }
+.fund-item h3 { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--ink); }
+.fund-item p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 
 .not-found { padding: 72px 0 88px; }
 .not-found-inner { position: relative; text-align: center; }

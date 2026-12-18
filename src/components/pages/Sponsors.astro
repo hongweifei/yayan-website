@@ -16,7 +16,7 @@ const m: any = getPage(lang, 'site');
 const c: any = getCommon(lang);
 const p = m.sponsors;
 const L = (path: string) => localizePath(lang, path);
-const tierHref = (tier: any) => tier.name.includes('企业') || tier.name.includes('Enterprise') || tier.name.includes('企業') ? `${SITE.github}/issues/new?title=${encodeURIComponent('[赞助合作] ')}` : SITE.sponsors;
+const tierHref = (index: number) => index === 2 ? `${SITE.github}/issues/new?title=${encodeURIComponent('[赞助合作] ')}` : SITE.sponsors;
 ---
 
 <Base lang={lang} title={p.meta.title} description={p.meta.description} section="sponsors" currentPath="/sponsors/" alternatePaths={alternatePaths} bodyClass="sponsors-page">
@@ -59,14 +59,13 @@ const tierHref = (tier: any) => tier.name.includes('企业') || tier.name.includ
       <div class="tier-grid">
         {p.tiers.items.map((tier: any, index: number) => (
           <article class:list={['tier-card', { 'tier-card--featured': tier.featured }]} style={`--reveal-delay:${index * 80}ms`}>
-            {tier.featured && <span class="tier-badge">{lang === 'zh' ? '推荐' : lang === 'ja' ? 'おすすめ' : 'Recommended'}</span>}
             <h3>{tier.name}</h3>
-            <div class="tier-price"><strong>{tier.price}</strong><span>{tier.period}</span></div>
+            <p class="tier-period">{tier.period}</p>
             <p class="tier-desc">{tier.desc}</p>
             <ul class="check-list">
               {tier.features.map((feature: string) => <li><Icon name="check" size={14} /> {feature}</li>)}
             </ul>
-            <a class:list={['btn', tier.featured ? 'btn-primary' : 'btn-secondary']} href={tierHref(tier)} target="_blank" rel="noopener noreferrer">{tier.cta} <Icon name="arrow-up-right" size={14} /></a>
+            <a class:list={['btn', tier.featured ? 'btn-primary' : 'btn-secondary']} href={tierHref(index)} target="_blank" rel="noopener noreferrer">{tier.cta} <Icon name="arrow-up-right" size={14} /></a>
           </article>
         ))}
       </div>
@@ -79,13 +78,12 @@ const tierHref = (tier: any) => tier.name.includes('企业') || tier.name.includ
         <div class="funds-copy reveal">
           <span class="eyebrow">{p.funds.eyebrow}</span>
           <h2 class="section-title">{p.funds.title}</h2>
-          <p class="section-desc">{p.tiers.lead}</p>
+          <p class="section-desc">{p.funds.lead}</p>
         </div>
-        <div class="funds-bars reveal">
+        <div class="funds-list reveal">
           {p.funds.items.map((item: any) => (
-            <div class="fund-row">
-              <div class="fund-head"><strong>{item.label}</strong><span>{item.percent}%</span></div>
-              <div class="fund-bar"><span style={`width:${item.percent}%`}></span></div>
+            <div class="fund-item">
+              <h3>{item.label}</h3>
               <p>{item.desc}</p>
             </div>
           ))}
@@ -98,7 +96,7 @@ const tierHref = (tier: any) => tier.name.includes('企业') || tier.name.includ
     <div class="container-narrow">
       <div class="section-head reveal">
         <div class="section-head-main">
-          <span class="eyebrow">FAQ</span>
+          <span class="eyebrow">{p.faq.eyebrow}</span>
           <h2 class="section-title">{p.faq.title}</h2>
         </div>
       </div>
