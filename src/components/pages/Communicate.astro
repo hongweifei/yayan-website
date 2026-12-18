@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { SITE, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import { highlightBlock } from '../../lib/highlight.mjs';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const p = m.communicate;
+const L = (path: string) => localizePath(lang, path);
+const isExternal = (href: string) => /^https?:/.test(href);
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} section="communicate" currentPath="/communicate/" alternatePaths={alternatePaths} bodyClass="communicate-page">
+  <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead}>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-primary btn-lg" href={SITE.github} target="_blank" rel="noopener noreferrer"><Icon name="brand:github" size={17} /> {p.hero.primary}</a>
+      <a class="btn btn-secondary btn-lg" href="#template">{p.hero.secondary} <Icon name="arrow-down" size={16} /></a>
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">Channels</span>
+          <h2 class="section-title">{p.channels.title}</h2>
+          <p class="section-desc">{p.channels.lead}</p>
+        </div>
+      </div>
+      <div class="channel-grid grid-2">
+        {p.channels.items.map((item: any) => {
+          const href = isExternal(item.href) ? item.href : L(item.href);
+          return (
+            <a class="channel-card channel-card--large reveal" href={href} target={isExternal(item.href) ? '_blank' : undefined} rel={isExternal(item.href) ? 'noopener noreferrer' : undefined}>
+              <div class="channel-card-head">
+                <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+                <span class="tag tag--accent">{item.tag}</span>
+              </div>
+              <h3>{item.name}</h3>
+              <p>{item.desc}</p>
+              <span class="channel-card-link">{item.label} <Icon name="arrow-up-right" size={14} /></span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.ask.eyebrow}</span>
+          <h2 class="section-title">{p.ask.title}</h2>
+        </div>
+      </div>
+      <div class="ask-grid grid-4">
+        {p.ask.items.map((item: any, index: number) => (
+          <article class="ask-card reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <span class="ask-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="template">
+    <div class="container">
+      <div class="template-grid">
+        <div class="template-copy reveal">
+          <span class="eyebrow">Template</span>
+          <h2 class="section-title">{p.template.title}</h2>
+          <p class="section-desc">{p.template.desc}</p>
+          <div class="template-response">
+            <h3>{p.response.title}</h3>
+            {p.response.items.map((item: any, index: number) => (
+              <div class="template-response-item">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <p><strong>{item.title}</strong>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="template-code reveal" set:html={highlightBlock(p.template.code, 'markdown')} />
+      </div>
+      <div class="security-card reveal">
+        <div class="security-icon"><Icon name="shield-alert" size={22} /></div>
+        <div>
+          <h3>{p.security.title}</h3>
+          <p>{p.security.desc}</p>
+        </div>
+        <a class="btn btn-secondary" href={`${SITE.github}/security/advisories`} target="_blank" rel="noopener noreferrer">{p.security.link} <Icon name="arrow-up-right" size={14} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="section-title">{p.cta.title}</h2>
+          <p class="section-desc">{p.cta.lead}</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href={L('docs/')}>{p.cta.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+          <a class="btn btn-secondary btn-lg" href={L('community/')}>{p.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

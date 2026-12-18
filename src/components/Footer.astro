@@ -1,0 +1,98 @@
+---
+import { SITE, localizePath } from '../data/site';
+import type { Lang } from '../data/site';
+import { getCommon } from '../i18n';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = getCommon(lang);
+const L = (path: string) => localizePath(lang, path);
+const rssHref = lang === 'zh' ? '/rss.xml' : `/${lang}/rss.xml`;
+---
+
+<footer class="site-footer">
+  <div class="container-wide footer-main">
+    <div class="footer-brand">
+      <a class="brand footer-logo" href={L('/')} aria-label={`${SITE.name} ${SITE.latin}`}>
+        <Logo size={42} />
+      </a>
+      <p class="footer-tagline">{c.footer.tagline}</p>
+      <p class="footer-desc">{c.footer.description}</p>
+      <div class="footer-social">
+        <a class="footer-social-link" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <Icon name="brand:github" size={18} />
+        </a>
+        <a class="footer-social-link" href={SITE.gitee} target="_blank" rel="noopener noreferrer" aria-label="Gitee">
+          <Icon name="brand:gitee" size={18} />
+        </a>
+        <a class="footer-social-link" href={rssHref} aria-label={c.footer.rssLabel}>
+          <Icon name="rss" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h3 class="footer-col-title">{c.footer.groups.language}</h3>
+        <ul>
+          <li><a href={L('about/')}>{c.footer.links.about}</a></li>
+          <li><a href={L('learn/')}>{c.footer.links.learn}</a></li>
+          <li><a href={L('docs/')}>{c.footer.links.docs}</a></li>
+          <li><a href={L('playground/')}>{c.footer.links.playground}</a></li>
+          <li><a href={L('download/')}>{c.footer.links.download}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">{c.footer.groups.resources}</h3>
+        <ul>
+          <li><a href={L('news/')}>{c.footer.links.news}</a></li>
+          <li><a href={L('blog/')}>{c.footer.links.blog}</a></li>
+          <li><a href={L('docs/spec-01/')}>{c.footer.links.spec}</a></li>
+          <li><a href={L('learn/#examples')}>{c.footer.links.examples}</a></li>
+          <li><a href={L('news/#timeline')}>{c.footer.links.versions}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">{c.footer.groups.community}</h3>
+        <ul>
+          <li><a href={L('community/')}>{c.footer.links.community}</a></li>
+          <li><a href={L('communicate/')}>{c.footer.links.communicate}</a></li>
+          <li><a href={L('team/')}>{c.footer.links.team}</a></li>
+          <li><a href={L('jobs/')}>{c.footer.links.jobs}</a></li>
+          <li><a href={L('sponsors/')}>{c.footer.links.sponsors}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--connect">
+        <h3 class="footer-col-title">{c.footer.groups.connect}</h3>
+        <p class="footer-connect-text">{c.footer.connectText}</p>
+        <a class="footer-rss" href={rssHref}>
+          <Icon name="rss" size={15} />
+          <span>{c.footer.rssLabel}</span>
+          <span class="footer-rss-path">{rssHref}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-wide footer-bottom">
+    <div class="footer-bottom-left">
+      <span>{c.footer.copyright}</span>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <span class="footer-slogan">{c.footer.slogan}</span>
+    </div>
+    <div class="footer-bottom-right">
+      <span class="footer-version">v{SITE.devVersion} {lang === 'en' ? 'dev build' : lang === 'ja' ? '開発版' : '开发版'} · v{SITE.version} {lang === 'en' ? 'stable' : lang === 'ja' ? '安定版' : '稳定发布'}</span>
+      <a href={L('download/')}>{c.footer.links.download}</a>
+      <a href={L('sponsors/')}>{c.footer.links.sponsors}</a>
+    </div>
+  </div>
+  <div class="footer-watermark" aria-hidden="true">雅言</div>
+</footer>

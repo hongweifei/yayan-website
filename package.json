@@ -1,0 +1,31 @@
+{
+  "name": "yayan-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "node scripts/build-content.mjs && astro dev",
+    "build": "node scripts/build-content.mjs && astro build && node scripts/postbuild.mjs && pagefind --site dist",
+    "preview": "astro preview",
+    "verify": "node tests/verify.mjs",
+    "assets": "node scripts/build-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "astro": "^7.5.2",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.1.0",
+    "mermaid": "^13.0.0",
+    "pagefind": "^1.6.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

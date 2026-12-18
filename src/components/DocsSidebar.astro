@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import { localizePath } from '../data/site';
+import type { Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  current: string;
+  guides: any[];
+  spec: any[];
+  c: any;
+  m: any;
+}
+
+const { lang, current, guides, spec, c, m } = Astro.props;
+const L = (path: string) => localizePath(lang, path);
+const groups = ['getting-started', 'language', 'tooling', 'internals', 'reference'];
+---
+
+<nav class="docs-sidebar" aria-label={c.common.docsNav}>
+  <div class="docs-sidebar-section">
+    <a class:list={['docs-sidebar-home', { 'is-active': current === 'docs-home' }]} href={L('docs/')}>
+      <Icon name="book-open" size={16} /> {m.docs.hub}
+    </a>
+  </div>
+
+  {groups.map((group) => {
+    const items = guides.filter((guide) => guide.group === group);
+    if (!items.length) return null;
+    return (
+      <div class="docs-sidebar-section">
+        <h3 class="docs-sidebar-title">{c.docGroups[group]}</h3>
+        <ul>
+          {items.map((guide) => (
+            <li>
+              <a class:list={['docs-sidebar-link', { 'is-active': current === guide.slug }]} href={L(`docs/${guide.slug}/`)} aria-current={current === guide.slug ? 'page' : undefined}>
+                {guide.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+
+  <div class="docs-sidebar-section">
+    <h3 class="docs-sidebar-title">{c.docGroups.spec} <span class="docs-sidebar-badge">中文</span></h3>
+    <ul class="docs-sidebar-spec">
+      {spec.map((chapter: any) => (
+        <li>
+          <a class:list={['docs-sidebar-link docs-sidebar-spec-link', { 'is-active': current === chapter.slug }]} href={`/docs/${chapter.slug}/`} aria-current={current === chapter.slug ? 'page' : undefined}>
+            <span class="docs-sidebar-num">{chapter.number}</span>
+            <span>{chapter.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

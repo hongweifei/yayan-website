@@ -1,0 +1,304 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { SITE, TARGETS, DOWNLOADS, localizePath, formatDate } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import { highlightBlock } from '../../lib/highlight.mjs';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const d = m.download;
+const L = (path: string) => localizePath(lang, path);
+
+const winZip = DOWNLOADS.windows;
+const winCommands = `.\\雅言.exe 版本\n.\\雅言.exe 编译 .\\示例\\文章体.雅 -o .\\文章体.exe\n.\\文章体.exe`;
+const unixCommands = `dub build --build=release\n./构建/雅言 编译 ./示例/文章体.雅 -o ./文章体\n./文章体`;
+const verifyWin = `Get-FileHash .\\${winZip.file} -Algorithm SHA256`;
+const verifyUnix = `sha256sum ${winZip.file}\ncmp <(sha256sum ${winZip.file} | cut -d' ' -f1) <(cat ${winZip.file}.sha256)`;
+
+const statusKey: Record<string, 'download' | 'build' | 'bundled'> = {
+  'windows-x86_64': 'download',
+  'windows-aarch64': 'build',
+  'linux-x86_64': 'build',
+  'linux-aarch64': 'build',
+  'macos-x86_64': 'build',
+  'macos-arm64': 'build',
+  baremetal: 'bundled',
+};
+const statusHref: Record<string, string> = {
+  download: winZip.url,
+  build: L('docs/install/'),
+  bundled: L('docs/targets/'),
+};
+const history = (content.news[lang] || []).slice(0, 5);
+---
+
+<Base lang={lang} title={d.meta.title} description={d.meta.description} section="download" currentPath="/download/" alternatePaths={alternatePaths} bodyClass="download-page">
+  <PageHero eyebrow={d.hero.eyebrow} title={d.hero.title} lead={d.hero.lead}>
+    <div class="page-hero-meta">
+      {d.hero.badges.map((badge: string) => <span class="meta-pill"><Icon name="check" size={13} /> {badge}</span>)}
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="download-hero-card reveal">        <div class="download-hero-main">
+          <span class="platform-badge"><Icon name="brand:windows" size={15} /> Windows</span>
+          <h2>{d.latest.windowsTitle}</h2>
+          <p class="download-hero-desc">{d.latest.windowsDesc}</p>
+          <div class="download-file-row">
+            <code>{d.latest.windowsFile}</code>
+            <span class="tag">{winZip.size}</span>
+          </div>
+          <div class="download-sha-box">
+            <span>{d.latest.shaLabel}</span>
+            <code>{winZip.sha256}</code>
+          </div>
+          <div class="download-hero-actions">
+            <a class="btn btn-primary btn-lg" href={winZip.url} download>
+              <Icon name="download" size={18} /> {d.latest.windowsCta}
+            </a>
+            <a class="btn btn-secondary btn-lg" href={L('news/release-0-50/')}>{d.latest.notesCta}</a>
+          </div>
+          <div class="download-hero-links">
+            <a class="link-arrow" href={`${winZip.shaUrl}`} download>{d.latest.shaLabel} (.sha256) <Icon name="file-down" size={14} /></a>
+            <a class="link-arrow" href={SITE.releases} target="_blank" rel="noopener noreferrer">{d.latest.releasesCta} <Icon name="arrow-up-right" size={14} /></a>
+          </div>
+        </div>
+        <div class="download-hero-visual" aria-hidden="true">
+          <div class="download-package">
+            <div class="package-top"><span class="package-dot"></span><span>{winZip.file}</span></div>
+            <div class="package-body">
+              <div class="package-seal">雅</div>
+              <div class="package-lines">
+                <span></span><span></span><span></span>
+                <span class="short"></span>
+              </div>
+              <div class="package-meta"><span>{winZip.version}</span><span>x86_64</span><span>PE32+</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stable-release-strip reveal">
+        <span class="tag tag--jade">{d.stable.badge}</span>
+        <div class="stable-release-main">
+          <strong>{d.stable.title}</strong>
+          <p>{d.stable.desc}</p>
+        </div>
+        <code class="stable-release-commit">{d.stable.commitLabel} d631ff9</code>
+        <a class="link-arrow" href={L('news/release-0-50/')}>{d.stable.releaseCta} <Icon name="arrow-right" size={14} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">Platforms</span>
+          <h2 class="section-title">{d.platforms.title}</h2>
+          <p class="section-desc">{d.platforms.desc}</p>
+        </div>
+      </div>
+      <div class="platform-table-card reveal">
+        <div class="table-scroll">
+          <table class="data-table data-table--platform">
+            <thead>
+              <tr>
+                <th>{d.platforms.columns.target}</th>
+                <th>{d.platforms.columns.os}</th>
+                <th>{d.platforms.columns.arch}</th>
+                <th>{d.platforms.columns.format}</th>
+                <th>{d.platforms.columns.status}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TARGETS.map((t) => {
+                const key = statusKey[t.id] || 'build';
+                return (
+                  <tr>
+                    <td class="mono-cell">{t.id}</td>
+                    <td>{t.os}</td>
+                    <td>{t.arch}</td>
+                    <td><span class="tag">{t.format}</span></td>
+                    <td>
+                      {key === 'download' ? (
+                        <a class="status-link status-link--accent" href={statusHref[key]} download><Icon name="download" size={13} /> {d.platforms.statuses[key]}</a>
+                      ) : (
+                        <a class="status-link" href={statusHref[key]}>{d.platforms.statuses[key]} <Icon name="arrow-right" size={13} /></a>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note"><Icon name="info" size={14} /> {d.platforms.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">Get Started</span>
+          <h2 class="section-title">{d.install.title}</h2>
+          <p class="section-desc">{d.install.desc}</p>
+        </div>
+      </div>
+      <div class="install-grid reveal" data-tabs>
+        <div class="install-tabs" role="tablist">
+          {d.install.tabs.map((tab: any, index: number) => (
+            <button type="button" role="tab" class:list={['filter-tab', { 'is-active': index === 0 }]} data-tab={tab.id} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}>{tab.label}</button>
+          ))}
+        </div>
+        <div class="install-panel" data-tab-panel="windows">
+          <ol class="step-list">
+            {d.install.steps.map((step: string) => <li>{step}</li>)}
+          </ol>
+          <div set:html={highlightBlock(winCommands, 'powershell')} />
+        </div>
+        <div class="install-panel" data-tab-panel="unix" hidden>
+          <p class="install-note">{d.install.unixNote}</p>
+          <div set:html={highlightBlock(unixCommands, 'sh')} />
+        </div>
+        <p class="install-note">{d.install.commandNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="download-info-grid">
+        <article class="info-card reveal">
+          <h2 class="info-card-title"><Icon name="shield-check" size={19} /> {d.verify.title}</h2>
+          <p class="info-card-desc">{d.verify.desc}</p>
+          <p class="code-caption">{d.verify.windows}</p>
+          <div set:html={highlightBlock(verifyWin, 'powershell')} />
+          <p class="code-caption">{d.verify.unix}</p>
+          <div set:html={highlightBlock(verifyUnix, 'sh')} />
+        </article>
+        <div class="download-info-stack">
+          <article class="info-card reveal">
+            <h2 class="info-card-title"><Icon name="package" size={19} /> {d.contents.title}</h2>
+            <ul class="check-list">
+              {d.contents.items.map((item: string) => <li><Icon name="check" size={14} /> {item}</li>)}
+            </ul>
+          </article>
+          <article class="info-card reveal">
+            <h2 class="info-card-title"><Icon name="monitor-check" size={19} /> {d.requirements.title}</h2>
+            <ul class="check-list">
+              {d.requirements.items.map((item: string) => <li><Icon name="check" size={14} /> {item}</li>)}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">CLI</span>
+          <h2 class="section-title">{d.cli.title}</h2>
+          <p class="section-desc">{d.cli.desc}</p>
+        </div>
+        <a class="link-arrow section-link" href={L('docs/cli/')}>{d.cli.link} <Icon name="arrow-right" size={15} /></a>
+      </div>
+      <div class="cli-table-card reveal">
+        <div class="table-scroll">
+          <table class="data-table data-table--cli">
+            <tbody>
+              {d.cli.rows.map((row: any) => (
+                <tr>
+                  <td><code class="inline-code">{row.cmd}</code></td>
+                  <td>{row.desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="source-grid">
+        <div class="source-copy reveal">
+          <span class="eyebrow">Source</span>
+          <h2 class="section-title">{d.source.title}</h2>
+          <p class="section-desc">{d.source.desc}</p>
+          <p class="install-note">{d.source.note}</p>
+          <a class="btn btn-secondary" href={L('docs/install/')}>{d.source.link} <Icon name="arrow-right" size={15} class="icon-shift" /></a>
+        </div>
+        <div class="source-code reveal" set:html={highlightBlock(`git clone https://github.com/hongweifei/yayan.git\ndub build --build=release\n./构建/雅言 版本\ndub run --config=打包 -- --目标 windows-x86_64`, 'sh')} />
+      </div>
+      <div class="baremetal-card reveal">
+        <div class="baremetal-icon"><Icon name="terminal" size={24} /></div>
+        <div>
+          <h3>{d.baremetal.title}</h3>
+          <p>{d.baremetal.desc}</p>
+        </div>
+        <a class="link-arrow" href={L('docs/targets/')}>{d.baremetal.link} <Icon name="arrow-right" size={15} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">History</span>
+          <h2 class="section-title">{d.history.title}</h2>
+          <p class="section-desc">{d.history.lead}</p>
+        </div>
+        <a class="link-arrow section-link" href={L('news/')}>{d.history.all} <Icon name="arrow-right" size={15} /></a>
+      </div>
+      <div class="release-list reveal">
+        {history.map((post: any) => (
+          <a class="release-row" href={localizePath(lang, `news/${post.slug}/`)}>
+            <span class="release-version">{post.title.match(/0\.\d+/)?.[0] || ''}</span>
+            <span class="release-main">
+              <strong>{post.title}</strong>
+              <small>{post.summary}</small>
+            </span>
+            <time datetime={post.date}>{formatDate(post.date, lang)}</time>
+            <Icon name="arrow-right" size={16} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container-narrow">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">{d.faq.title}</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        {d.faq.items.map((item: any, index: number) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>{item.q} <Icon name="plus" size={16} /></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

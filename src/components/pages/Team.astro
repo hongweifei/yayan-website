@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { SITE, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const p = m.team;
+const L = (path: string) => localizePath(lang, path);
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} section="team" currentPath="/team/" alternatePaths={alternatePaths} bodyClass="team-page">
+  <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead}>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-primary btn-lg" href={L('jobs/')}>{p.hero.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+      <a class="btn btn-secondary btn-lg" href={L('community/')}>{p.hero.secondary}</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <article class="founder-card reveal">
+        <div class="founder-avatar" aria-hidden="true">
+          <span>雅</span>
+          <small>YAYAN</small>
+        </div>
+        <div class="founder-main">
+          <span class="tag tag--accent">{p.founder.tag}</span>
+          <h2>{p.founder.name}</h2>
+          <p class="founder-role">{p.founder.role}</p>
+          <p class="founder-bio">{p.founder.bio}</p>
+          <div class="founder-links">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/hongweifei" target="_blank" rel="noopener noreferrer"><Icon name="brand:github" size={15} /> {p.founder.link}</a>
+            <a class="btn btn-ghost btn-sm" href={`${SITE.github}/commits/main`} target="_blank" rel="noopener noreferrer">{p.founder.repo} <Icon name="arrow-up-right" size={14} /></a>
+          </div>
+        </div>
+        <div class="founder-seal" aria-hidden="true">
+          <span>言</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.groups.eyebrow}</span>
+          <h2 class="section-title">{p.groups.title}</h2>
+          <p class="section-desc">{p.groups.lead}</p>
+        </div>
+      </div>
+      <div class="team-groups">
+        {p.groups.items.map((group: any, index: number) => (
+          <article class="team-group reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <span class="team-group-num">{String(index + 1).padStart(2, '0')}</span>
+            <div class="team-group-main">
+              <div class="team-group-head">
+                <h3>{group.name}</h3>
+                <span class="team-group-en">{group.en}</span>
+              </div>
+              <p>{group.desc}</p>
+              <div class="team-group-tags">
+                {group.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+              </div>
+            </div>
+            <span class="team-group-mark" aria-hidden="true"><Icon name="users" size={22} /></span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.how.eyebrow}</span>
+          <h2 class="section-title">{p.how.title}</h2>
+        </div>
+      </div>
+      <div class="how-grid grid-4">
+        {p.how.items.map((item: any, index: number) => (
+          <article class="how-card reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <span class="how-icon"><Icon name={['file-text', 'test-tube', 'git-commit-horizontal', 'messages-square'][index]} size={20} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="section-title">{p.cta.title}</h2>
+          <p class="section-desc">{p.cta.lead}</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href={L('jobs/')}>{p.cta.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+          <a class="btn btn-secondary btn-lg" href={L('sponsors/')}>{p.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

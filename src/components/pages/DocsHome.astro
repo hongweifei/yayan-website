@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import DocsSidebar from '../DocsSidebar.astro';
+import { localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const d = m.docs;
+const L = (path: string) => localizePath(lang, path);
+const guides: any[] = (content.docs as any)[lang] || [];
+const spec: any[] = content.spec as any[];
+const groups = ['getting-started', 'language', 'tooling', 'internals', 'reference'];
+---
+
+<Base lang={lang} title={d.meta.title} description={d.meta.description} section="docs" currentPath="/docs/" alternatePaths={alternatePaths} bodyClass="docs-page">
+  <PageHero eyebrow={d.hero.eyebrow} title={d.hero.title} lead={d.hero.lead} variant="compact">
+    <div class="docs-hero-extra">
+      <button type="button" class="docs-search-trigger" data-search-open>
+        <Icon name="search" size={16} />
+        <span>{d.hero.search}</span>
+        <span class="docs-search-kbd"><span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+      </button>
+      <span class="meta-pill"><Icon name="tag" size={13} /> {d.hero.version}</span>
+      <span class="meta-pill"><Icon name="book-open" size={13} /> {guides.length} {d.guidesCount}</span>
+      <span class="meta-pill"><Icon name="file-text" size={13} /> {spec.length} {d.specCount}</span>
+    </div>
+  </PageHero>
+
+  <div class="container docs-layout docs-layout--home">
+    <aside class="docs-sidebar-wrap">
+      <DocsSidebar lang={lang} current="docs-home" guides={guides} spec={spec} c={c} m={m} />
+    </aside>
+    <div class="docs-main">
+      <section class="docs-quick">
+        {d.quick.map((item: any) => (
+          <a class="docs-quick-card reveal" href={L(item.href)}>
+            <span class="icon-badge"><Icon name={item.icon} size={20} /></span>
+            <span><strong>{item.title}</strong><small>{item.desc}</small></span>
+            <Icon name="arrow-right" size={15} />
+          </a>
+        ))}
+      </section>
+
+      <section class="docs-home-section">
+        <div class="docs-section-head">
+          <h2>{d.guidesTitle}</h2>
+          <p>{d.guidesDesc}</p>
+        </div>
+        {groups.map((group) => {
+          const items = guides.filter((guide) => guide.group === group);
+          if (!items.length) return null;
+          return (
+            <div class="docs-guide-group">
+              <h3 class="docs-guide-group-title">{c.docGroups[group]}</h3>
+              <div class="docs-guide-grid">
+                {items.map((guide) => (
+                  <a class="docs-guide-card reveal" href={L(`docs/${guide.slug}/`)}>
+                    <span class="docs-guide-meta">
+                      <span class="tag">{c.docGroups[group]}</span>
+                      <span>{guide.readingTime} {c.common.minRead}</span>
+                    </span>
+                    <strong>{guide.title}</strong>
+                    <p>{guide.description}</p>
+                    <span class="docs-guide-more">{guide.title} <Icon name="arrow-right" size={14} /></span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      <section class="docs-home-section">
+        <div class="docs-section-head">
+          <h2>{d.specTitle} <span class="tag tag--accent">{d.specBadge}</span></h2>
+          <p>{d.specDesc}</p>
+        </div>
+        <div class="spec-chapter-grid">
+          {spec.map((chapter) => (
+            <a class="spec-chapter-card reveal" href={`/docs/${chapter.slug}/`}>
+              <span class="spec-chapter-num">{String(chapter.number).padStart(2, '0')}</span>
+              <span class="spec-chapter-body">
+                <strong>{chapter.title}</strong>
+                <small>{chapter.lead}</small>
+              </span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Playground — Run Yayan in your browser",
+    "description": "Write and run Yayan programs in the browser, switch examples, inspect output and diagnostics, share links and download .雅 sources."
+  },
+  "hero": {
+    "eyebrow": "Playground",
+    "title": "Write a sentence. Run it.",
+    "lead": "Edit examples and run them in the browser to see real output and diagnostics. The playground supports a core subset of the Chinese syntax; every sample output is checked against the Yayan compiler.",
+    "note": "No installation · Share links and download sources"
+  },
+  "examples": "Examples",
+  "examplesHint": "Pick an example to start, or edit the code directly.",
+  "editorLabel": "Source editor",
+  "output": "Output",
+  "run": "Run",
+  "running": "Running…",
+  "reset": "Reset",
+  "share": "Share link",
+  "shared": "Link copied",
+  "download": "Download .雅",
+  "shortcut": "Ctrl + Enter to run",
+  "statusReady": "Ready",
+  "statusOk": "Run succeeded",
+  "statusError": "Has errors",
+  "statusIdle": "Not run yet",
+  "outputEmpty": "Run the program to see its output.",
+  "errorTitle": "Diagnostic",
+  "line": "line",
+  "column": "column",
+  "steps": "steps",
+  "verified": "Verified with the compiler",
+  "subsetNote": "The playground supports a core subset of the Chinese syntax. Use the desktop compiler for records, maps, enums, modules, external functions and bare-metal targets.",
+  "copyOutput": "Copy output",
+  "outputCopied": "Copied",
+  "clear": "Clear",
+  "docsLink": "Read the full syntax"
+}

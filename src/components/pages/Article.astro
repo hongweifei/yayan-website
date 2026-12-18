@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import CoverArt from '../CoverArt.astro';
+import { SITE, localizePath, formatDate } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  kind: 'news' | 'blog';
+  post: any;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, kind, post, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const t = m[kind];
+const a = m.article;
+const L = (path: string) => localizePath(lang, path);
+const posts: any[] = (content[kind] as any)[lang] || [];
+const index = posts.findIndex((item) => item.slug === post.slug);
+const prev = index > 0 ? posts[index - 1] : null;
+const next = index >= 0 && index < posts.length - 1 ? posts[index + 1] : null;
+const related = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
+const canonicalPath = `/${kind}/${post.slug}/`;
+const canonicalUrl = `${SITE.url}${L(canonicalPath)}`;
+const toc = post.toc || [];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.summary,
+  datePublished: post.date,
+  dateModified: post.date,
+  inLanguage: lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : 'en',
+  author: { '@type': 'Organization', name: lang === 'zh' ? '雅言团队' : lang === 'ja' ? '雅言チーム' : 'Yayan Team' },
+  publisher: { '@type': 'Organization', name: '雅言 YAYAN', url: SITE.url },
+  mainEntityOfPage: canonicalUrl,
+  image: `${SITE.url}/og-image.png`,
+};
+function postHref(item: any) {
+  return L(`/${kind}/${item.slug}/`);
+}
+function postTitle(item: any) {
+  return item.title;
+}
+---
+
+<Base lang={lang} title={`${post.title} — 雅言${kind === 'news' ? c.nav.news : c.nav.blog}`} description={post.summary} section={kind} currentPath={canonicalPath} alternatePaths={alternatePaths} ogType="article" jsonLd={jsonLd} bodyClass="article-page">
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+  <article class="article-layout container" data-article>
+    <header class="article-head">
+      <nav class="breadcrumb" aria-label={c.common.breadcrumb}>
+        <a href={L('/')}>{c.nav.home}</a>
+        <Icon name="chevron-right" size={13} />
+        <a href={L(`${kind}/`)}>{kind === 'news' ? c.nav.news : c.nav.blog}</a>
+        <Icon name="chevron-right" size={13} />
+        <span>{c.categories[post.category] || post.category}</span>
+      </nav>
+      <div class="article-tags">
+        <span class="tag tag--accent">{c.categories[post.category] || post.category}</span>
+        {post.tags.slice(0, 3).map((tag: string) => <span class="tag">{tag}</span>)}
+      </div>
+      <h1 class="article-title">{post.title}</h1>
+      <p class="article-summary">{post.summary}</p>
+      <div class="article-meta">
+        <span class="article-meta-item"><span class="article-avatar">雅</span> {post.author}</span>
+        <span class="article-meta-item"><Icon name="calendar" size={14} /> <time datetime={post.date}>{formatDate(post.date, lang)}</time></span>
+        <span class="article-meta-item"><Icon name="clock" size={14} /> {post.readingTime} {c.common.minRead}</span>
+        <button type="button" class="article-share" data-copy-link data-copied-label={a.linkCopied}>
+          <Icon name="link" size={14} /> <span class="copy-link-label">{a.share}</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="article-cover reveal">
+      <CoverArt cover={post.cover} label={c.covers[post.cover] || ''} />
+    </div>
+
+    <div class="article-body-grid">
+      <div class="article-content">
+        <div class="prose article-prose" set:html={post.html} />
+
+        <div class="article-end">
+          <div class="article-tags">
+            {post.tags.map((tag: string) => <span class="tag">{tag}</span>)}
+          </div>
+          <a class="link-arrow" href={L(`${kind}/`)}><Icon name="arrow-left" size={14} /> {kind === 'news' ? a.backToNews : a.backToBlog}</a>
+        </div>
+
+        <nav class="article-prevnext" aria-label={a.related}>
+          {prev ? (
+            <a class="article-prevnext-link article-prevnext-link--prev" href={postHref(prev)}>
+              <span><Icon name="arrow-left" size={14} /> {a.prev}</span>
+              <strong>{prev.title}</strong>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a class="article-prevnext-link article-prevnext-link--next" href={postHref(next)}>
+              <span>{a.next} <Icon name="arrow-right" size={14} /></span>
+              <strong>{next.title}</strong>
+            </a>
+          ) : <span />}
+        </nav>
+      </div>
+
+      {toc.length > 0 && (
+        <aside class="article-toc">
+          <h2>{a.toc}</h2>
+          <ul>
+            {toc.map((item: any) => (
+              <li class:list={[`toc-level-${item.level}`]}>
+                <a class="toc-link" href={`#${item.id}`}>{item.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section article-related">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-main">
+            <span class="eyebrow">{a.related}</span>
+            <h2 class="section-title">{kind === 'news' ? a.allNews : a.allBlog}</h2>
+          </div>
+          <a class="link-arrow section-link" href={L(`${kind}/`)}>{kind === 'news' ? a.allNews : a.allBlog} <Icon name="arrow-right" size={15} /></a>
+        </div>
+        <div class="post-grid grid-3">
+          {related.map((item) => (
+            <article class="post-card">
+              <a class="post-card-cover" href={postHref(item)}>
+                <CoverArt cover={item.cover} label={c.covers[item.cover] || ''} />
+              </a>
+              <div class="post-card-body">
+                <div class="post-card-meta">
+                  <span class="tag tag--accent">{c.categories[item.category] || item.category}</span>
+                  <time datetime={item.date}>{formatDate(item.date, lang)}</time>
+                </div>
+                <h3 class="post-card-title"><a href={postHref(item)}>{postTitle(item)}</a></h3>
+                <p class="post-card-summary">{item.summary}</p>
+                <span class="post-card-more">{c.actions.readMore} <Icon name="arrow-right" size={14} /></span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

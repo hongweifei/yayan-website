@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { SITE, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const p = m.community;
+const L = (path: string) => localizePath(lang, path);
+const external = (href: string) => /^https?:/.test(href);
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} section="community" currentPath="/community/" alternatePaths={alternatePaths} bodyClass="community-page">
+  <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead}>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-primary btn-lg" href={SITE.github} target="_blank" rel="noopener noreferrer"><Icon name="brand:github" size={17} /> {p.hero.primary}</a>
+      <a class="btn btn-secondary btn-lg" href={L('communicate/')}>{p.hero.secondary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="community-stats reveal">
+        <div class="community-stats-title"><span class="eyebrow">Repository</span><h2>{p.stats.title}</h2></div>
+        <div class="community-stats-grid">
+          {p.stats.items.map((stat: any) => (
+            <div class="community-stat">
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.ways.eyebrow}</span>
+          <h2 class="section-title">{p.ways.title}</h2>
+        </div>
+      </div>
+      <div class="ways-grid">
+        {p.ways.items.map((item: any, index: number) => (
+          <a class="way-card reveal" href={external(item.href) ? item.href : L(item.href)} target={external(item.href) ? '_blank' : undefined} rel={external(item.href) ? 'noopener noreferrer' : undefined} style={`--reveal-delay:${(index % 3) * 70}ms`}>
+            <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <span class="way-link">{item.label} <Icon name="arrow-right" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.channels.eyebrow}</span>
+          <h2 class="section-title">{p.channels.title}</h2>
+        </div>
+      </div>
+      <div class="channel-grid grid-2">
+        {p.channels.items.map((item: any) => {
+          const href = external(item.href) ? item.href : L(item.href);
+          return (
+            <a class="channel-card reveal" href={href} target={external(item.href) ? '_blank' : undefined} rel={external(item.href) ? 'noopener noreferrer' : undefined}>
+              <div class="channel-card-head">
+                <span class="tag tag--accent">{item.tag}</span>
+                <Icon name="arrow-up-right" size={16} />
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span class="channel-card-link">{item.label}</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.guidelines.eyebrow}</span>
+          <h2 class="section-title">{p.guidelines.title}</h2>
+        </div>
+      </div>
+      <div class="guideline-grid">
+        {p.guidelines.items.map((item: any, index: number) => (
+          <article class="guideline-card reveal" style={`--reveal-delay:${index * 60}ms`}>
+            <span class="guideline-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.ecosystem.eyebrow}</span>
+          <h2 class="section-title">{p.ecosystem.title}</h2>
+        </div>
+      </div>
+      <div class="ecosystem-grid">
+        {p.ecosystem.items.map((item: any) => (
+          <a class="ecosystem-card reveal" href={item.href} target="_blank" rel="noopener noreferrer">
+            <span class="tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="section-title">{p.cta.title}</h2>
+          <p class="section-desc">{p.cta.lead}</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href={L('communicate/')}>{p.cta.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+          <a class="btn btn-secondary btn-lg" href={L('jobs/')}>{p.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

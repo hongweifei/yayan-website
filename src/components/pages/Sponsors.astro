@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { SITE, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const p = m.sponsors;
+const L = (path: string) => localizePath(lang, path);
+const tierHref = (tier: any) => tier.name.includes('企业') || tier.name.includes('Enterprise') || tier.name.includes('企業') ? `${SITE.github}/issues/new?title=${encodeURIComponent('[赞助合作] ')}` : SITE.sponsors;
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} section="sponsors" currentPath="/sponsors/" alternatePaths={alternatePaths} bodyClass="sponsors-page">
+  <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} lead={p.hero.lead}>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-primary btn-lg" href={SITE.sponsors} target="_blank" rel="noopener noreferrer"><Icon name="heart-handshake" size={18} /> {p.hero.primary}</a>
+      <a class="btn btn-secondary btn-lg" href={`${SITE.github}/issues/new?title=${encodeURIComponent('[赞助合作] ')}`} target="_blank" rel="noopener noreferrer">{p.hero.secondary}</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.why.eyebrow}</span>
+          <h2 class="section-title">{p.why.title}</h2>
+        </div>
+      </div>
+      <div class="why-grid grid-4">
+        {p.why.items.map((item: any, index: number) => (
+          <article class="why-card reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <span class="icon-badge"><Icon name={['book-open', 'languages', 'monitor-check', 'server'][index]} size={21} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{p.tiers.eyebrow}</span>
+          <h2 class="section-title">{p.tiers.title}</h2>
+          <p class="section-desc">{p.tiers.lead}</p>
+        </div>
+      </div>
+      <div class="tier-grid">
+        {p.tiers.items.map((tier: any, index: number) => (
+          <article class:list={['tier-card', { 'tier-card--featured': tier.featured }]} style={`--reveal-delay:${index * 80}ms`}>
+            {tier.featured && <span class="tier-badge">{lang === 'zh' ? '推荐' : lang === 'ja' ? 'おすすめ' : 'Recommended'}</span>}
+            <h3>{tier.name}</h3>
+            <div class="tier-price"><strong>{tier.price}</strong><span>{tier.period}</span></div>
+            <p class="tier-desc">{tier.desc}</p>
+            <ul class="check-list">
+              {tier.features.map((feature: string) => <li><Icon name="check" size={14} /> {feature}</li>)}
+            </ul>
+            <a class:list={['btn', tier.featured ? 'btn-primary' : 'btn-secondary']} href={tierHref(tier)} target="_blank" rel="noopener noreferrer">{tier.cta} <Icon name="arrow-up-right" size={14} /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="funds-grid">
+        <div class="funds-copy reveal">
+          <span class="eyebrow">{p.funds.eyebrow}</span>
+          <h2 class="section-title">{p.funds.title}</h2>
+          <p class="section-desc">{p.tiers.lead}</p>
+        </div>
+        <div class="funds-bars reveal">
+          {p.funds.items.map((item: any) => (
+            <div class="fund-row">
+              <div class="fund-head"><strong>{item.label}</strong><span>{item.percent}%</span></div>
+              <div class="fund-bar"><span style={`width:${item.percent}%`}></span></div>
+              <p>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container-narrow">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">{p.faq.title}</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        {p.faq.items.map((item: any, index: number) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>{item.q} <Icon name="plus" size={16} /></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="section-title">{p.cta.title}</h2>
+          <p class="section-desc">{p.cta.lead}</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href={SITE.sponsors} target="_blank" rel="noopener noreferrer">{p.cta.primary} <Icon name="arrow-up-right" size={16} /></a>
+          <a class="btn btn-secondary btn-lg" href={L('team/')}>{p.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

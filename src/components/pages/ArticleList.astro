@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import CoverArt from '../CoverArt.astro';
+import { localizePath, formatDate } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  kind: 'news' | 'blog';
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, kind, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const t = m[kind];
+const posts: any[] = (content[kind] as any)[lang] || [];
+const L = (path: string) => localizePath(lang, path);
+const rssHref = lang === 'zh' ? `/${kind === 'news' ? 'news' : 'blog'}/rss.xml` : `/${lang}/${kind}/rss.xml`;
+const featured = posts.find((post) => post.featured) || posts[0];
+const rest = posts.filter((post) => post !== featured);
+const categories = Array.from(new Set(posts.map((post) => post.category)));
+const basePath = `/${kind}/`;
+
+function postHref(post: any) {
+  return localizePath(lang, `${kind}/${post.slug}/`);
+}
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description} section={kind} currentPath={basePath} alternatePaths={alternatePaths} bodyClass={`list-page ${kind}-page`}>
+  <PageHero eyebrow={t.hero.eyebrow} title={t.hero.title} lead={t.hero.lead}>
+    <div class="page-hero-meta">
+      {t.hero.stats.map((stat: string) => <span class="meta-pill">{stat}</span>)}
+    </div>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-secondary" href={rssHref}><Icon name="rss" size={15} /> {t.hero.rss}</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      {featured && (
+        <article class="featured-post reveal">
+          <a class="featured-post-cover" href={postHref(featured)}>
+            <CoverArt cover={featured.cover} label={c.covers[featured.cover] || ''} />
+          </a>
+          <div class="featured-post-body">
+            <div class="featured-post-meta">
+              <span class="tag tag--accent">{t.featured}</span>
+              <span class="tag">{c.categories[featured.category] || featured.category}</span>
+              <time datetime={featured.date}>{formatDate(featured.date, lang)}</time>
+            </div>
+            <h2 class="featured-post-title"><a href={postHref(featured)}>{featured.title}</a></h2>
+            <p class="featured-post-summary">{featured.summary}</p>
+            <div class="featured-post-foot">
+              <span class="featured-post-author">{featured.author} · {featured.readingTime} {c.common.minRead}</span>
+              <a class="btn btn-primary" href={postHref(featured)}>{c.actions.readMore} <Icon name="arrow-right" size={15} class="icon-shift" /></a>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {kind === 'blog' && posts.length > 1 && (
+        <div class="list-filter" data-filter-group>
+          <button type="button" class="filter-tab is-active" data-filter="all">{c.common.filterAll}</button>
+          {categories.map((category) => (
+            <button type="button" class="filter-tab" data-filter={category}>{c.categories[category] || category}</button>
+          ))}
+        </div>
+      )}
+
+      <div class="post-grid" data-filter-list>
+        {rest.map((post, index) => (
+          <article class="post-card reveal" data-post-cat={post.category} style={`--reveal-delay:${(index % 3) * 70}ms`}>
+            <a class="post-card-cover" href={postHref(post)}>
+              <CoverArt cover={post.cover} label={c.covers[post.cover] || ''} />
+            </a>
+            <div class="post-card-body">
+              <div class="post-card-meta">
+                <span class="tag tag--accent">{c.categories[post.category] || post.category}</span>
+                <time datetime={post.date}>{formatDate(post.date, lang)}</time>
+                <span>· {post.readingTime} {c.common.minRead}</span>
+              </div>
+              <h2 class="post-card-title"><a href={postHref(post)}>{post.title}</a></h2>
+              <p class="post-card-summary">{post.summary}</p>
+              <span class="post-card-more">{c.actions.readMore} <Icon name="arrow-right" size={14} /></span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {posts.length === 0 && <p class="empty-state">{t.empty}</p>}
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
+    const list = group.parentElement?.querySelector<HTMLElement>('[data-filter-list]');
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const value = button.dataset.filter || 'all';
+        buttons.forEach((item) => item.classList.toggle('is-active', item === button));
+        list?.querySelectorAll<HTMLElement>('[data-post-cat]').forEach((card) => {
+          card.hidden = value !== 'all' && card.dataset.postCat !== value;
+        });
+      });
+    });
+  });
+</script>

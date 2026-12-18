@@ -1,0 +1,20 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  variant?: 'default' | 'compact' | 'center';
+  class?: string;
+}
+
+const { eyebrow, title, lead, variant = 'default', class: className = '' } = Astro.props;
+---
+
+<section class:list={['page-hero', `page-hero--${variant}`, className]}>
+  <div class="container page-hero-inner">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 class="page-hero-title">{title}</h1>
+    {lead && <p class="page-hero-desc">{lead}</p>}
+    <div class="page-hero-extra"><slot /></div>
+  </div>
+</section>

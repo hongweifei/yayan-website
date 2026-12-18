@@ -1,0 +1,73 @@
+---
+import Home from '../components/pages/Home.astro';
+import About from '../components/pages/About.astro';
+import Download from '../components/pages/Download.astro';
+import Learn from '../components/pages/Learn.astro';
+import Playground from '../components/pages/Playground.astro';
+import DocsHome from '../components/pages/DocsHome.astro';
+import DocsPage from '../components/pages/DocsPage.astro';
+import ArticleList from '../components/pages/ArticleList.astro';
+import Article from '../components/pages/Article.astro';
+import Community from '../components/pages/Community.astro';
+import Communicate from '../components/pages/Communicate.astro';
+import Team from '../components/pages/Team.astro';
+import Jobs from '../components/pages/Jobs.astro';
+import Sponsors from '../components/pages/Sponsors.astro';
+import { LANGS } from '../data/site';
+import content from '../generated/content.json';
+
+const PAGES = ['about', 'download', 'learn', 'playground', 'community', 'communicate', 'team', 'jobs', 'sponsors'];
+
+export function getStaticPaths() {
+  const pageList = ['about', 'download', 'learn', 'playground', 'community', 'communicate', 'team', 'jobs', 'sponsors'];
+  const paths: any[] = [];
+  const add = (slug: string | undefined, props: Record<string, any>) => {
+    paths.push({ params: { slug }, props });
+  };
+
+  for (const lang of LANGS) {
+    const prefix = lang === 'zh' ? '' : lang;
+    const withPrefix = (path: string) => (prefix ? `${prefix}/${path}` : path);
+    add(prefix || undefined, { page: 'home', lang });
+    for (const page of pageList) add(withPrefix(page), { page, lang });
+    add(withPrefix('news'), { page: 'news-list', lang });
+    add(withPrefix('blog'), { page: 'blog-list', lang });
+    add(withPrefix('docs'), { page: 'docs-home', lang });
+    for (const guide of (content.docs as any)[lang] || []) {
+      add(withPrefix(`docs/${guide.slug}`), { page: 'docs-guide', lang, guide });
+    }
+    for (const item of (content.news as any)[lang] || []) {
+      add(withPrefix(`news/${item.slug}`), { page: 'news-article', lang, post: item });
+    }
+    for (const item of (content.blog as any)[lang] || []) {
+      add(withPrefix(`blog/${item.slug}`), { page: 'blog-article', lang, post: item });
+    }
+  }
+
+  for (const chapter of content.spec as any[]) {
+    add(`docs/${chapter.slug}`, { page: 'docs-spec', lang: 'zh', chapter });
+  }
+
+  return paths;
+}
+
+const { page, lang, guide, chapter, post } = Astro.props;
+---
+
+{page === 'home' && <Home lang={lang} />}
+{page === 'about' && <About lang={lang} />}
+{page === 'download' && <Download lang={lang} />}
+{page === 'learn' && <Learn lang={lang} />}
+{page === 'playground' && <Playground lang={lang} />}
+{page === 'docs-home' && <DocsHome lang={lang} />}
+{page === 'docs-guide' && <DocsPage lang={lang} guide={guide} />}
+{page === 'docs-spec' && <DocsPage lang={lang} chapter={chapter} />}
+{page === 'news-list' && <ArticleList lang={lang} kind="news" />}
+{page === 'blog-list' && <ArticleList lang={lang} kind="blog" />}
+{page === 'news-article' && <Article lang={lang} kind="news" post={post} />}
+{page === 'blog-article' && <Article lang={lang} kind="blog" post={post} />}
+{page === 'community' && <Community lang={lang} />}
+{page === 'communicate' && <Communicate lang={lang} />}
+{page === 'team' && <Team lang={lang} />}
+{page === 'jobs' && <Jobs lang={lang} />}
+{page === 'sponsors' && <Sponsors lang={lang} />}

@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/noto-serif-sc';
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/site.css';
+import '../styles/home.css';
+import '../styles/content.css';
+import '../styles/playground.css';
+
+import { SITE, LANGS, LANG_META, localizePath } from '../data/site';
+import type { Lang } from '../data/site';
+import { getCommon } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  section?: string;
+  currentPath: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
+  bodyClass?: string;
+  noindex?: boolean;
+  ogType?: string;
+  jsonLd?: Record<string, unknown>;
+  pagefind?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  section = '',
+  currentPath,
+  alternatePaths = {},
+  bodyClass = '',
+  noindex = false,
+  ogType = 'website',
+  jsonLd,
+  pagefind = true,
+} = Astro.props;
+
+const c = getCommon(lang);
+const siteUrl = SITE.url.replace(/\/$/, '');
+const canonicalPath = localizePath(lang, currentPath);
+const canonical = `${siteUrl}${canonicalPath}`;
+const ogImage = `${siteUrl}/og-image.png`;
+const rssHref = lang === 'zh' ? '/rss.xml' : `/${lang}/rss.xml`;
+const fullTitle = title.includes('雅言') || title.includes('Yayan') ? title : `${title} — ${lang === 'en' ? 'Yayan' : lang === 'ja' ? '雅言' : '雅言'}`;
+const alternates: Record<Lang, string> = {
+  zh: `${siteUrl}${alternatePaths.zh ?? localizePath('zh', currentPath)}`,
+  en: `${siteUrl}${alternatePaths.en ?? localizePath('en', currentPath)}`,
+  ja: `${siteUrl}${alternatePaths.ja ?? localizePath('ja', currentPath)}`,
+};
+---
+
+<!doctype html>
+<html lang={LANG_META[lang].htmlLang} data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('yayan-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          var dismissed = localStorage.getItem('yayan-announcement-0.50-0.51');
+          if (dismissed === '1') document.documentElement.dataset.announcement = 'hidden';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="雅言语言项目" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f4efe3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <meta name="robots" content="index, follow" />}
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {LANGS.map((code) => (
+      <link rel="alternate" hreflang={code === 'zh' ? 'zh-CN' : code} href={alternates[code]} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={alternates.zh} />
+    <link rel="alternate" type="application/rss+xml" title={`雅言 · ${lang === 'zh' ? '中文' : lang === 'ja' ? '日本語' : 'English'}`} href={rssHref} />
+
+    <meta property="og:site_name" content="雅言 YAYAN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body class={bodyClass} data-lang={lang}>
+    <div class="page-wash" aria-hidden="true"></div>
+    <Header lang={lang} section={section} currentPath={currentPath} alternatePaths={alternatePaths} />
+    <main id="main" class="site-main" data-pagefind-body={pagefind ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <SearchDialog lang={lang} />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

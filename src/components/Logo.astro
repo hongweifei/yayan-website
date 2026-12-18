@@ -1,0 +1,31 @@
+---
+interface Props {
+  size?: number;
+  withText?: boolean;
+  class?: string;
+}
+
+const { size = 36, withText = true, class: className = '' } = Astro.props;
+---
+
+<span class={`brand-lockup ${className}`.trim()}>
+  <svg class="brand-seal" width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="雅言印章标志">
+    <rect x="2" y="2" width="44" height="44" rx="9" fill="var(--accent)" />
+    <rect x="5" y="5" width="38" height="38" rx="6.4" fill="none" stroke="var(--accent-contrast)" stroke-opacity="0.3" stroke-width="1" />
+    <text
+      x="24"
+      y="34.2"
+      text-anchor="middle"
+      font-family="'Noto Serif SC Variable', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif"
+      font-weight="800"
+      font-size="27"
+      fill="var(--accent-contrast)"
+    >雅</text>
+  </svg>
+  {withText && (
+    <span class="brand-text">
+      <span class="brand-name">雅言</span>
+      <span class="brand-latin">YAYAN</span>
+    </span>
+  )}
+</span>

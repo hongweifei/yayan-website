@@ -1,0 +1,40 @@
+---
+import lucide from '@iconify-json/lucide/icons.json';
+import brands from '@iconify-json/simple-icons/icons.json';
+
+interface Props {
+  name: string;
+  size?: number | string;
+  class?: string;
+  stroke?: number;
+  label?: string;
+}
+
+const { name, size = 18, class: className = '', stroke = 1.8, label } = Astro.props;
+const [set, iconName] = name.includes(':') ? name.split(':') : ['lucide', name];
+const collection = set === 'brand' ? (brands as any) : (lucide as any);
+const icon = collection.icons[iconName] || collection.icons[collection.aliases?.[iconName]?.parent || iconName];
+if (!icon) {
+  throw new Error(`未知图标：${name}`);
+}
+const body = icon.body;
+const isBrand = set === 'brand';
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill={isBrand ? 'currentColor' : 'none'}
+  stroke={isBrand ? 'none' : 'currentColor'}
+  stroke-width={isBrand ? undefined : stroke}
+  stroke-linecap={isBrand ? undefined : 'round'}
+  stroke-linejoin={isBrand ? undefined : 'round'}
+  class={`icon ${className}`.trim()}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={body}
+/>

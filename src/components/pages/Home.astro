@@ -1,0 +1,554 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import CoverArt from '../CoverArt.astro';
+import { SITE, DOWNLOADS, localizePath, formatDate } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import { HERO_DEMOS, LANGUAGE_SAMPLES } from '../../data/demos';
+import { highlightLines, highlightBlock } from '../../lib/highlight.mjs';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'home');
+const c: any = getCommon(lang);
+const L = (path: string) => localizePath(lang, path);
+
+const heroDemos = HERO_DEMOS.map((demo) => ({
+  ...demo,
+  labelText: demo.label[lang],
+  lines: highlightLines(demo.code, '雅言'),
+}));
+
+const langSamples = LANGUAGE_SAMPLES.map((sample) => {
+  const info = m.languages.items.find((item: any) => item.id === sample.id);
+  const dialect = sample.id === 'zh' ? '雅言' : sample.id === 'en' ? '英文' : '日文';
+  return {
+    ...sample,
+    lineHtml: highlightLines(sample.code, dialect),
+    label: info?.label || sample.id,
+    sub: info?.sub || '',
+    desc: info?.desc || '',
+  };
+});
+
+const latest = ((content.news as any)[lang] || []).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '雅言 YAYAN',
+  alternateName: '雅言编程语言',
+  url: SITE.url,
+  inLanguage: ['zh-CN', 'en', 'ja'],
+  description: c.meta.description,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.url}/docs/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<Base
+  lang={lang}
+  title={m.meta.title}
+  description={m.meta.description}
+  section="home"
+  currentPath="/"
+  alternatePaths={alternatePaths}
+  bodyClass="home-page"
+  jsonLd={jsonLd}
+>
+  <!-- 首屏 -->
+  <section class="hero">
+    <canvas class="hero-canvas" data-ink-canvas aria-hidden="true"></canvas>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-glyph" aria-hidden="true">雅</div>
+    <div class="container-wide hero-inner">
+      <div class="hero-copy">
+        <a class="hero-badge" href={L('news/roadmap-0-51/')}>
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>{m.hero.badge}</span>
+          <Icon name="arrow-right" size={13} />
+        </a>
+        <p class="hero-eyebrow">{m.hero.eyebrow}</p>
+        <h1 class="hero-title display-title">
+          <span class="hero-title-line">{m.hero.titleBefore}</span>
+          <span class="hero-title-line">{m.hero.titleEm && <em>{m.hero.titleEm}</em>}{m.hero.titleAfter}</span>
+        </h1>
+        <p class="hero-lead">{m.hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href={L('learn/')}>
+            {m.hero.ctaPrimary}
+            <Icon name="arrow-right" size={17} class="icon-shift" />
+          </a>
+          <a class="btn btn-secondary btn-lg" href={L('download/')}>
+            <Icon name="download" size={17} />
+            {m.hero.ctaSecondary}
+          </a>
+          <a class="hero-play-link" href={L('playground/')}>
+            <span class="hero-play-icon"><Icon name="play" size={12} /></span>
+            {m.hero.ctaPlayground}
+          </a>
+        </div>
+        <p class="hero-note">
+          <Icon name="shield-check" size={15} />
+          <span>{m.hero.note}</span>
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-demo" data-tabs data-hero-demo>
+          <div class="demo-window">
+            <div class="demo-top">
+              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="demo-tabs" role="tablist" aria-label={m.hero.demo.hint}>
+                {heroDemos.map((demo, index) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['demo-tab', { 'is-active': index === 0 }]}
+                    data-tab={demo.id}
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    tabindex={index === 0 ? 0 : -1}
+                  >
+                    {demo.labelText}
+                  </button>
+                ))}
+              </div>
+              <span class="demo-file">{heroDemos[0].file}</span>
+            </div>
+            {heroDemos.map((demo, index) => (
+              <div class="demo-panel" data-tab-panel={demo.id} hidden={index !== 0}>
+                <div class="demo-filebar">
+                  <span class="demo-filename"><Icon name="file-code-2" size={13} /> {demo.file}</span>
+                  <span class="demo-verified"><Icon name="check" size={12} /> {m.hero.demo.verified}</span>
+                </div>
+                <pre class="demo-code" tabindex="0"><code set:html={demo.lines.map((line, lineIndex) => `<span class="demo-line" style="--i:${lineIndex}"><span class="demo-line-no" aria-hidden="true">${String(lineIndex + 1).padStart(2, '0')}</span><span class="demo-line-body">${line || ' '}</span></span>`).join('')} /></pre>
+                <div class="demo-output">
+                  <div class="demo-output-label">
+                    <Icon name="terminal" size={13} />
+                    <span>{m.hero.demo.outputLabel}</span>
+                  </div>
+                  <pre class="demo-output-body"><code set:html={demo.output.map((line, outIndex) => `<span class="demo-output-line" style="--o:${outIndex}">${line}</span>`).join('')} /></pre>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="demo-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-wide hero-stats-wrap">
+      <dl class="hero-stats">
+        {m.hero.stats.map((stat: any) => (
+          <div class="hero-stat">
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 跑马灯 -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[...m.ticker.items, ...m.ticker.items].map((item: string) => (
+        <span class="ticker-item"><span class="ticker-dot"></span>{item}</span>
+      ))}
+    </div>
+  </div>
+
+  <!-- 语言的本色 -->
+  <section class="section home-intro">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-copy reveal">
+          <span class="eyebrow">{m.intro.eyebrow}</span>
+          <h2 class="section-title">{m.intro.title}</h2>
+          <p class="section-desc">{m.intro.lead}</p>
+        </div>
+        <figure class="intro-quote reveal" style="--reveal-delay:120ms">
+          <span class="intro-quote-mark" aria-hidden="true">“</span>
+          <blockquote>{m.intro.quote}</blockquote>
+          <figcaption>{m.intro.quoteNote}</figcaption>
+        </figure>
+      </div>
+      <div class="intro-points grid-3">
+        {m.intro.points.map((point: any, index: number) => (
+          <article class="intro-point reveal" style={`--reveal-delay:${index * 90}ms`}>
+            <span class="intro-point-index">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{point.title}</h3>
+            <p>{point.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 五个词 -->
+  <section class="section section--soft home-pillars">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{m.pillars.eyebrow}</span>
+          <h2 class="section-title">{m.pillars.title}</h2>
+          <p class="section-desc">{m.pillars.lead}</p>
+        </div>
+      </div>
+      <div class="pillars-list">
+        {m.pillars.items.map((item: any, index: number) => (
+          <a class="pillar-row reveal" href={L(item.href)} style={`--reveal-delay:${index * 60}ms`}>
+            <span class="pillar-index">{item.index}</span>
+            <span class="pillar-icon"><Icon name={item.icon} size={22} /></span>
+            <span class="pillar-main">
+              <span class="pillar-title-row">
+                <span class="pillar-title">{item.title}</span>
+                <span class="pillar-latin">{item.latin}</span>
+              </span>
+              <span class="pillar-desc">{item.desc}</span>
+            </span>
+            <span class="pillar-link">
+              <span>{item.link}</span>
+              <Icon name="arrow-right" size={16} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 标点即结构 -->
+  <section class="section anatomy">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{m.anatomy.eyebrow}</span>
+          <h2 class="section-title">{m.anatomy.title}</h2>
+          <p class="section-desc">{m.anatomy.lead}</p>
+        </div>
+      </div>
+      <div class="anatomy-grid">
+        <div class="anatomy-code reveal">
+          <div set:html={highlightBlock(m.anatomy.code, '雅言')} />
+          <div class="anatomy-output">
+            <span class="anatomy-output-label"><Icon name="terminal" size={13} /> {m.anatomy.outputLabel}</span>
+            <code>{m.anatomy.output}</code>
+          </div>
+        </div>
+        <div class="anatomy-notes reveal" style="--reveal-delay:100ms">
+          <h3 class="anatomy-notes-title">{m.anatomy.notesTitle}</h3>
+          <ul class="punctuation-list">
+            {m.anatomy.notes.map((note: any) => (
+              <li class="punctuation-item">
+                <span class="punctuation-symbol">{note.symbol}</span>
+                <span class="punctuation-body">
+                  <span class="punctuation-head"><strong>{note.mark}</strong><span>{note.desc}</span></span>
+                  <span class="punctuation-detail">{note.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <a class="link-arrow" href={L(m.anatomy.linkHref)}>
+            {m.anatomy.link}
+            <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多语言前端 -->
+  <section class="section section--soft languages-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{m.languages.eyebrow}</span>
+          <h2 class="section-title">{m.languages.title}</h2>
+          <p class="section-desc">{m.languages.lead}</p>
+        </div>
+        <a class="link-arrow section-link" href={L(m.languages.linkHref)}>
+          {m.languages.link}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+      <div class="languages-tabs reveal" data-tabs>
+        <div class="language-picker" role="tablist" aria-label={m.languages.eyebrow}>
+          {langSamples.map((sample, index) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['language-tab', { 'is-active': index === 0 }]}
+              data-tab={sample.id}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <span class="language-tab-name">{sample.label}</span>
+              <span class="language-tab-sub">{sample.sub}</span>
+            </button>
+          ))}
+        </div>
+        {langSamples.map((sample, index) => (
+          <div class="language-panel" data-tab-panel={sample.id} hidden={index !== 0}>
+            <div class="language-code">
+              <div class="code-block" data-lang={sample.file}>
+                <div class="code-block-bar">
+                  <span class="code-block-lang">{sample.file}</span>
+                  <button type="button" class="copy-code" data-copy-code>
+                    <span class="copy-code-label">{c.actions.copy}</span>
+                  </button>
+                </div>
+                <pre class="code-block-body" tabindex="0"><code set:html={sample.lineHtml.map((line, lineIndex) => `<span class="code-line"><span class="line-no" aria-hidden="true">${lineIndex + 1}</span><span class="line-body">${line || ' '}</span></span>`).join('')} /></pre>
+              </div>
+            </div>
+            <div class="language-info">
+              <p class="language-desc">{sample.desc}</p>
+              <div class="language-output">
+                <span class="language-output-label"><Icon name="terminal" size={13} /> {m.languages.outputLabel}</span>
+                <pre><code>{sample.output.join('\n')}</code></pre>
+              </div>
+              <div class="language-tags">
+                <span class="tag tag--accent">统一 AST</span>
+                <span class="tag tag--jade">共享类型检查</span>
+                <span class="tag tag--gold">同一原生后端</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 编译流水线 -->
+  <section class="section architecture-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{m.architecture.eyebrow}</span>
+          <h2 class="section-title">{m.architecture.title}</h2>
+          <p class="section-desc">{m.architecture.lead}</p>
+        </div>
+        <a class="link-arrow section-link" href={L(m.architecture.linkHref)}>
+          {m.architecture.link}
+          <Icon name="arrow-right" size={15} />
+        </a>
+      </div>
+      <ol class="arch-flow reveal">
+        {m.architecture.steps.map((step: any, index: number) => (
+          <li class="arch-step">
+            <span class="arch-step-num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="arch-step-icon"><Icon name={step.icon} size={21} /></span>
+            <h3 class="arch-step-title">{step.title}</h3>
+            <p class="arch-step-desc">{step.desc}</p>
+            {index < m.architecture.steps.length - 1 && (
+              <span class="arch-step-arrow" aria-hidden="true"><Icon name="chevron-right" size={15} /></span>
+            )}
+          </li>
+        ))}
+      </ol>
+      <div class="arch-bottom reveal">
+        <div class="arch-bottom-copy">
+          <h3>{m.architecture.backendTitle}</h3>
+          <p>{m.architecture.backendDesc}</p>
+        </div>
+        <div class="arch-outputs">
+          {m.architecture.outputs.map((output: any) => (
+            <div class="arch-output">
+              <span class="arch-output-label">{output.label}</span>
+              <span class="arch-output-sub">{output.sub}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 语言能力 -->
+  <section class="section section--soft features-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{m.features.eyebrow}</span>
+          <h2 class="section-title">{m.features.title}</h2>
+          <p class="section-desc">{m.features.lead}</p>
+        </div>
+      </div>
+      <div class="features-grid">
+        {m.features.items.map((item: any, index: number) => (
+          <a class="feature-card reveal" href={L(item.href)} style={`--reveal-delay:${(index % 4) * 70}ms`}>
+            <span class="feature-icon"><Icon name={item.icon} size={21} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <span class="feature-more">{item.link} <Icon name="arrow-right" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 原生 -->
+  <section class="section home-ai">
+    <div class="container">
+      <div class="ai-panel reveal">
+        <div class="ai-copy">
+          <span class="eyebrow">{m.ai.eyebrow}</span>
+          <h2 class="section-title">{m.ai.title}</h2>
+          <p class="section-desc">{m.ai.lead}</p>
+          <ul class="ai-points">
+            {m.ai.points.map((point: any) => (
+              <li>
+                <span class="ai-point-mark"><Icon name="check" size={13} /></span>
+                <span><strong>{point.title}</strong><small>{point.desc}</small></span>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn-secondary" href={L(m.ai.linkHref)}>
+            {m.ai.link}
+            <Icon name="arrow-right" size={15} class="icon-shift" />
+          </a>
+        </div>
+        <div class="ai-terminal">
+          <div class="terminal-bar">
+            <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title"><Icon name="terminal" size={13} /> {m.ai.terminalTitle}</span>
+          </div>
+          <pre class="terminal-body"><code set:html={highlightLines(m.ai.terminal, 'json').join('\n')} /></pre>
+          <div class="terminal-foot">
+            <span class="terminal-status"><span class="status-dot"></span> exit 1 · Y3001</span>
+            <span class="terminal-lang">JSON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 实验场入口 -->
+  <section class="section section--tight home-playground">
+    <div class="container">
+      <div class="playground-band reveal">
+        <div class="playground-band-copy">
+          <span class="eyebrow">{m.playgroundCta.eyebrow}</span>
+          <h2 class="section-title">{m.playgroundCta.title}</h2>
+          <p class="section-desc">{m.playgroundCta.lead}</p>
+          <div class="playground-band-actions">
+            <a class="btn btn-primary btn-lg" href={L('playground/')}>
+              <Icon name="play" size={15} />
+              {m.playgroundCta.cta}
+            </a>
+            <a class="btn btn-secondary btn-lg" href={L('learn/')}>{m.playgroundCta.secondary}</a>
+          </div>
+        </div>
+        <div class="playground-band-code" aria-hidden="true">
+          <div class="mini-editor">
+            <div class="mini-editor-bar"><span></span><span></span><span></span></div>
+            <pre><code><span class="tok-c">“第一句雅言。”</span>
+<span class="tok-i">名字</span><span class="tok-k">为</span><span class="tok-s">“世界”</span><span class="tok-p">。</span>
+<span class="tok-k">输出</span><span class="tok-s">“你好，”</span><span class="tok-p">、</span><span class="tok-i">名字</span><span class="tok-p">、</span><span class="tok-s">“！”</span><span class="tok-p">。</span><span class="cursor-block"></span></code></pre>
+            <div class="mini-editor-output"><span class="mini-prompt">›</span> 你好，世界！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="section section--soft download-section">
+    <div class="container">
+      <div class="download-panel reveal">
+        <div class="download-panel-main">
+          <span class="eyebrow">{m.download.eyebrow}</span>
+          <h2 class="section-title">{m.download.title}</h2>
+          <p class="section-desc">{m.download.lead}</p>
+          <div class="download-meta">
+            <div><span>{m.download.versionLabel}</span><strong>v{m.download.version}</strong></div>
+            <div><span>{m.download.dateLabel}</span><strong>{m.download.date}</strong></div>
+            <div><span>{m.download.size}</span><strong>{m.download.platforms}</strong></div>
+          </div>
+        </div>
+        <div class="download-panel-side">
+          <a class="btn btn-primary btn-lg download-main-btn" href={DOWNLOADS.windows.url} download>
+            <Icon name="download" size={18} />
+            {m.download.primary}
+          </a>
+          <div class="download-side-links">
+            <a class="btn btn-secondary" href={L('download/')}>{m.download.secondary}</a>
+            <a class="link-arrow" href={L('docs/install/')}>{m.download.source} <Icon name="arrow-right" size={14} /></a>
+          </div>
+          <code class="download-sha">{m.download.sha} · {DOWNLOADS.windows.sha256.slice(0, 8)}…{DOWNLOADS.windows.sha256.slice(-6)}</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新动态 -->
+  {latest.length > 0 && (
+    <section class="section home-news">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-main">
+            <span class="eyebrow">{m.news.eyebrow}</span>
+            <h2 class="section-title">{m.news.title}</h2>
+            <p class="section-desc">{m.news.lead}</p>
+          </div>
+          <div class="section-head-links">
+            <a class="link-arrow" href={L('news/')}>{m.news.link} <Icon name="arrow-right" size={15} /></a>
+            <a class="link-arrow" href={L('blog/')}>{m.news.blogLink} <Icon name="arrow-right" size={15} /></a>
+          </div>
+        </div>
+        <div class="news-cards grid-3">
+          {latest.map((post: any, index: number) => (
+            <article class="post-card reveal" style={`--reveal-delay:${index * 80}ms`}>
+              <a class="post-card-cover" href={localizePath(lang, `${post.section}/${post.slug}/`)}>
+                <CoverArt cover={post.cover} label={c.covers[post.cover] || ''} />
+              </a>
+              <div class="post-card-body">
+                <div class="post-card-meta">
+                  <span class="tag tag--accent">{c.categories[post.category] || post.category}</span>
+                  <time datetime={post.date}>{formatDate(post.date, lang)}</time>
+                </div>
+                <h3 class="post-card-title">
+                  <a href={localizePath(lang, `${post.section}/${post.slug}/`)}>{post.title}</a>
+                </h3>
+                <p class="post-card-summary">{post.summary}</p>
+                <span class="post-card-more">
+                  {c.actions.readMore}
+                  <Icon name="arrow-right" size={14} />
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 社区 -->
+  <section class="section section--tight home-community">
+    <div class="container">
+      <div class="community-band reveal">
+        <div>
+          <span class="eyebrow">{m.community.eyebrow}</span>
+          <h2 class="section-title">{m.community.title}</h2>
+          <p class="section-desc">{m.community.lead}</p>
+        </div>
+        <div class="community-band-actions">
+          <a class="btn btn-primary" href={L('community/')}>{m.community.primary} <Icon name="arrow-right" size={15} class="icon-shift" /></a>
+          <a class="btn btn-secondary" href={L('communicate/')}>{m.community.secondary}</a>
+          <a class="btn btn-ghost" href={L('sponsors/')}>{m.community.sponsor}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/ink';
+</script>

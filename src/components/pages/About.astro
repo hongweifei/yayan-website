@@ -1,0 +1,230 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import CoverArt from '../CoverArt.astro';
+import { SITE, TARGETS, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import { highlightBlock, highlightLines } from '../../lib/highlight.mjs';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const homeM: any = getPage(lang, 'home');
+const a = m.about;
+const L = (path: string) => localizePath(lang, path);
+---
+
+<Base lang={lang} title={a.meta.title.includes('雅言') ? a.meta.title : `${a.meta.title} — 雅言`} description={a.meta.description} section="about" currentPath="/about/" alternatePaths={alternatePaths} bodyClass="about-page">
+  <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} lead={a.hero.lead}>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-primary btn-lg" href={L('learn/')}>{a.hero.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+      <a class="btn btn-secondary btn-lg" href={L('docs/spec-01/')}>{a.hero.secondary}</a>
+    </div>
+    <div class="page-hero-meta">
+      {a.hero.meta.map((item: string) => <span class="meta-pill">{item}</span>)}
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top about-section" id="pure">
+    <div class="container">
+      <div class="split-head reveal">
+        <div>
+          <span class="eyebrow">{a.pure.eyebrow}</span>
+          <h2 class="section-title">{a.pure.title}</h2>
+        </div>
+        <p class="section-desc">{a.pure.lead}</p>
+      </div>
+      <div class="about-pure-grid">
+        <div class="about-points">
+          {a.pure.points.map((point: any, index: number) => (
+            <div class="about-point reveal" style={`--reveal-delay:${index * 70}ms`}>
+              <span class="about-point-num">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{point.title}</h3>
+                <p>{point.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <figure class="about-quote reveal">
+          <span class="about-quote-glyph" aria-hidden="true">雅</span>
+          <blockquote>{a.pure.quote}</blockquote>
+          <figcaption>{a.pure.quoteNote}</figcaption>
+          <div class="about-quote-code" set:html={highlightBlock('平方函数接受甲（数值），返回甲乘甲。\n\n总和为零。\n对于从一到十的每一个序：\n    总和加上序的平方。\n输出总和。', '雅言')} />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft about-section" id="standard">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{a.standard.eyebrow}</span>
+          <h2 class="section-title">{a.standard.title}</h2>
+          <p class="section-desc">{a.standard.lead}</p>
+        </div>
+        <a class="link-arrow section-link" href={L('docs/spec-01/')}>{a.standard.link} <Icon name="arrow-right" size={15} /></a>
+      </div>
+      <div class="standard-grid grid-4">
+        {a.standard.items.map((item: any, index: number) => (
+          <article class="standard-card card reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <span class="standard-icon"><Icon name={['book-open', 'lock', 'languages', 'badge-check'][index]} size={21} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div class="standard-meta reveal">
+        <span><Icon name="file-text" size={15} /> {a.standard.meta[0]}</span>
+        <span><Icon name="ruler" size={15} /> {a.standard.meta[1]}</span>
+        <span><Icon name="shield-check" size={15} /> {a.standard.meta[2]}</span>
+        <span><Icon name="git-commit-horizontal" size={15} /> {a.standard.meta[3]}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section" id="natural">
+    <div class="container">
+      <div class="split-head reveal">
+        <div>
+          <span class="eyebrow">{a.natural.eyebrow}</span>
+          <h2 class="section-title">{a.natural.title}</h2>
+        </div>
+        <p class="section-desc">{a.natural.lead}</p>
+      </div>
+      <div class="natural-grid grid-2">
+        {a.natural.items.map((item: any, index: number) => (
+          <article class="natural-card reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <div class="natural-card-head">
+              <span class="natural-card-index">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{item.title}</h3>
+            </div>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft about-section" id="native">
+    <div class="container">
+      <div class="split-head reveal">
+        <div>
+          <span class="eyebrow">{a.native.eyebrow}</span>
+          <h2 class="section-title">{a.native.title}</h2>
+        </div>
+        <p class="section-desc">{a.native.lead}</p>
+      </div>
+      <div class="native-grid grid-2">
+        {a.native.points.map((point: any, index: number) => (
+          <article class="native-card card card-pad reveal" style={`--reveal-delay:${index * 70}ms`}>
+            <span class="icon-badge"><Icon name={['cpu', 'target', 'sparkles', 'plug'][index]} size={21} /></span>
+            <h3>{point.title}</h3>
+            <p>{point.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div class="target-table-card reveal">
+        <div class="target-table-head">
+          <h3>{a.native.tableTitle}</h3>
+          <span class="tag tag--accent">{a.native.tableBadge}</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>{a.native.columns.map((label: string) => <th>{label}</th>)}</tr>
+            </thead>
+            <tbody>
+              {TARGETS.map((t) => (
+                <tr>
+                  <td class="mono-cell">{t.id === 'baremetal' ? 'baremetal' : t.id}</td>
+                  <td>{t.arch}</td>
+                  <td>{t.os}</td>
+                  <td><span class="tag">{t.format}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="target-table-note">{a.native.note}</p>
+        <a class="link-arrow" href={L('docs/targets/')}>{a.native.targetsLink} <Icon name="arrow-right" size={15} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section" id="ai">
+    <div class="container">
+      <div class="ai-panel reveal">
+        <div class="ai-copy">
+          <span class="eyebrow">{a.ai.eyebrow}</span>
+          <h2 class="section-title">{a.ai.title}</h2>
+          <p class="section-desc">{a.ai.lead}</p>
+          <ul class="ai-points">
+            {a.ai.points.map((point: any) => (
+              <li>
+                <span class="ai-point-mark"><Icon name="check" size={13} /></span>
+                <span><strong>{point.title}</strong><small>{point.desc}</small></span>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn-secondary" href={L('docs/ai/')}>{a.ai.link} <Icon name="arrow-right" size={15} class="icon-shift" /></a>
+        </div>
+        <div class="ai-terminal">
+          <div class="terminal-bar">
+            <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title"><Icon name="terminal" size={13} /> {a.ai.terminalTitle}</span>
+          </div>
+          <pre class="terminal-body"><code set:html={highlightLines(homeM.ai.terminal, 'json').join('\n')} /></pre>
+          <div class="terminal-foot">
+            <span class="terminal-status"><span class="status-dot"></span> exit 1 · Y3001</span>
+            <span class="terminal-lang">JSON</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{a.principles.eyebrow}</span>
+          <h2 class="section-title">{a.principles.title}</h2>
+          <p class="section-desc">{a.principles.lead}</p>
+        </div>
+      </div>
+      <div class="principles-grid grid-3">
+        {a.principles.items.map((item: any, index: number) => (
+          <article class="principle-card reveal" style={`--reveal-delay:${(index % 3) * 70}ms`}>
+            <span class="principle-num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="section-title">{a.cta.title}</h2>
+          <p class="section-desc">{a.cta.lead}</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href={L('learn/')}>{a.cta.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+          <a class="btn btn-secondary btn-lg" href={L('playground/')}>{a.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

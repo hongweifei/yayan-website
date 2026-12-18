@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import { PLAYGROUND_EXAMPLES } from '../../data/playground-examples.mjs';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'playground');
+const c: any = getCommon(lang);
+const L = (path: string) => localizePath(lang, path);
+const labels = {
+  statusReady: m.statusReady,
+  statusOk: m.statusOk,
+  statusError: m.statusError,
+  statusIdle: m.statusIdle,
+  running: m.running,
+  outputEmpty: m.outputEmpty,
+  errorTitle: m.errorTitle,
+  line: m.line,
+  column: m.column,
+  steps: m.steps,
+  verified: m.verified,
+  outputCopied: m.outputCopied,
+  shared: m.shared,
+};
+---
+
+<Base lang={lang} title={m.meta.title} description={m.meta.description} section="playground" currentPath="/playground/" alternatePaths={alternatePaths} bodyClass="playground-page">
+  <PageHero eyebrow={m.hero.eyebrow} title={m.hero.title} lead={m.hero.lead} variant="compact">
+    <div class="page-hero-meta">
+      <span class="meta-pill"><Icon name="circle-check" size={13} /> {m.hero.note}</span>
+      <a class="meta-pill meta-pill--link" href={L('docs/spec-13/')}><Icon name="book-open" size={13} /> {m.docsLink}</a>
+    </div>
+  </PageHero>
+
+  <section class="playground-shell" data-playground data-labels={JSON.stringify(labels)}>
+    <div class="container-wide pg-app">
+      <aside class="pg-sidebar" data-pg-sidebar>
+        <div class="pg-sidebar-head">
+          <span class="eyebrow">{m.examples}</span>
+          <p>{m.examplesHint}</p>
+        </div>
+        <div class="pg-examples" data-pg-examples></div>
+        <div class="pg-sidebar-foot">
+          <span class="pg-verified"><Icon name="badge-check" size={14} /> {m.verified}</span>
+          <p>{m.subsetNote}</p>
+        </div>
+      </aside>
+
+      <div class="pg-editor">
+        <div class="pg-editor-head">
+          <span class="pg-file"><Icon name="file-code-2" size={14} /> <span data-pg-file>{PLAYGROUND_EXAMPLES[0].file}</span></span>
+          <span class="pg-status" data-pg-status data-state="ready"><span class="pg-status-dot"></span><span data-pg-status-text>{m.statusReady}</span></span>
+        </div>
+        <div class="pg-editor-shell">
+          <pre class="pg-highlight" aria-hidden="true"><code data-pg-highlight></code></pre>
+          <textarea class="pg-input" data-pg-input spellcheck="false" autocapitalize="off" autocomplete="off" aria-label={m.editorLabel}></textarea>
+        </div>
+        <div class="pg-toolbar">
+          <div class="pg-toolbar-left">
+            <button type="button" class="btn btn-primary pg-run" data-pg-run><Icon name="play" size={14} /> {m.run}</button>
+            <button type="button" class="pg-tool" data-pg-reset><Icon name="rotate-ccw" size={14} /> {m.reset}</button>
+            <button type="button" class="pg-tool" data-pg-clear><Icon name="eraser" size={14} /> {m.clear}</button>
+          </div>
+          <div class="pg-toolbar-right">
+            <span class="pg-shortcut"><span class="kbd">Ctrl</span><span class="kbd">↵</span></span>
+            <button type="button" class="pg-tool" data-pg-share><Icon name="link" size={14} /> {m.share}</button>
+            <button type="button" class="pg-tool" data-pg-download><Icon name="download" size={14} /> {m.download}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pg-output-panel">
+        <div class="pg-output-head">
+          <span class="pg-output-title"><Icon name="terminal" size={14} /> {m.output}</span>
+          <div class="pg-output-actions">
+            <button type="button" class="pg-tool pg-tool--small" data-pg-copy-output>{m.copyOutput}</button>
+          </div>
+        </div>
+        <div class="pg-output" data-pg-output>
+          <div class="pg-output-empty">{m.outputEmpty}</div>
+        </div>
+        <div class="pg-output-foot">
+          <span class="pg-meta" data-pg-meta>{m.verified}</span>
+          <span class="pg-run-note">{m.shortcut}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="playground-data" set:html={JSON.stringify(PLAYGROUND_EXAMPLES)} />
+</Base>
+
+<script>
+  import '../../scripts/playground/ui';
+</script>

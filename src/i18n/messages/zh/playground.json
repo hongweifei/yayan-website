@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "实验场 — 在浏览器里运行雅言",
+    "description": "在浏览器中编写并运行雅言程序，切换示例、查看输出与诊断、分享链接、下载 .雅 源文件。"
+  },
+  "hero": {
+    "eyebrow": "实验场",
+    "title": "写一句，立刻运行。",
+    "lead": "在浏览器里修改示例并运行，查看真实输出与诊断。实验场支持中文核心语法子集；示例输出均经雅言编译器真实核对。",
+    "note": "无需安装 · 支持分享链接与源码下载"
+  },
+  "examples": "示例",
+  "examplesHint": "选择一个示例开始，或直接修改代码。",
+  "editorLabel": "源码编辑器",
+  "output": "运行输出",
+  "run": "运行",
+  "running": "运行中…",
+  "reset": "重置",
+  "share": "分享链接",
+  "shared": "链接已复制",
+  "download": "下载 .雅",
+  "shortcut": "Ctrl + Enter 运行",
+  "statusReady": "已就绪",
+  "statusOk": "运行成功",
+  "statusError": "有错误",
+  "statusIdle": "等待运行",
+  "outputEmpty": "点击“运行”，查看程序输出。",
+  "errorTitle": "诊断",
+  "line": "行",
+  "column": "列",
+  "steps": "执行步数",
+  "verified": "真实编译器核对",
+  "subsetNote": "实验场支持中文核心语法子集；记录、映射、枚举、模块、外部函数与裸机目标请使用桌面编译器。",
+  "copyOutput": "复制输出",
+  "outputCopied": "已复制",
+  "clear": "清空",
+  "docsLink": "阅读完整语法"
+}

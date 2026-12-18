@@ -1,0 +1,9 @@
+{
+  "sourceFiles": 185,
+  "testFiles": 76,
+  "examples": 31,
+  "stdlibModules": 3,
+  "runtimeFiles": 31,
+  "targets": 7,
+  "frontends": 3
+}

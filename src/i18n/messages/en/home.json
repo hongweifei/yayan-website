@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "title": "Yayan YAYAN — The Purest, Most Standard Chinese Programming Language",
+    "description": "Yayan is a general-purpose programming language written in the prose style of natural language — the purest, most standard, most natural, most native, and most AI-native Chinese programming language. Write programs in complete Chinese sentences and compile them directly into native executables."
+  },
+  "hero": {
+    "badge": "v0.51 native dev build available · v0.50 stable release",
+    "badgeLink": "See 0.51 progress",
+    "eyebrow": "Purest · Most Standard · Most Natural · Most Native · Most AI-Native",
+    "titleBefore": "Write programs ",
+    "titleEm": "like prose",
+    "titleAfter": ".",
+    "lead": "Yayan is the purest, most standard Chinese programming language — and the most natural, most native, most AI-native one. Define functions, describe state, and express logic in complete sentences, and a self-developed native backend turns them straight into executables.",
+    "ctaPrimary": "Start learning",
+    "ctaSecondary": "Download native dev build",
+    "ctaPlayground": "Open playground",
+    "note": "Windows native dev snapshot, 1.13 MB · Self-developed backend · No external toolchain",
+    "stats": [
+      { "value": "0.51", "label": "Native dev build" },
+      { "value": "7", "label": "Compile targets" },
+      { "value": "3", "label": "Frontend languages" },
+      { "value": "0", "label": "External toolchains" }
+    ],
+    "demo": {
+      "outputLabel": "Output",
+      "verified": "Actually compiled and run",
+      "hint": "Switch examples to explore the syntax"
+    }
+  },
+  "ticker": {
+    "items": [
+      "Punctuation grouping",
+      "Prose-style sentences",
+      "Native machine code",
+      "Zero external toolchains",
+      "Precise root-frame reclamation",
+      "JSON diagnostics",
+      "Trilingual frontends",
+      "Seven compile targets",
+      "Modules & dependency locks",
+      "Refinement types",
+      "Bare-metal images",
+      "Pluggable backends"
+    ]
+  },
+  "intro": {
+    "eyebrow": "The nature of the language",
+    "title": "Programs were always meant to be written in your mother tongue.",
+    "lead": "Chinese programming does not have to mean swapping English keywords for Chinese ones. Yayan redesigns the language from sentence structure up: colons, commas, and periods decide how a program is grouped, while definitions, state changes, and calls are written as complete sentences that read like well-formed prose when spoken aloud.",
+    "quote": "“ 平方函数接受甲（数值），返回甲乘甲。 ”",
+    "quoteNote": "A complete definition, and a complete Chinese sentence.",
+    "points": [
+      {
+        "title": "No spaces, no borrowed English",
+        "desc": "Chinese source is written as one continuous run of characters: parentheses carry type annotations and notes, and sentence-final punctuation closes statement groups. There is no indentation-sensitive syntax and no clumsy keyword translation."
+      },
+      {
+        "title": "Readable and easy to change",
+        "desc": "The definition layer is written in complete sentences; the state layer spells out what something is, what it becomes, and what the result is. Code is, above all, an article written for people to read and for models to parse."
+      },
+      {
+        "title": "Specification first, one semantics",
+        "desc": "A complete language specification covers lexis, statements, types, modules, and runtime semantics. The Chinese, English, and Japanese frontends all feed into a single AST and type checker."
+      }
+    ]
+  },
+  "pillars": {
+    "eyebrow": "Five words that capture a language",
+    "title": "Pure. Standard. Natural. Native. AI-native.",
+    "lead": "Every word maps to something visible in the implementation — not a slogan pasted onto the home page.",
+    "items": [
+      {
+        "id": "pure",
+        "index": "01",
+        "title": "Pure",
+        "latin": "PURE",
+        "desc": "Chinese is simply Chinese. Source is written without spaces, punctuation forms the grammar, and comments are standalone sentences. There is nothing borrowed from other languages, and no keywords stitched together from pinyin abbreviations.",
+        "href": "about/#pure",
+        "link": "See the design trade-offs",
+        "icon": "feather"
+      },
+      {
+        "id": "standard",
+        "index": "02",
+        "title": "Standard",
+        "latin": "STANDARD",
+        "desc": "Written specification, deterministic semantics. Lexis, sentences and statement groups, types, modules, runtime semantics, and diagnostic codes all follow documented rules; one semantics runs through all three language frontends and every compile target.",
+        "href": "docs/spec-01/",
+        "link": "Read the language specification",
+        "icon": "scale"
+      },
+      {
+        "id": "natural",
+        "index": "03",
+        "title": "Natural",
+        "latin": "NATURAL",
+        "desc": "“总和加上序的平方。”“如果甲不大于一：返回一。” Definitions, mutations, accumulation, appends, and conditions are written the way Chinese naturally puts them, so a program reads like an essay.",
+        "href": "learn/",
+        "link": "Experience the sentence style",
+        "icon": "pen-line"
+      },
+      {
+        "id": "native",
+        "index": "04",
+        "title": "Native",
+        "latin": "NATIVE",
+        "desc": "A self-developed native compiler backend emits x86_64 and AArch64 machine code and PE32+, ELF64, and Mach-O 64 files directly. It depends on no external toolchain, covers seven compile targets, and includes bootable bare-metal images.",
+        "href": "about/#native",
+        "link": "See compile targets",
+        "icon": "cpu"
+      },
+      {
+        "id": "ai",
+        "index": "05",
+        "title": "AI-Native",
+        "latin": "AI-NATIVE",
+        "desc": "Complete sentences and explicit semantics mean models guess wrong less often; stable diagnostic codes come with --json output, and the AST can be exported directly as JSON. Programs written by people can also be written, checked, and fixed reliably by models.",
+        "href": "about/#ai",
+        "link": "Explore AI-native design",
+        "icon": "brain-circuit"
+      }
+    ]
+  },
+  "anatomy": {
+    "eyebrow": "Punctuation is structure",
+    "title": "Structure every line of a program the way you write an essay.",
+    "lead": "Line breaks and indentation are for layout only; colons, commas, and periods are the grammar. Statements within a group are joined by commas, a period closes the current group, and in nested groups each period closes only the innermost one.",
+    "file": "标点分组.雅",
+    "code": "平方函数接受甲（数值），返回甲乘甲。\n\n总和为零。\n甲为一。\n\n当甲不大于十时：\n    如果甲除以二的余数等于零：\n        总和加上甲的平方。\n    否则：\n        总和加上甲。\n    甲变为甲加一。\n\n最后，输出总和。",
+    "output": "245",
+    "outputLabel": "Output",
+    "notesTitle": "Six marks make up the entire structure",
+    "notes": [
+      { "mark": "Colon", "symbol": "：", "desc": "Introduces a statement group", "detail": "A colon follows the leading clause; any indentation after it is only layout." },
+      { "mark": "Comma", "symbol": "，", "desc": "Separates statements in a group", "detail": "Statements at the same level are written one after another, separated by commas." },
+      { "mark": "Period", "symbol": "。", "desc": "Closes the current group", "detail": "When groups are nested, it closes only the innermost one; the outer group continues." },
+      { "mark": "Semicolon", "symbol": "；", "desc": "Closes a long clause", "detail": "Use it when a clause already contains commas; it can also introduce an otherwise branch directly." },
+      { "mark": "Enumeration comma", "symbol": "、", "desc": "Between list items", "detail": "The pause between parameters, table entries, fields, and key-value pairs." },
+      { "mark": "Quotation marks", "symbol": "“”", "desc": "Comments and text", "detail": "A quoted string standing on its own as a sentence is a comment; appearing inside a sentence, it is a text value." }
+    ],
+    "link": "Read the specification for sentences and statement groups",
+    "linkHref": "docs/spec-04/"
+  },
+  "languages": {
+    "eyebrow": "Multilingual frontends",
+    "title": "Write in Chinese — or in the world's languages.",
+    "lead": "The Chinese, English, and Japanese frontends share one canonical token stream, AST, symbol table, type checker, and native backend. Language packs handle word forms, dialect modules handle word order, and there is only one semantics.",
+    "outputLabel": "Output",
+    "items": [
+      { "id": "zh", "label": "中文", "sub": "Prose style · Punctuation grouping", "desc": "Colons, commas, and periods organize statement groups; sentences are complete and can be read aloud." },
+      { "id": "en", "label": "English", "sub": "Natural word order", "desc": "ASCII punctuation, parenthesized calls, and localized sentence patterns, sharing the same semantics." },
+      { "id": "ja", "label": "日本語", "sub": "助詞と動詞で文を綴る", "desc": "Particles mark constituents and verbs close the sentence; words need no spaces between them." }
+    ],
+    "link": "Explore multilingual frontends",
+    "linkHref": "docs/multilang/"
+  },
+  "architecture": {
+    "eyebrow": "From sentence to machine code",
+    "title": "Every layer is replaceable; every step is verifiable.",
+    "lead": "The unified frontend normalizes all three languages into one syntax tree, the lowerer produces a target-independent low-level intermediate representation, the optimization pipeline iterates seven passes to a fixed point, and the native backend writes executables directly.",
+    "steps": [
+      { "id": "frontend", "title": "Unified frontend", "desc": "Language packs, lexing, dialect sentence patterns, and a shared AST", "icon": "languages" },
+      { "id": "typecheck", "title": "Type checking", "desc": "Gradual types, records, maps, enums, and refinement types", "icon": "shield-check" },
+      { "id": "lower", "title": "Lowerer", "desc": "Boxed value semantics, runtime contracts, and root-frame prologue", "icon": "layers" },
+      { "id": "ir", "title": "Intermediate representation", "desc": "Slot model, opcode patterns, and merge-link validation", "icon": "blocks" },
+      { "id": "optimize", "title": "Optimization pipeline", "desc": "Seven optimization passes, fixed-point iteration, and a precise root plan", "icon": "sparkles" },
+      { "id": "backend", "title": "Native backend", "desc": "x86_64 / AArch64 and PE32+ / ELF64 / Mach-O", "icon": "cpu" }
+    ],
+    "backendTitle": "A target-independent middle layer",
+    "backendDesc": "The low-level intermediate representation never touches physical registers; the optimizer, verifier, dumper, and pluggable compiler backends all read the same opcode pattern table, so semantics are defined authoritatively in exactly one place.",
+    "outputs": [
+      { "label": "PE32+", "sub": "Windows" },
+      { "label": "ELF64", "sub": "Linux" },
+      { "label": "Mach-O 64", "sub": "macOS" },
+      { "label": "Bare-metal ELF", "sub": "x86_64" }
+    ],
+    "link": "Dive into the compiler architecture",
+    "linkHref": "docs/architecture/"
+  },
+  "features": {
+    "eyebrow": "Language capabilities",
+    "title": "A small but complete language that can carry real programs.",
+    "lead": "From a first “Hello, World” to bare-metal images, Yayan covers types, memory, modules, tooling, and multi-target compilation with one coherent design.",
+    "items": [
+      {
+        "id": "types",
+        "icon": "boxes",
+        "title": "Records, maps, and enums",
+        "desc": "Fields, keys, and enum cases all have named types; records preserve field order, maps maintain insertion order with an open-addressing hash index, and enum cases can carry payloads.",
+        "href": "docs/spec-08/",
+        "link": "Type system"
+      },
+      {
+        "id": "refine",
+        "icon": "filter",
+        "title": "Refinement types",
+        "desc": "Place a checking program on top of any base type: an even number is an integer checked at runtime. Predicate sentences evaluate directly, and compile-time or runtime checks are chosen as needed.",
+        "href": "docs/spec-08/#s8-12",
+        "link": "Refinement types"
+      },
+      {
+        "id": "gc",
+        "icon": "recycle",
+        "title": "Precise root-frame reclamation",
+        "desc": "Every value function carries a bitmap root frame, with an exact liveness mask written before each safepoint; mark-sweep handles cyclic references, and the runtime and platform adaptation layers are written in Yayan too.",
+        "href": "docs/runtime/",
+        "link": "Runtime & reclamation"
+      },
+      {
+        "id": "project",
+        "icon": "package",
+        "title": "Projects and dependency locks",
+        "desc": "项目.json describes the entry point, module paths, and dependencies; semantic version constraints, SHA-256 digest lock files, package visibility, and module namespaces are all in place.",
+        "href": "docs/project/",
+        "link": "Projects & dependencies"
+      },
+      {
+        "id": "abi",
+        "icon": "plug",
+        "title": "Native ABI and external functions",
+        "desc": "Call external symbols directly under System V AMD64, Microsoft x64, and AAPCS64; provides memory-mapped reads and writes, port access, and compiler memory barriers.",
+        "href": "docs/spec-06/#s6-5",
+        "link": "External functions"
+      },
+      {
+        "id": "baremetal",
+        "icon": "terminal",
+        "title": "Seven targets and bare metal",
+        "desc": "x86_64 and AArch64 on Windows, Linux, and macOS, plus x86_64 bare-metal ELF and a Limine ISO; serial output, with tests runnable under QEMU.",
+        "href": "docs/targets/",
+        "link": "Platforms & targets"
+      },
+      {
+        "id": "ir",
+        "icon": "git-branch",
+        "title": "Pluggable compiler backends",
+        "desc": "Target-independent intermediate representation, nine runtime contracts, a seven-pass optimization pipeline, and root plans; an LLVM backend only needs to implement and register the compiler backend interface.",
+        "href": "docs/architecture/",
+        "link": "Compiler backend interface"
+      },
+      {
+        "id": "tooling",
+        "icon": "file-json",
+        "title": "Diagnostics and toolchain",
+        "desc": "Y-series compile-time and R-series runtime diagnostic codes stay stable; line and column numbers and Chinese explanations are complete, and --json output is easy for CI and editors to read.",
+        "href": "docs/diagnostics/",
+        "link": "Diagnostics & tooling"
+      }
+    ]
+  },
+  "ai": {
+    "eyebrow": "AI-Native",
+    "title": "Written for humans. Written for models.",
+    "lead": "Yayan builds “can be reliably understood and repaired by machines” into the language design: sentence structures are explicit, diagnostics are machine-readable, and the syntax tree is normalized. Model-generated code is more likely to pass type checking, and when it fails, deterministic feedback guides automatic repair.",
+    "points": [
+      { "title": "Complete sentences, explicit intent", "desc": "Definitions, states, conditions, and calls each have a fixed sentence pattern, so there is no need to guess structure from indentation or symbols." },
+      { "title": "Machine-readable diagnostics", "desc": "雅言 检查 --json outputs stable diagnostic codes, files, line and column positions, and messages that can feed straight into an automated repair loop." },
+      { "title": "Normalized structured syntax tree", "desc": "雅言 语法树 outputs a normalized AST as JSON that editors, teaching tools, and model analyzers can consume directly." },
+      { "title": "Three languages, one semantics", "desc": "The Chinese, English, and Japanese frontends feed the same AST and type check; whichever language code is generated in, it lands on the same semantics." }
+    ],
+    "terminalTitle": "检查 --json",
+    "terminal": "{\n  \"ok\": false,\n  \"file\": \"源/主程序.雅\",\n  \"diagnostics\": [\n    {\n      \"file\": \"源/主程序.雅\",\n      \"code\": \"Y3001\",\n      \"severity\": \"error\",\n      \"line\": 4,\n      \"column\": 11,\n      \"message\": \"类型不匹配：整数无法赋给文本。\"\n    }\n  ]\n}",
+    "link": "Read the AI-native guide",
+    "linkHref": "docs/ai/"
+  },
+  "playgroundCta": {
+    "eyebrow": "Playground in your browser",
+    "title": "Try writing a sentence right now.",
+    "lead": "Open the playground to edit and run code directly. It supports the core Chinese syntax, live output, and inline diagnostics; you can also share code as a link or download it as a .雅 source file.",
+    "cta": "Open playground",
+    "secondary": "Learn the full syntax"
+  },
+  "download": {
+    "eyebrow": "Download and install",
+    "title": "From one sentence to a native executable.",
+    "lead": "Download the v0.51 native dev snapshot, which bundles the self-developed native backend and produces executables directly for Windows, Linux, macOS, and bare-metal targets; the unified frontend, intermediate representation, and optimization pipeline drive all seven targets.",
+    "versionLabel": "Current dev build",
+    "version": "0.51",
+    "dateLabel": "Stable release",
+    "date": "v0.50 · December 16, 2026",
+    "primary": "Download v0.51 native dev build",
+    "size": "1.13 MB archive",
+    "secondary": "See all downloads and checksums",
+    "source": "Build from source",
+    "sha": "SHA-256",
+    "platforms": "Windows · Linux · macOS · x86_64 · AArch64 · Bare metal"
+  },
+  "news": {
+    "eyebrow": "Latest updates",
+    "title": "Notes on releases, design, and engineering.",
+    "lead": "Follow every syntax evolution, backend change, and runtime improvement.",
+    "link": "View all news",
+    "blogLink": "Read the blog",
+    "empty": "Nothing here yet."
+  },
+  "community": {
+    "eyebrow": "Join the community",
+    "title": "Join writers, compiler engineers, and AI researchers.",
+    "lead": "Report issues, contribute code, translate docs, share your work — or leave your first Yayan program in the playground.",
+    "primary": "Join the community",
+    "secondary": "Discussion channels",
+    "sponsor": "Sponsor Yayan"
+  }
+}

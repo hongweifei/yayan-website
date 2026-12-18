@@ -1,0 +1,77 @@
+---
+import type { Lang } from '../data/site';
+import { getCommon } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = getCommon(lang);
+const home = lang === 'zh' ? '/' : `/${lang}/`;
+---
+
+<dialog class="search-dialog" id="search-dialog" data-search-dialog data-lang={lang} aria-label={c.search.title}>
+  <div class="search-panel">
+    <div class="search-head">
+      <Icon name="search" size={19} />
+      <input
+        type="search"
+        class="search-input"
+        data-search-input
+        placeholder={c.search.placeholder}
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label={c.search.placeholder}
+      />
+      <button type="button" class="search-close" data-search-close aria-label={c.search.close}>
+        <span class="kbd">Esc</span>
+      </button>
+    </div>
+    <div class="search-toolbar">
+      <div class="search-scope" role="group" aria-label={c.search.scopeLabel}>
+        <button type="button" class="search-scope-btn is-active" data-search-scope="current">{c.search.currentLanguage}</button>
+        <button type="button" class="search-scope-btn" data-search-scope="all">{c.search.allLanguages}</button>
+      </div>
+      <span class="search-status" data-search-status></span>
+    </div>
+    <div class="search-body" data-search-body>
+      <div class="search-suggestions">
+        <p class="search-section-label">{c.search.suggestions}</p>
+        <div class="search-suggestion-grid">
+          <a class="search-suggestion" href={`${home}docs/`} data-search-suggestion>
+            <span class="search-suggestion-icon"><Icon name="book-open" size={17} /></span>
+            <span class="search-suggestion-text"><strong>{c.search.suggestionDocs}</strong><small>{c.docGroups.gettingStarted || ''}</small></span>
+          </a>
+          <a class="search-suggestion" href={`${home}playground/`} data-search-suggestion>
+            <span class="search-suggestion-icon"><Icon name="flask-conical" size={17} /></span>
+            <span class="search-suggestion-text"><strong>{c.search.suggestionPlayground}</strong><small>{c.search.placeholder}</small></span>
+          </a>
+          <a class="search-suggestion" href={`${home}learn/`} data-search-suggestion>
+            <span class="search-suggestion-icon"><Icon name="graduation-cap" size={17} /></span>
+            <span class="search-suggestion-text"><strong>{c.search.suggestionLearn}</strong><small>{c.docGroups.gettingStarted || ''}</small></span>
+          </a>
+          <a class="search-suggestion" href={`${home}download/`} data-search-suggestion>
+            <span class="search-suggestion-icon"><Icon name="download" size={17} /></span>
+            <span class="search-suggestion-text"><strong>{c.search.suggestionDownload}</strong><small>v0.50</small></span>
+          </a>
+          <a class="search-suggestion" href={`${home}blog/`} data-search-suggestion>
+            <span class="search-suggestion-icon"><Icon name="pen-line" size={17} /></span>
+            <span class="search-suggestion-text"><strong>{c.search.suggestionBlog}</strong><small>{c.common.allArticles}</small></span>
+          </a>
+        </div>
+      </div>
+      <div class="search-results" data-search-results hidden></div>
+    </div>
+    <div class="search-foot">
+      <span class="search-foot-hint"><span class="kbd">↑</span><span class="kbd">↓</span> {c.search.navigate}</span>
+      <span class="search-foot-hint"><span class="kbd">↵</span> {c.search.openKey}</span>
+      <span class="search-foot-hint"><span class="kbd">Esc</span> {c.search.close}</span>
+    </div>
+  </div>
+</dialog>
+<script>
+  import '../scripts/search';
+</script>

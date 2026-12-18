@@ -1,0 +1,208 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import { SITE, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import { highlightBlock, highlightLines } from '../../lib/highlight.mjs';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const l = m.learn;
+const L = (path: string) => localizePath(lang, path);
+
+const OUTPUTS: Record<string, string> = {
+  你好: '你好，世界！',
+  文章体: '245',
+  阶乘: '十的阶乘是3628800',
+  斐波那契: '1　\n1　\n2　\n3　\n5　\n8　\n13　\n21　\n34　\n55　\n89　\n144　\n……',
+  九九表: '1×1=1　\n\n1×2=2　\n2×2=4　\n\n1×3=3　\n2×3=6　\n3×3=9　\n……',
+  语法总览: '2　3\n条件成立\n1　\n2　\n3　\n3　\n1　\n4　\n4\n4\n0',
+  标准库: '最大公约数：6\n最小公倍数：12\n十七是素数：真\n二十是偶数：真\n斐波那契第十项：55\n……',
+  面向对象: '圆，面积为12\n矩形，面积为12\n圆，面积为108\n柱体积：60\n合计：132',
+  英文: '6\n9',
+  日文: '6\n9',
+};
+
+const examples = (content.examples as any[])
+  .filter((example) => l.examples.items[example.name])
+  .map((example) => ({
+    ...example,
+    info: l.examples.items[example.name],
+    output: OUTPUTS[example.name] || '',
+    html: highlightBlock(example.code, '雅言'),
+  }));
+
+const sampleCode = l.syntax.samples.map((sample: any) => ({
+  ...sample,
+  html: highlightBlock(sample.code, '雅言'),
+}));
+
+const exampleCount = examples.length;
+const pathStats = l.hero.stats.map((value: string, index: number) => value.replace('{examples}', String(exampleCount)));
+---
+
+<Base lang={lang} title={l.meta.title} description={l.meta.description} section="learn" currentPath="/learn/" alternatePaths={alternatePaths} bodyClass="learn-page">
+  <PageHero eyebrow={l.hero.eyebrow} title={l.hero.title} lead={l.hero.lead}>
+    <div class="hero-actions page-hero-actions">
+      <a class="btn btn-primary btn-lg" href={L('playground/')}><Icon name="play" size={15} /> {l.hero.primary}</a>
+      <a class="btn btn-secondary btn-lg" href={L('docs/quickstart/')}>{l.hero.secondary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+    </div>
+    <div class="page-hero-meta">
+      {pathStats.map((item: string, index: number) => <span class="meta-pill">{index === 1 ? item.replace(/\d+/, String(exampleCount)) : item}</span>)}
+    </div>
+  </PageHero>
+
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{l.path.eyebrow}</span>
+          <h2 class="section-title">{l.path.title}</h2>
+          <p class="section-desc">{l.path.lead}</p>
+        </div>
+      </div>
+      <ol class="learning-path">
+        {l.path.steps.map((step: any, index: number) => (
+          <li class="path-step reveal" style={`--reveal-delay:${(index % 3) * 70}ms`}>
+            <div class="path-step-top">
+              <span class="path-step-num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="path-step-time">{step.time}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.desc}</p>
+            <a class="path-step-link" href={L(step.href)}>{step.label} <Icon name="arrow-right" size={14} /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{l.syntax.eyebrow}</span>
+          <h2 class="section-title">{l.syntax.title}</h2>
+          <p class="section-desc">{l.syntax.lead}</p>
+        </div>
+        <a class="link-arrow section-link" href={L('docs/spec-13/')}>{c.footer.links.examples} · spec-13 <Icon name="arrow-right" size={15} /></a>
+      </div>
+      <div class="syntax-samples">
+        {sampleCode.map((sample: any, index: number) => (
+          <article class="syntax-sample reveal" style={`--reveal-delay:${index * 80}ms`}>
+            <div class="syntax-sample-copy">
+              <span class="syntax-sample-num">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{sample.title}</h3>
+              <p>{sample.desc}</p>
+              <span class="syntax-sample-note"><Icon name="lightbulb" size={14} /> {sample.note}</span>
+            </div>
+            <div class="syntax-sample-code">
+              <div set:html={sample.html} />
+              <div class="syntax-output"><span>{l.examples.outputLabel}</span><code>{sample.output}</code></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="examples">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{l.examples.eyebrow}</span>
+          <h2 class="section-title">{l.examples.title}</h2>
+          <p class="section-desc">{l.examples.lead}</p>
+        </div>
+        <a class="link-arrow section-link" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub · 示例 <Icon name="arrow-up-right" size={15} /></a>
+      </div>
+      <div class="example-grid">
+        {examples.map((example: any, index: number) => (
+          <details class="example-card reveal" style={`--reveal-delay:${(index % 2) * 60}ms`}>
+            <summary>
+              <span class="example-card-num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="example-card-head">
+                <strong>{example.info.title}</strong>
+                <small>{example.info.desc}</small>
+              </span>
+              <span class="example-card-action"><Icon name="chevron-down" size={17} /></span>
+            </summary>
+            <div class="example-card-body">
+              <div set:html={example.html} />
+              {example.output && (
+                <div class="syntax-output">
+                  <span>{l.examples.outputLabel}</span>
+                  <pre><code>{example.output}</code></pre>
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{l.resources.eyebrow}</span>
+          <h2 class="section-title">{l.resources.title}</h2>
+        </div>
+      </div>
+      <div class="resource-grid grid-4">
+        {l.resources.items.map((item: any, index: number) => (
+          <a class="resource-card reveal" href={L(item.href)} style={`--reveal-delay:${index * 70}ms`}>
+            <span class="icon-badge"><Icon name={item.icon} size={21} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+            <span class="resource-link">{item.label} <Icon name="arrow-right" size={14} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="section-head reveal">
+        <div class="section-head-main">
+          <span class="eyebrow">{l.faq.eyebrow}</span>
+          <h2 class="section-title">{l.faq.title}</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        {l.faq.items.map((item: any, index: number) => (
+          <details class="faq-item" open={index === 0}>
+            <summary>{item.q} <Icon name="plus" size={16} /></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 class="section-title">{l.cta.title}</h2>
+          <p class="section-desc">{l.cta.lead}</p>
+        </div>
+        <div class="cta-band-actions">
+          <a class="btn btn-primary btn-lg" href={L('playground/')}>{l.cta.primary} <Icon name="arrow-right" size={16} class="icon-shift" /></a>
+          <a class="btn btn-secondary btn-lg" href={L('download/')}>{l.cta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

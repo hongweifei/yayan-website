@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import DocsSidebar from '../DocsSidebar.astro';
+import { SITE, localizePath } from '../../data/site';
+import type { Lang } from '../../data/site';
+import { getPage, getCommon } from '../../i18n';
+import content from '../../generated/content.json';
+
+interface Props {
+  lang: Lang;
+  guide?: any;
+  chapter?: any;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, guide, chapter, alternatePaths } = Astro.props;
+const m: any = getPage(lang, 'site');
+const c: any = getCommon(lang);
+const d = m.docs;
+const L = (path: string) => localizePath(lang, path);
+const guides: any[] = (content.docs as any)[lang] || [];
+const spec: any[] = content.spec as any[];
+
+const doc = guide || chapter;
+const isSpec = Boolean(chapter);
+const current = doc.slug;
+const pageTitle = isSpec ? `${chapter.number}. ${chapter.title}` : guide.title;
+const description = isSpec ? chapter.lead : guide.description;
+const canonicalPath = isSpec ? `/docs/${chapter.slug}/` : `/docs/${guide.slug}/`;
+
+let prev: any = null;
+let next: any = null;
+if (isSpec) {
+  const index = spec.findIndex((item) => item.slug === chapter.slug);
+  prev = index > 0 ? { title: `${spec[index - 1].number}. ${spec[index - 1].title}`, href: `/docs/${spec[index - 1].slug}/` } : null;
+  next = index < spec.length - 1 ? { title: `${spec[index + 1].number}. ${spec[index + 1].title}`, href: `/docs/${spec[index + 1].slug}/` } : null;
+} else {
+  const index = guides.findIndex((item) => item.slug === guide.slug);
+  prev = index > 0 ? { title: guides[index - 1].title, href: L(`docs/${guides[index - 1].slug}/`) } : null;
+  next = index < guides.length - 1 ? { title: guides[index + 1].title, href: L(`docs/${guides[index + 1].slug}/`) } : null;
+}
+
+const editHref = isSpec
+  ? 'https://github.com/hongweifei/yayan/blob/main/文档/语言规范.md'
+  : `https://github.com/hongweifei/yayan`;
+const toc = doc.toc || [];
+const specAlternates = {
+  zh: `/docs/${chapter?.slug || ''}/`,
+  en: '/en/docs/',
+  ja: '/ja/docs/',
+};
+---
+
+<Base
+  lang={lang}
+  title={`${pageTitle} — ${lang === 'en' ? 'Yayan Docs' : lang === 'ja' ? '雅言ドキュメント' : '雅言文档'}`}
+  description={description}
+  section="docs"
+  currentPath={canonicalPath}
+  alternatePaths={isSpec ? specAlternates : alternatePaths}
+  bodyClass="docs-page docs-detail-page"
+>
+  <div class="docs-topbar">
+    <div class="container docs-topbar-inner">
+      <nav class="breadcrumb docs-breadcrumb" aria-label={c.common.breadcrumb}>
+        <a href={L('/')}>{c.nav.home}</a>
+        <Icon name="chevron-right" size={13} />
+        <a href={L('docs/')}>{c.nav.docs}</a>
+        <Icon name="chevron-right" size={13} />
+        <span>{isSpec ? c.docGroups.spec : c.docGroups[guide.group]}</span>
+      </nav>
+      <div class="docs-topbar-actions">
+        <a class="docs-topbar-link" href={L('learn/')}><Icon name="graduation-cap" size={14} /> {c.nav.learn}</a>
+        <a class="docs-topbar-link" href={L('playground/')}><Icon name="flask-conical" size={14} /> {c.nav.playground}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container docs-layout">
+    <aside class="docs-sidebar-wrap">
+      <DocsSidebar lang={lang} current={current} guides={guides} spec={spec} c={c} m={m} />
+    </aside>
+
+    <article class="docs-main docs-article" data-article>
+      <header class="docs-article-head">
+        <div class="docs-article-tags">
+          {isSpec ? (
+            <>
+              <span class="tag tag--accent">{c.docGroups.spec} · 第 {chapter.number} 章</span>
+              <span class="tag">v{SITE.version}</span>
+            </>
+          ) : (
+            <span class="tag tag--accent">{c.docGroups[guide.group]}</span>
+          )}
+          <span class="docs-article-meta">{doc.readingTime} {c.common.minRead}</span>
+          {guide?.updated && <span class="docs-article-meta">{d.updated} {guide.updated}</span>}
+        </div>
+        <h1 class="docs-article-title">{pageTitle}</h1>
+        {description && <p class="docs-article-desc">{description}</p>}
+      </header>
+
+      <div class="prose docs-prose" set:html={doc.html} />
+
+      <footer class="docs-article-foot">
+        <div class="docs-prevnext">
+          {prev ? (
+            <a class="docs-prevnext-link docs-prevnext-link--prev" href={prev.href}>
+              <span><Icon name="arrow-left" size={14} /> {c.common.docsPrev}</span>
+              <strong>{prev.title}</strong>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a class="docs-prevnext-link docs-prevnext-link--next" href={next.href}>
+              <span>{c.common.docsNext} <Icon name="arrow-right" size={14} /></span>
+              <strong>{next.title}</strong>
+            </a>
+          ) : <span />}
+        </div>
+        {isSpec && (
+          <div class="docs-spec-banner">
+            <Icon name="book-open" size={17} />
+            <p>{d.specDesc}</p>
+            <a class="link-arrow" href={L('docs/')}>{c.nav.docs} <Icon name="arrow-right" size={14} /></a>
+          </div>
+        )}
+      </footer>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="docs-toc">
+        <h2 class="docs-toc-title">{d.toc}</h2>
+        <ul>
+          {toc.map((item: any) => (
+            <li class:list={[`docs-toc-level-${item.level}`]}>
+              <a class="toc-link" href={`#${item.id}`}>{item.text}</a>
+            </li>
+          ))}
+        </ul>
+        <a class="docs-toc-edit" href={editHref} target="_blank" rel="noopener noreferrer"><Icon name="brand:github" size={14} /> GitHub</a>
+      </aside>
+    )}
+  </div>
+</Base>

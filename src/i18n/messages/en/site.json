@@ -1,0 +1,717 @@
+{
+  "article": {
+    "backToNews": "Back to news",
+    "backToBlog": "Back to blog",
+    "related": "Related reading",
+    "toc": "On this page",
+    "share": "Copy link",
+    "linkCopied": "Link copied",
+    "published": "Published",
+    "updated": "Updated",
+    "reading": "min read",
+    "prev": "Previous",
+    "next": "Next",
+    "allNews": "All news",
+    "allBlog": "All articles",
+    "rss": "Subscribe via RSS"
+  },
+  "news": {
+    "meta": {
+      "title": "News & Releases — Yayan 0.51 Progress and the 0.50 Release",
+      "description": "Yayan releases, syntax evolution, and toolchain updates: v0.51 native development progress, the v0.50 stable release, and what changed across 0.45–0.49."
+    },
+    "hero": {
+      "eyebrow": "News",
+      "title": "Every release brings Chinese one step closer to the machine.",
+      "lead": "Release notes record changes to syntax, types, the runtime, and the backend. Subscribe via RSS to be the first to hear about new versions and migration notes.",
+      "rss": "Subscribe to news RSS",
+      "stats": ["7 updates", "0.45 → 0.51", "3 languages"]
+    },
+    "empty": "No release notes yet.",
+    "featured": "Latest release"
+  },
+  "blog": {
+    "meta": {
+      "title": "Yayan Blog — Language Design, Engineering, and AI-Native",
+      "description": "The official Yayan technical blog: in-depth articles on punctuation grammar, multilingual frontends, precise root frames, the native backend, and AI-native design."
+    },
+    "hero": {
+      "eyebrow": "Blog",
+      "title": "In-depth notes on language, machines, and writing.",
+      "lead": "From how punctuation becomes grammar to a self-developed native backend that emits executables for seven targets. This is where Yayan's design trade-offs and implementation details are recorded.",
+      "rss": "Subscribe to blog RSS",
+      "stats": ["5 in-depth articles", "3 languages", "RSS feed"]
+    },
+    "empty": "No articles yet.",
+    "featured": "Featured articles"
+  },
+  "about": {
+    "meta": {
+      "title": "About the Language — The Purest, Most Standard Chinese Programming Language",
+      "description": "Yayan is the purest, most standard Chinese programming language, and the most natural, most native, most AI-native one: prose-style grammar, a unified frontend, a native backend, and readable diagnostics built for models."
+    },
+    "hero": {
+      "eyebrow": "About Yayan",
+      "title": "A programming language born for your mother tongue.",
+      "lead": "Yayan does not merely swap English keywords for Chinese ones. From sentence structure and the division of labor among punctuation marks to types and memory, it is redesigned around the way Chinese prose works — and its own native backend turns every sentence into machine code.",
+      "meta": ["v0.50 stable release", "v0.51 native dev build", "7 native targets", "3 frontend languages"],
+      "primary": "Start learning",
+      "secondary": "Read the language specification"
+    },
+    "pure": {
+      "eyebrow": "Pure",
+      "title": "Chinese is Chinese — nothing extra borrowed.",
+      "lead": "Source is written without spaces, punctuation forms its own grammar, parentheses carry type annotations and notes, and comments are standalone sentences. Nothing is kept around just for compatibility with English, and nothing is a stiff word-for-word translation.",
+      "points": [
+        { "title": "Sentences are statements", "desc": "“总和加上序的平方。”“如果甲不大于一：返回一。” Definitions, state changes, and calls are all expressed in complete Chinese sentences that read as fluent prose." },
+        { "title": "Punctuation is structure", "desc": "Colons introduce statement groups, commas separate statements within a group, periods close the current group, and semicolons close long clauses. Line breaks and indentation are only for layout and play no part in the grammar." },
+        { "title": "Names written naturally", "desc": "Names consist of consecutive Chinese characters and may contain characters used by keywords; the scanner recognizes registered names first, so names like “总和”, “阶乘”, and “求和” can all be written naturally." }
+      ],
+      "quote": "“平方函数接受甲（数值），返回甲乘甲。”",
+      "quoteNote": "A complete definition, and a complete Chinese sentence."
+    },
+    "standard": {
+      "eyebrow": "Standard",
+      "title": "A written specification. One semantics.",
+      "lead": "Yayan leaves no gray area of “this is more or less fine.” Lexis, sentences and statement groups, statements, functions, expressions, types, modules, runtime semantics, and diagnostics are all written into the public language specification, with conformance snapshots alongside.",
+      "items": [
+        { "title": "Complete specification", "desc": "Seventeen chapters cover everything from source encoding and punctuation to refinement types, bare-metal targets, and project dependencies; version notes record every syntax evolution." },
+        { "title": "Grammar freeze", "desc": "Grammar freezes and conformance snapshots let tool authors rely on a stable AST shape and error codes, with documented grounds for every upgrade." },
+        { "title": "Unified semantics", "desc": "The Chinese, English, and Japanese frontends only handle word forms and sentence patterns; beyond that they share the canonical token stream, AST, symbol table, type checker, and native backend." },
+        { "title": "Stable diagnostics", "desc": "Compile-time Y-series and runtime R-series error codes stay stable, paired with file, line, column, and Chinese messages for editors, CI, and models to read." }
+      ],
+      "link": "Read the language specification",
+      "meta": ["17 specification chapters", "17 grammar-freeze snapshots", "Stable Y / R diagnostic codes", "185 core source files"]
+    },
+    "natural": {
+      "eyebrow": "Natural",
+      "title": "Describe what a program does, in the natural order of Chinese.",
+      "lead": "Yayan distills the natural ways Chinese expresses definitions, state changes, conditions, and calls, so every kind of intent has a phrasing that rolls off the tongue while the grammar stays deterministic and unambiguous.",
+      "items": [
+        { "title": "Definitions", "desc": "Write “平方函数接受甲（数值），返回甲乘甲。” or “点由横（数值）、纵（数值）组成。”" },
+        { "title": "State", "desc": "Write “总和为零。”“甲变为甲加一。”“总和加上序的平方。”“数列末尾追加二。”" },
+        { "title": "Conditions", "desc": "Write “甲是学生” or “甲不是六”, or directly “如果甲大于零：……否则：……”" },
+        { "title": "Calls", "desc": "Write “求三和四的较大者”, “五的平方”, or “用五求平方”; verb-object sentences can be written as “介绍大黄”, and when a result is needed, “作狗“大黄”、“柴犬”，记作狗名。”" }
+      ]
+    },
+    "native": {
+      "eyebrow": "Native",
+      "title": "The self-developed native backend is available today.",
+      "lead": "The v0.51 native dev build enables the self-developed native compiler backend: the unified frontend lowers a source program to a target-independent low-level intermediate representation, the optimization pipeline iterates to a fixed point, and then the x86_64 and AArch64 architecture backends, image material, and format writers produce executables directly.",
+      "points": [
+        { "title": "Two architectures, three formats", "desc": "x86_64 and AArch64 machine code; PE32+, ELF64, and Mach-O 64 writers, plus bare-metal ELF images." },
+        { "title": "Seven targets", "desc": "x86_64 and AArch64 on Windows, Linux, and macOS, plus x86_64 bare metal; compiling user programs requires no external toolchain." },
+        { "title": "Own optimization pipeline", "desc": "Raw function inlining, value fast-path expansion, constant folding, copy propagation, unreachable cleanup, dead code elimination, and address promotion — seven passes iterated to a fixed point." },
+        { "title": "Pluggable backends", "desc": "The target-independent intermediate representation is separated from the compiler backend interface; the native backend is currently registered, and an LLVM backend can join by implementing and registering the same interface." }
+      ],
+      "tableTitle": "Current target matrix",
+      "tableBadge": "7 targets · 2 architectures · 3 formats",
+      "columns": ["Target", "Architecture", "OS", "Output format"],
+      "targetsLink": "View the target platform guide",
+      "note": "The bare-metal target uses the high load base address 0xffffffff80000000 and writes output to the COM1 serial port; it can optionally generate a Limine ISO and be run and tested under QEMU."
+    },
+    "ai": {
+      "eyebrow": "AI-Native",
+      "title": "Written for humans. Written for models.",
+      "lead": "Yayan builds “can be reliably understood and repaired by machines” into the language design: explicit sentence patterns reduce guesswork, stable error codes and JSON output give automated repair deterministic feedback, and a normalized AST lets tools consume structure directly.",
+      "points": [
+        { "title": "Complete sentences, clear intent", "desc": "Subjects, objects, and predicates are all written out, with no reliance on indentation or punctuation stacking, so both models and readers can tell more easily what a program is doing." },
+        { "title": "Machine-readable diagnostics", "desc": "“雅言 检查 --json” and “雅言 检查项目 --json” output stable codes, file, line, column, and message that can feed straight into an automated repair loop." },
+        { "title": "Normalized AST JSON", "desc": "“雅言 语法树” outputs a normalized, structured syntax tree, so editors, teaching tools, analyzers, and models can all read the same structure." },
+        { "title": "Three languages, one semantics", "desc": "Whether a program is generated in Chinese, English, or Japanese, it lands on the same AST, symbol table, type checker, and native backend." }
+      ],
+      "terminalTitle": "检查 --json",
+      "link": "Read the AI-native guide"
+    },
+    "principles": {
+      "eyebrow": "Design principles",
+      "title": "Every rule serves readability and verifiability.",
+      "lead": "These principles run through the specification, compiler, runtime, and toolchain, and they are the yardstick for reviewing every new feature.",
+      "items": [
+        { "title": "Explicit over implicit", "desc": "Type annotations, module boundaries, public package lists, and dependency versions are all written in source or manifests; nothing relies on implicit inference or search order." },
+        { "title": "Punctuation decides structure", "desc": "Statement groups are determined by colons, commas, and periods; line breaks and indentation are only for reading." },
+        { "title": "Single source of truth", "desc": "The opcode pattern table, target matrix, version numbers, diagnostic catalog, and grammar snapshots each have exactly one authoritative definition." },
+        { "title": "Fail fast", "desc": "Lexing, parsing, type checking, linking, and target validation report errors and stop at their own stage, rather than producing dubious artifacts." },
+        { "title": "Own the runtime", "desc": "The runtime, platform adaptation, and numeric algorithms are written in Yayan and ship with the compiler, reducing external dependencies." },
+        { "title": "Designed for tools", "desc": "Stable diagnostic codes, line and column positions, JSON output, and AST normalization let editors, CI, and models integrate reliably." }
+      ]
+    },
+    "cta": {
+      "title": "Read a sentence. Write a sentence.",
+      "lead": "Start with the first lesson in the Learning Center, or write a line of Yayan directly in the playground.",
+      "primary": "Go to the Learning Center",
+      "secondary": "Open playground"
+    }
+  },
+  "download": {
+    "meta": {
+      "title": "Download & Install — Yayan 0.51 Native Dev Build",
+      "description": "Download the Yayan 0.51 native dev snapshot, check the seven compile targets, checksums, and installation steps, and learn about the v0.50 stable release and building from source."
+    },
+    "hero": {
+      "eyebrow": "Download & install",
+      "title": "Get the Yayan native dev build",
+      "lead": "A Windows native dev snapshot that works right after unzipping, bundling the self-developed native compiler backend and the complete runtime. It produces executables for target platforms directly, with no extra toolchain to install.",
+      "badges": ["Native dev build 0.51", "Stable release v0.50 · December 16, 2026", "1.13 MB archive"]
+    },
+    "latest": {
+      "windowsTitle": "Windows x86_64 · Native dev snapshot",
+      "windowsDesc": "Includes 雅言.exe (self-developed native backend), the standard library, the runtime, platform adaptation modules, documentation, and 31 example source files. Works on 64-bit Windows 10 and later; dev snapshots track the mainline and are less stable than official releases.",
+      "windowsCta": "Download yayan-0.51-dev-windows-x86_64.zip",
+      "windowsFile": "yayan-0.51-dev-windows-x86_64.zip",
+      "shaLabel": "SHA-256 checksum",
+      "notesCta": "See 0.51 progress",
+      "releasesCta": "View all releases on GitHub"
+    },
+    "stable": {
+      "badge": "Stable release",
+      "title": "v0.50 · December 16, 2026",
+      "desc": "v0.50 is the current stable release (commit d631ff9), bringing the “用” preposition in tool sentences, “记作” result capture in verb-object sentences, and built-in functions for text addresses and memory value reads and writes.",
+      "commitLabel": "Release commit",
+      "releaseCta": "View v0.50 release notes",
+      "sourceCta": "View source on GitHub"
+    },
+    "platforms": {
+      "title": "Compile target matrix",
+      "desc": "One self-developed native backend covers seven targets. The official site hosts the Windows x86_64 native dev snapshot; other targets can be built from source or produced with the cross-build tools included in the project.",
+      "note": "Compiling user programs requires no external toolchain; DUB and DMD/LDC are needed only when building the compiler itself from source or cross-building the compiler.",
+      "columns": { "target": "Target", "os": "OS", "arch": "Architecture", "format": "Output format", "status": "Availability" },
+      "statuses": { "download": "Direct download", "build": "Build from source", "bundled": "Bundled with toolchain" }
+    },
+    "install": {
+      "title": "Three steps to start",
+      "desc": "Unzip and you are ready to go. Here is the complete workflow for compiling and running your first program on Windows.",
+      "tabs": [
+        { "id": "windows", "label": "Windows" },
+        { "id": "unix", "label": "Linux / macOS" }
+      ],
+      "steps": [
+        "Unzip the archive and enter the yayan-0.51-dev-windows-x86_64 directory.",
+        "Confirm the version in a terminal: .\\雅言.exe 版本",
+        "Compile and run the example: .\\雅言.exe 编译 .\\示例\\文章体.雅 -o .\\文章体.exe, then run .\\文章体.exe; it prints 245."
+      ],
+      "unixNote": "After building the compiler from source on Linux or macOS, the command name has no .exe suffix; paths and arguments are the same.",
+      "commandNote": "You can also run .\\雅言.exe 新建 我的项目 first, then enter the directory and run 雅言 构建 and 雅言 运行."
+    },
+    "verify": {
+      "title": "Verify your download",
+      "desc": "After downloading, check the SHA-256 to make sure the archive is intact and unmodified.",
+      "windows": "PowerShell",
+      "unix": "Linux / macOS"
+    },
+    "contents": {
+      "title": "What's in the archive",
+      "items": ["The 雅言.exe compiler (a native executable for the current platform)", "Standard library: math, text, and tables", "Runtime and platform adaptation modules (Yayan source)", "Documentation: language specification and usage guide", "Examples: 31 .雅 source files", "README and version notes"]
+    },
+    "requirements": {
+      "title": "Requirements",
+      "items": ["64-bit Windows 10 or later (the current native dev snapshot is x86_64)", "No external compiler, assembler, or linker is required", "A UTF-8 terminal is recommended (on Windows the console code page is switched automatically)", "Building the compiler from source requires DUB 1.43.0+ and DMD 2.114.0+ or LDC", "Bare-metal targets optionally use Limine, xorriso, and QEMU"]
+    },
+    "cli": {
+      "title": "Common commands",
+      "desc": "Compiler commands and options accept both Chinese and English forms. For full details, read the command-line reference.",
+      "rows": [
+        { "cmd": "雅言 编译 源文件.雅", "desc": "Compile a single .雅 source file into a native executable" },
+        { "cmd": "雅言 新建 名称", "desc": "Create a project skeleton with a manifest, source directory, and test entry" },
+        { "cmd": "雅言 构建", "desc": "Read 项目.json and build the project entry with whole-package digest caching" },
+        { "cmd": "雅言 运行", "desc": "Build and run the artifact; arguments after -- are passed to the program" },
+        { "cmd": "雅言 测试", "desc": "Run the test entry and decide pass or fail by exit code" },
+        { "cmd": "雅言 检查 源文件.雅 --json", "desc": "Type-check only and output machine-readable diagnostics" },
+        { "cmd": "雅言 语法树 源文件.雅", "desc": "Output the normalized syntax tree as JSON" },
+        { "cmd": "雅言 转译 源文件.雅 --最终", "desc": "Output the full final intermediate representation text" }
+      ],
+      "link": "Full command-line reference"
+    },
+    "source": {
+      "title": "Build from source",
+      "desc": "On Linux, macOS, or when another architecture is needed, you can build the compiler from source. This requires DUB 1.43.0 or a compatible version and DMD 2.114.0 or a compatible version; LDC also works.",
+      "note": "When the build finishes, the compiler is at 构建/雅言 (构建/雅言.exe on Windows). To package a distribution, run dub run --config=打包 -- --目标 windows-x86_64.",
+      "link": "Read the installation guide"
+    },
+    "baremetal": {
+      "title": "Bare-metal targets",
+      "desc": "When a project build specifies --目标 裸机, the compiler generates an x86_64 bare-metal ELF64 image and also generates a bootable ISO when Limine and xorriso are available. Program output goes to the COM1 serial port, and exit status is reported through QEMU isa-debug-exit's 0x501 port. The environment variables YAYAN_LIMINE, YAYAN_XORRISO, YAYAN_QEMU, and YAYAN_QEMU_MEMORY specify the tools and memory.",
+      "link": "View the targets and bare-metal guide"
+    },
+    "history": {
+      "title": "Version history",
+      "lead": "Every release comes with notes and a record of what changed.",
+      "all": "View all news"
+    },
+    "faq": {
+      "title": "Download FAQ",
+      "items": [
+        { "q": "What other platforms are available?", "desc": "The official site currently hosts the Windows x86_64 native dev snapshot directly. The self-developed native backend already covers Linux, macOS, and bare-metal targets; compilers for other platforms can be built from source following the installation guide, and user programs can be cross-compiled on any platform." },
+        { "q": "Do I need a D language toolchain to use the compiler?", "desc": "No. The 雅言.exe in the release archive is a prebuilt native executable; at runtime it only depends on the standard library, runtime, and platform adaptation modules shipped with the package. DUB and DMD/LDC are needed only to rebuild the compiler itself from source." },
+        { "q": "How do I confirm the download has not been tampered with?", "desc": "Check the archive against the SHA-256 checksum shown on the page. The release directory also includes a .sha256 file of the same name, which you can verify with sha256sum or PowerShell's Get-FileHash." },
+        { "q": "Can I select the LLVM backend now?", "desc": "The built-in registry currently registers only the native backend. An LLVM backend can join by implementing and registering the compiler backend interface; selecting LLVM today returns an error before analyzing source files and lists the available backend, 原生." }
+      ]
+    }
+  },
+  "learn": {
+    "meta": {
+      "title": "Learning Center — Start with Your First Sentence",
+      "description": "The Yayan learning path, explanations of core sentence patterns, a runnable example library, and FAQs to help native Chinese speakers go from a first program to a complete project."
+    },
+    "hero": {
+      "eyebrow": "Learning Center",
+      "title": "Start with your first sentence.",
+      "lead": "You do not need to learn English keywords first, and you do not need to change how you express yourself in your mother tongue. Read, write, and run along the path below, and you will quickly see that programs can be written like essays.",
+      "primary": "Open playground",
+      "secondary": "Read the quick start",
+      "stats": ["10 learning stops", "10 runnable examples", "3 frontend languages", "0 external toolchains"]
+    },
+    "path": {
+      "eyebrow": "Learning path",
+      "title": "Ten steps from a sentence to a native executable.",
+      "lead": "Each step has corresponding documentation and an example you can run right away. Read them in order, or jump straight to a topic that interests you.",
+      "steps": [
+        { "title": "Install and write your first sentence", "desc": "Download the archive, confirm the version, then compile and run “你好，世界”.", "href": "docs/quickstart/", "label": "Quick start", "time": "5 min" },
+        { "title": "Punctuation grouping", "desc": "Understand how colons, commas, periods, and semicolons determine statement groups.", "href": "docs/spec-04/", "label": "Sentences and statement groups", "time": "8 min" },
+        { "title": "Variables, state, and output", "desc": "Declare, become, add, append, and output — the basic actions of a program.", "href": "docs/spec-05/", "label": "Statements", "time": "10 min" },
+        { "title": "Functions and calls", "desc": "Three function sentence patterns, recursion, multi-argument calls, and result capture in verb-object sentences.", "href": "docs/spec-06/", "label": "Functions and calls", "time": "12 min" },
+        { "title": "Expressions and types", "desc": "Arithmetic, comparison, logic, tables, records, maps, enums, and refinement types.", "href": "docs/spec-08/", "label": "Type system", "time": "18 min" },
+        { "title": "Modules and projects", "desc": "Module namespaces, qualified names, project manifests, dependency constraints, and lock files.", "href": "docs/project/", "label": "Projects and dependencies", "time": "15 min" },
+        { "title": "Three language frontends", "desc": "Write programs in Chinese, English, or Japanese and share one semantics.", "href": "docs/multilang/", "label": "Multilingual frontends", "time": "10 min" },
+        { "title": "Diagnostics and tools", "desc": "Read Y-series and R-series error codes, --json output, and syntax tree JSON.", "href": "docs/diagnostics/", "label": "Diagnostics and JSON", "time": "10 min" },
+        { "title": "Compiler internals", "desc": "How the unified frontend, intermediate representation, optimization pipeline, and native backend work together.", "href": "docs/architecture/", "label": "Compiler architecture", "time": "15 min" },
+        { "title": "AI-native workflows", "desc": "Bring the language, diagnostics, and structured output into model-assisted development.", "href": "docs/ai/", "label": "AI-native guide", "time": "10 min" }
+      ]
+    },
+    "syntax": {
+      "eyebrow": "Core sentence patterns",
+      "title": "Three groups of sentences cover most of Yayan.",
+      "lead": "Each snippet below can be run directly. Notice how punctuation groups sentences, and how parentheses carry type annotations and notes.",
+      "samples": [
+        { "title": "Definition and return", "desc": "A one-sentence function fits on a single line: a name followed by 函数 accepts parameters with their types, and after the comma comes the returned expression. A call can be written as “求五的平方” or in the compact form “五的平方”.", "code": "平方函数接受甲（数值），返回甲乘甲。\n\n输出求五的平方。\n输出五的平方。", "output": "25\n25", "note": "Both calls return the same result" },
+        { "title": "State and loops", "desc": "State is written as complete sentences; “对于从一到五的每一个序” is a counted loop. Periods and commas decide the bounds of the loop body, and indentation is only for reading.", "code": "总和为零。\n对于从一到五的每一个序：\n    总和加上序的平方。\n输出总和。", "output": "55", "note": "1² + 2² + 3² + 4² + 5²" },
+        { "title": "Records and enums", "desc": "Records are defined with “由……组成”, and fields are read with “字段“名称””; equality with an enum case is written “等于枚举：圆”. Type names and field names keep their natural Chinese form.", "code": "形状种类分为圆、矩形。\n点由横（数值）、纵（数值）组成。\n原点（点）为记录：横为零、纵为零。\n输出原点的字段“横”。", "output": "0", "note": "Record literals are grouped with square brackets" }
+      ]
+    },
+    "examples": {
+      "eyebrow": "Example library",
+      "title": "Readable, and runnable.",
+      "lead": "The examples below come from the 示例 directory of the language repository, and every output was verified by actually compiling and running it with the Yayan compiler. Expand any example to see its full source and output.",
+      "outputLabel": "Output",
+      "items": {
+        "你好": { "title": "你好，世界", "desc": "The smallest program: declares text state and prints it with multiple arguments." },
+        "文章体": { "title": "Prose-style loop", "desc": "A while-style loop, a conditional, and state updates — a feel for prose-style punctuation grouping." },
+        "阶乘": { "title": "Factorial of ten", "desc": "Imports the math standard library and prints the factorial of ten in one line." },
+        "斐波那契": { "title": "Fibonacci sequence", "desc": "A doubly recursive function and a while-style loop print the first twenty terms." },
+        "九九表": { "title": "Multiplication table", "desc": "Nested while-style loops aligned with full-width spaces." },
+        "语法总览": { "title": "Syntax overview", "desc": "Functions, increments, conditionals, counted loops, iteration, tables, records, and field access." },
+        "标准库": { "title": "Tour of the standard library", "desc": "Common functions from the three standard library modules: math, text, and tables." },
+        "面向对象": { "title": "Records, enums, and objects", "desc": "Expressing shapes, scaling, and cylinder volume with records, enums, and module functions." },
+        "英文": { "title": "English frontend", "desc": "An English program written with ASCII punctuation and parenthesized calls." },
+        "日文": { "title": "Japanese frontend", "desc": "A Japanese program with particles marking constituents and verbs closing sentences." }
+      }
+    },
+    "resources": {
+      "eyebrow": "Go further",
+      "title": "Four resources to take you to fluency.",
+      "items": [
+        { "title": "Language specification", "desc": "The complete language definition across seventeen chapters plus a syntax quick reference — the most authoritative source.", "href": "docs/spec-01/", "label": "Read the spec", "icon": "book-open" },
+        { "title": "Documentation hub", "desc": "Installation, command line, projects, multilingual frontends, compiler internals, and the AI-native guide.", "href": "docs/", "label": "Browse docs", "icon": "library" },
+        { "title": "Playground", "desc": "Edit and run Yayan programs in your browser, with shareable links and source downloads.", "href": "playground/", "label": "Open playground", "icon": "flask-conical" },
+        { "title": "Yayan Blog", "desc": "In-depth articles on punctuation grammar, precise root frames, the native backend, and AI-native design.", "href": "blog/", "label": "Read the blog", "icon": "pen-line" }
+      ]
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Things you may want to know before you start.",
+      "items": [
+        { "q": "How is Yayan different from an English language with Chinese variable names?", "desc": "Yayan is a complete prose style: keywords, word order, punctuation grouping, comments, type annotations, and the module system are all organized around Chinese, and it has a unified frontend and a self-developed native backend. It is not just variable names switched to Chinese." },
+        { "q": "Do I have to indent?", "desc": "No. Statement groups are determined entirely by colons and periods; indentation and line breaks are only for layout. The specification recommends four spaces per level, but the compiler does not read indentation." },
+        { "q": "Are parentheses annotations, notes, or calls?", "desc": "In Chinese source, parentheses that immediately follow a name and contain a type name are a type annotation; parentheses elsewhere are notes, which the compiler skips. In English and Japanese, parentheses are used for function declarations, parameter lists, and calls." },
+        { "q": "How complex can a program get?", "desc": "Yayan provides 32-bit integers, 64-bit integers, addresses, bytes, numbers, text, tables, records, maps, enums, refinement types, module namespaces, external functions, and memory-mapped I/O — enough for complete command-line programs, tools, and bare-metal experiments." },
+        { "q": "Why is there no space in the example output?", "desc": "Output statements concatenate each argument in order and add no spaces automatically. When a separator is needed, include “ ” or the full-width space “　” as an argument." },
+        { "q": "Can I run the full language in the browser?", "desc": "The site's playground supports a subset of the core Chinese syntax, suited to learning and demos; for the full language, project dependencies, external functions, and bare-metal targets, use the desktop compiler." }
+      ]
+    },
+    "cta": {
+      "title": "Once you've read the ten steps, write a sentence.",
+      "lead": "Tweak an example in the playground, or create a new project and let Yayan compile it straight into a native executable.",
+      "primary": "Open playground",
+      "secondary": "Download & install"
+    }
+  },
+  "docs": {
+    "meta": {
+      "title": "Documentation — The Yayan Language and Toolchain",
+      "description": "Complete Yayan documentation: getting started, projects and dependencies, multilingual frontends, diagnostics and JSON, compiler architecture, runtime, target platforms, the AI-native guide, and seventeen specification chapters."
+    },
+    "hero": {
+      "eyebrow": "Documentation",
+      "title": "From your first sentence to compiler internals.",
+      "lead": "The guides help you install, write programs, and organize projects; the language specification gives authoritative definitions for every syntax and semantics rule. Switch chapters in the sidebar, and search the whole site from the top right.",
+      "search": "Search docs…",
+      "version": "Covers the v0.51 dev build and the v0.50 language specification"
+    },
+    "guidesTitle": "Guides",
+    "guidesDesc": "Topic-based documentation for users, arranged in learning order.",
+    "specTitle": "Language Specification",
+    "specDesc": "The Chinese text is the authoritative version of the specification, 17 chapters in total; every program in the examples runs directly in the compiler.",
+    "specBadge": "Authoritative version",
+    "specRead": "Read chapter",
+    "quickTitle": "Quick links",
+    "quick": [
+      { "title": "Install the compiler", "desc": "Download the archive and verify the version and checksums.", "href": "docs/install/", "icon": "download" },
+      { "title": "Write your first program", "desc": "From compiling to running in five minutes.", "href": "docs/quickstart/", "icon": "rocket" },
+      { "title": "Specification quick reference", "desc": "A syntax cheat sheet and a full chapter of examples.", "href": "docs/spec-13/", "icon": "list-checks" },
+      { "title": "AI-native guide", "desc": "Machine-readable diagnostics, AST JSON, and workflows.", "href": "docs/ai/", "icon": "brain-circuit" }
+    ],
+    "guidesCount": "guides",
+    "specCount": "chapters",
+    "toc": "On this page",
+    "updated": "Updated",
+    "hub": "Docs home"
+  },
+  "community": {
+    "meta": {
+      "title": "Community — Making Mother-Tongue Programming a Standard, Together",
+      "description": "Join the Yayan community: report issues, contribute code and docs, share your work, join discussions, and learn about the code of conduct and ecosystem projects."
+    },
+    "hero": {
+      "eyebrow": "Community",
+      "title": "Writers, compiler engineers, and AI researchers.",
+      "lead": "Yayan evolves in public repositories, from the language specification to the runtime. Whether you write code, write docs, design, or simply have an idea, you can join through any entry point below.",
+      "primary": "Contribute on GitHub",
+      "secondary": "View discussion channels"
+    },
+    "stats": {
+      "title": "Real numbers from the repository",
+      "items": [
+        { "value": "185", "label": "Compiler source files" },
+        { "value": "76", "label": "Test source files" },
+        { "value": "31", "label": "Example programs" },
+        { "value": "7", "label": "Compile targets" }
+      ]
+    },
+    "ways": {
+      "eyebrow": "Ways to contribute",
+      "title": "Six ways to make Yayan better.",
+      "items": [
+        { "title": "Report bugs", "desc": "Open an issue on GitHub with the version, target, minimal reproducing source, and expected versus actual output.", "href": "communicate/", "label": "How to ask", "icon": "circle-alert" },
+        { "title": "Contribute code", "desc": "Improvements to the compiler frontend, native backend, runtime, toolchain, and tests are all welcome; read the specification first.", "href": "https://github.com/hongweifei/yayan", "label": "Visit repository", "icon": "git-pull-request" },
+        { "title": "Improve documentation", "desc": "Fix wording in the specification, add examples, and translate guides so more people can read programs in their mother tongue.", "href": "https://github.com/hongweifei/yayan", "label": "Submit doc improvements", "icon": "book-open" },
+        { "title": "Share your work", "desc": "Tools, teaching examples, and experiments written in Yayan deserve to be seen — show them in the discussions.", "href": "learn/#examples", "label": "Browse examples", "icon": "sparkles" },
+        { "title": "Build the ecosystem", "desc": "Editor syntax support, formatters, tutorials, and courses can all be built on stable diagnostics and AST JSON.", "href": "docs/ai/", "label": "AI & tool interfaces", "icon": "blocks" },
+        { "title": "Support the project", "desc": "Sponsorship keeps documentation localization, community events, and infrastructure running.", "href": "sponsors/", "label": "Learn about sponsorships", "icon": "heart-handshake" }
+      ]
+    },
+    "channels": {
+      "eyebrow": "Community channels",
+      "title": "Find the channel that suits you.",
+      "items": [
+        { "title": "GitHub repository", "desc": "The main home for source, issue tracking, and releases.", "href": "https://github.com/hongweifei/yayan", "label": "hongweifei/yayan", "tag": "Main" },
+        { "title": "Gitee mirror", "desc": "A faster mirror for access from China, kept in sync for source and issue tracking.", "href": "https://gitee.com/hongweifei/ya-language", "label": "hongweifei/ya-language", "tag": "Mirror" },
+        { "title": "Discussions and Q&A", "desc": "Design discussions, usage questions, and sharing work, following the community guidelines below.", "href": "communicate/", "label": "Discussion channel guide", "tag": "Discuss" },
+        { "title": "Releases and updates", "desc": "Follow releases and the technical blog via RSS.", "href": "news/", "label": "News & RSS", "tag": "Subscribe" }
+      ]
+    },
+    "guidelines": {
+      "eyebrow": "Community guidelines",
+      "title": "Professional. Specific. Respectful.",
+      "items": [
+        { "title": "Critique work, not people", "desc": "Criticize code and proposals, not individuals. Questions from new members deserve careful answers too." },
+        { "title": "Speak through minimal reproductions", "desc": "When reporting an issue, include the minimal source, compiler version, target platform, full commands, and actual output." },
+        { "title": "Respect the language facts", "desc": "Ground syntax and semantics discussions in the language specification; when proposing a new feature, explain the motivation, examples, and impact on existing syntax." },
+        { "title": "Keep Chinese clear", "desc": "Write docs and commit messages in standard formal Chinese, avoiding abbreviations and jargon so non-native readers can understand too." },
+        { "title": "No harassment or discrimination", "desc": "Attacks based on personal identity, region, skill level, or manner of expression are not tolerated; maintainers may remove such content." }
+      ]
+    },
+    "ecosystem": {
+      "eyebrow": "Ecosystem overview",
+      "title": "Everything lives in public repositories.",
+      "items": [
+        { "title": "Compiler core", "desc": "Unified frontend, lowerer, intermediate representation, optimization pipeline, and native backend.", "href": "https://github.com/hongweifei/yayan/tree/main/源", "tag": "源" },
+        { "title": "Runtime", "desc": "Memory reclamation, text, containers, numerics, and platform adaptation written in Yayan.", "href": "https://github.com/hongweifei/yayan/tree/main/运行库", "tag": "运行库" },
+        { "title": "Standard library", "desc": "Three importable modules: math, text, and tables.", "href": "https://github.com/hongweifei/yayan/tree/main/标准库", "tag": "标准库" },
+        { "title": "Examples", "desc": "31 complete Yayan programs covering language features.", "href": "https://github.com/hongweifei/yayan/tree/main/示例", "tag": "示例" },
+        { "title": "Language specification", "desc": "The authoritative language definition and grammar snapshots across seventeen chapters.", "href": "https://github.com/hongweifei/yayan/blob/main/文档/语言规范.md", "tag": "文档" },
+        { "title": "Releases and tools", "desc": "Source for the packaging and cross-build tools.", "href": "https://github.com/hongweifei/yayan/tree/main/工具", "tag": "工具" }
+      ]
+    },
+    "cta": {
+      "title": "Write your first Yayan program — or your first suggestion.",
+      "lead": "Every commit in the community brings Chinese programming closer to being an everyday tool.",
+      "primary": "Open discussion channels",
+      "secondary": "View open roles"
+    }
+  },
+  "communicate": {
+    "meta": {
+      "title": "Communication Channels — Questions, Discussions, and Feedback",
+      "description": "Yayan communication guide: where to report issues, how to write a high-quality bug report, the bug template, response expectations, and how to disclose security issues."
+    },
+    "hero": {
+      "eyebrow": "Connect",
+      "title": "State the problem clearly, and answers come faster.",
+      "lead": "Yayan communicates through public issue tracking and repository discussions. Below are the channels, how to ask, the issue template, and response conventions to help your feedback get pinpointed quickly.",
+      "primary": "Open the GitHub repository",
+      "secondary": "View the bug template"
+    },
+    "channels": {
+      "title": "Communication channels",
+      "lead": "All technical discussions stay public and searchable so others can find them later.",
+      "items": [
+        { "name": "GitHub Issues", "desc": "Bug reports, documentation errors, build and installation issues. Please include a minimal reproduction and full commands.", "href": "https://github.com/hongweifei/yayan/issues", "label": "Submit an issue", "tag": "Preferred", "icon": "circle-alert" },
+        { "name": "Gitee Issues", "desc": "A mirrored issue tracker for faster access from China, maintained in sync with GitHub.", "href": "https://gitee.com/hongweifei/ya-language/issues", "label": "Visit the Gitee repository", "tag": "Mirror", "icon": "git-branch" },
+        { "name": "Releases", "desc": "See release notes, archives, and checksum files, and learn what changed in each version.", "href": "news/", "label": "View news and release notes", "tag": "Announcements", "icon": "megaphone" },
+        { "name": "Technical blog", "desc": "Learn about language design trade-offs and the internals of the runtime and backend.", "href": "blog/", "label": "Read the blog", "tag": "In depth", "icon": "pen-line" }
+      ]
+    },
+    "ask": {
+      "eyebrow": "How to ask",
+      "title": "Four things that make an issue easier to solve.",
+      "items": [
+        { "title": "Describe your environment", "desc": "State the Yayan version (雅言 版本), operating system and architecture, and how you installed it — archive or source build." },
+        { "title": "Give a minimal reproduction", "desc": "Remove unrelated code, keeping only the shortest source file and full command that trigger the problem." },
+        { "title": "State expected and actual behavior", "desc": "Paste the actual output or full error message, including the Y-series/R-series code, file, line, and column." },
+        { "title": "Search before asking", "desc": "Check the language specification, documentation, and existing issues to avoid duplicates; add follow-up details in the same thread." }
+      ]
+    },
+    "template": {
+      "title": "Bug report template",
+      "desc": "Copy the template below and fill in your environment and reproducing code.",
+      "code": "## 环境\n- 雅言版本：0.51 开发版（或 0.50 稳定发布）\n- 操作系统与架构：Windows 11 x86_64\n- 获取方式：官网安装包 / 源码构建\n\n## 复现\n```雅言\n平方函数接受甲（数值），返回甲乘甲。\n输出求五的平方。\n```\n\n## 执行命令\n```sh\n.\\雅言.exe 编译 .\\复现.雅 -o .\\复现.exe\n.\\复现.exe\n```\n\n## 期望输出\n25\n\n## 实际输出\n错误码、完整消息或输出内容"
+    },
+    "response": {
+      "title": "Response and handling",
+      "items": [
+        { "title": "Issue confirmation", "desc": "Bugs with complete reproductions are usually labeled first and then reproduced locally or in CI." },
+        { "title": "Fixes and tests", "desc": "Fixes come with corresponding test cases; changes touching syntax must update the language specification and snapshots at the same time." },
+        { "title": "Release notes", "desc": "User-facing changes are written up in release notes and on the technical blog." }
+      ]
+    },
+    "security": {
+      "title": "Security disclosure",
+      "desc": "If you find an issue that may affect user security, please do not disclose details publicly; report it privately through Security Advisories on the GitHub repository, explaining the scope of impact and steps to reproduce.",
+      "link": "Open Security Advisories"
+    },
+    "cta": {
+      "title": "No account yet?",
+      "lead": "You can also read the docs and run the examples first to see whether your question is already answered.",
+      "primary": "Read the documentation",
+      "secondary": "Browse the community"
+    }
+  },
+  "team": {
+    "meta": {
+      "title": "Team — The People Building Yayan",
+      "description": "Meet the Yayan project's founder and working groups: frontend and types, native backend, runtime, developer experience, and docs and community."
+    },
+    "hero": {
+      "eyebrow": "Team",
+      "title": "Small, focused, and open.",
+      "lead": "Yayan's day-to-day maintenance is carried forward by the founder and five working groups. Each group's responsibilities, outputs, and ways of working are public, making it easy for contributors to find an entry point.",
+      "primary": "View open roles",
+      "secondary": "Join the community"
+    },
+    "founder": {
+      "tag": "Founder · Maintainer",
+      "name": "hongweifei",
+      "role": "Language design, compiler, and runtime",
+      "bio": "Initiated and continues to maintain the Yayan language, compiler, runtime, and toolchain, and is responsible for the language specification and releases. All design and code are discussed and evolved in public repositories.",
+      "link": "Follow on GitHub",
+      "repo": "View commit history"
+    },
+    "groups": {
+      "eyebrow": "Working groups",
+      "title": "Five areas, one common thread.",
+      "lead": "From a line of source to machine code, every stage has clear ownership and review.",
+      "items": [
+        { "name": "Frontend & Types Group", "en": "Frontend & Types", "desc": "Language packs, lexing and parsing, dialect sentence patterns, symbol tables, type checking, and refinement types.", "tags": ["Lexing", "AST", "Type checking"] },
+        { "name": "Native Backend Group", "en": "Native Backend", "desc": "x86_64 and AArch64 backends, instruction selection, register allocation, image material, and PE/ELF/Mach-O writers.", "tags": ["x86_64", "AArch64", "Format writers"] },
+        { "name": "Runtime Group", "en": "Runtime", "desc": "Boxed values, block allocation, precise root frames, mark-sweep, text and containers, numeric algorithms, and platform adaptation.", "tags": ["Root frames", "GC", "Platform adaptation"] },
+        { "name": "Developer Experience Group", "en": "Developer Experience", "desc": "Command line, project builds, caching, diagnostics and JSON, AST output, packaging tools, and the playground.", "tags": ["CLI", "Diagnostics", "Playground"] },
+        { "name": "Docs & Community Group", "en": "Docs & Community", "desc": "Language specification, guides, tutorials, translations, the example library, the website, and community guidelines.", "tags": ["Specification", "Localization", "Community"] }
+      ]
+    },
+    "how": {
+      "eyebrow": "How we work",
+      "title": "Open, reviewable, reproducible.",
+      "items": [
+        { "title": "Specification first", "desc": "Changes to syntax or semantics start with an update to the language specification and its rationale, then the compiler and tests." },
+        { "title": "Guarded by tests", "desc": "Changes to the frontend, runtime, and backend must pass the corresponding tests, and bug fixes come with reproducing cases." },
+        { "title": "Small commits", "desc": "Each commit focuses on one thing, and its message explains the change and why, making review and bisecting easy." },
+        { "title": "Public discussion", "desc": "Design and roadmaps are discussed in public repositories, and important decisions are recorded in the specification or release notes." }
+      ]
+    },
+    "cta": {
+      "title": "We're looking for people like you.",
+      "lead": "Roles are open in compiler, runtime, toolchain, documentation, and community work — and self-nominations are welcome.",
+      "primary": "View open roles",
+      "secondary": "Sponsor Yayan"
+    }
+  },
+  "jobs": {
+    "meta": {
+      "title": "Careers — Join Yayan",
+      "description": "Open roles at Yayan: compiler frontend, native backend, runtime and GC, developer tools, and docs and community. Remote collaboration, open applications."
+    },
+    "hero": {
+      "eyebrow": "Careers",
+      "title": "Join us in writing Chinese into the machine.",
+      "lead": "Yayan is growing from a fully designed language into an everyday tool. We are looking for people ready to invest long-term in the compiler, runtime, toolchain, and community.",
+      "note": "Location: remote-first · Full-time, part-time, and long-term contributors welcome",
+      "primary": "View open roles",
+      "secondary": "Meet the team"
+    },
+    "why": {
+      "eyebrow": "Why join",
+      "title": "Build a language people will use in earnest.",
+      "items": [
+        { "title": "A self-developed stack from zero to one", "desc": "The frontend, intermediate representation, optimizer, register allocator, native backend, runtime, and standard library are all designed and built in-house, so you can touch the entire pipeline." },
+        { "title": "Your code has a definite impact", "desc": "A small team and short decision chains mean every change goes straight into the language specification, compiler, and release archive." },
+        { "title": "Language design for the age of AI", "desc": "Stable diagnostics, JSON output, AST normalization, and natural-language frontends are all new problems still taking shape." },
+        { "title": "Remote and open collaboration", "desc": "Docs, discussions, and decisions are public, working hours are flexible, and we value deep work and clear written communication." }
+      ]
+    },
+    "roles": {
+      "eyebrow": "Open roles",
+      "title": "Find your place.",
+      "lead": "No exact match? Send an open application with your area of interest and your work.",
+      "items": [
+        {
+          "id": "frontend",
+          "title": "Compiler Frontend Engineer",
+          "team": "Frontend & Types Group",
+          "type": "Full-time / Remote",
+          "summary": "Own the unified frontend, dialect sentence patterns, type checking, and refinement types, keeping the three language frontends on one reliable semantics.",
+          "responsibilities": ["Design and implement lexing, parsing, and type-checking rules", "Maintain the corresponding specification chapters and conformance snapshots", "Improve diagnostic codes, line and column locations, and JSON output"],
+          "requirements": ["Familiar with the lexer, parser, or type checker of at least one compiler", "Solid grounding in type systems and programming languages", "Able to write design and specification documents in clear, formal Chinese"]
+        },
+        {
+          "id": "backend",
+          "title": "Native Backend Engineer",
+          "team": "Native Backend Group",
+          "type": "Full-time / Remote",
+          "summary": "Own the x86_64/AArch64 architecture backends, register allocation, instruction selection, and the PE32+/ELF64/Mach-O 64 writers.",
+          "responsibilities": ["Improve register allocation, liveness analysis, and optimization passes", "Implement and maintain object file formats and platform ABIs", "Improve bare-metal images and cross-architecture validation"],
+          "requirements": ["Familiar with x86_64 or AArch64 machine code and ABIs", "Understand linking, relocation, and executable file formats", "Experience with compiler backends or assembly optimization is a plus"]
+        },
+        {
+          "id": "runtime",
+          "title": "Runtime and Garbage Collection Engineer",
+          "team": "Runtime Group",
+          "type": "Full-time / Remote",
+          "summary": "Own precise root frames, mark-sweep, value representation, text and container implementations, and platform adaptation for Windows/Linux/macOS/bare metal.",
+          "responsibilities": ["Maintain root frames, root plans, and safepoint reclamation", "Improve maps, text, numeric algorithms, and the allocator", "Fill gaps in tests for cross-platform and bare-metal behavior differences"],
+          "requirements": ["Understand memory management, GC, or manual memory management mechanisms", "Willing to read and write Yayan runtime source", "Familiar with systems programming and debugging tools"]
+        },
+        {
+          "id": "dx",
+          "title": "Developer Tools Engineer",
+          "team": "Developer Experience Group",
+          "type": "Full-time / Remote",
+          "summary": "Own the command line, project cache, JSON diagnostics, AST output, editor support, and the website playground.",
+          "responsibilities": ["Improve the CLI experience, error messages, and JSON interfaces", "Build editor syntax support and debugging tools", "Maintain the website, playground, and search experience"],
+          "requirements": ["Familiar with tool development in TypeScript or D", "Care about developer experience and details", "Able to independently deliver a tool project from design to launch"]
+        },
+        {
+          "id": "docs",
+          "title": "Technical Writer",
+          "team": "Docs & Community Group",
+          "type": "Full-time / Part-time / Remote",
+          "summary": "Own the Chinese language specification, guides, English and Japanese documentation, and the ongoing improvement of the example library and tutorials.",
+          "responsibilities": ["Write and maintain the specification, guides, and release notes", "Proofread examples against real compiler output", "Drive localization of English and Japanese documentation"],
+          "requirements": ["Excellent Chinese technical writing skills", "Able to understand compiler behavior and verify it by actually running it", "Fluency in reading and writing English or Japanese is a plus"]
+        },
+        {
+          "id": "community",
+          "title": "Community and Ecosystem Manager",
+          "team": "Docs & Community Group",
+          "type": "Full-time / Remote",
+          "summary": "Own community operations, contributor support, ecosystem partnerships, and online and offline events.",
+          "responsibilities": ["Maintain communication channels and community guidelines", "Support external projects, tutorials, and courses", "Organize release notes and community events"],
+          "requirements": ["Experience in open-source or developer communities", "Clear communication and an organized working style", "Understand programming languages and developer tools"]
+        }
+      ],
+      "responsibilitiesLabel": "What you'll do",
+      "requirementsLabel": "What we're looking for",
+      "apply": "Apply for this role"
+    },
+    "process": {
+      "eyebrow": "Hiring process",
+      "title": "Four steps to get to know each other.",
+      "steps": [
+        { "title": "Apply", "desc": "Send an open application through GitHub with your area, experience, and any public work or code." },
+        { "title": "Background conversation", "desc": "A roughly 45-minute online chat about your experience, interests, and how you understand Yayan." },
+        { "title": "Practical task", "desc": "A small, real task related to the role — fixing an issue or writing a doc, for example — paid at normal rates." },
+        { "title": "Mutual fit", "desc": "Talk with the team about how we work and our goals; if both sides agree, collaboration begins." }
+      ]
+    },
+    "benefits": {
+      "title": "What we offer",
+      "items": ["Remote-first with flexible hours", "Competitive compensation and incentives for long-term contributors", "Equipment and learning budget", "One in-person team gathering each year (when conditions allow)", "Direct involvement in language design and release decisions"]
+    },
+    "apply": {
+      "title": "How to apply",
+      "lead": "Applications are currently accepted through the public GitHub repository. Open an issue whose title starts with [申请], stating the role, your time zone, relevant experience, and links to your work. We will reply within a week of receiving it.",
+      "primary": "Apply on GitHub",
+      "secondary": "Meet the team",
+      "note": "Yayan is an equal-opportunity project and does not discriminate on the basis of gender, region, education, age, or physical condition."
+    }
+  },
+  "sponsors": {
+    "meta": {
+      "title": "Sponsor Yayan — Support Chinese Programming Infrastructure",
+      "description": "Sponsor the Yayan project: support the long-term maintenance of the language specification, compiler, runtime, documentation localization, and community infrastructure."
+    },
+    "hero": {
+      "eyebrow": "Sponsorship",
+      "title": "Take mother-tongue programming further.",
+      "lead": "Yayan is sustained by continuous maintenance in public repositories. Sponsorships go toward infrastructure, documentation localization, community operations, and developer experience, so the language and toolchain can evolve steadily over the long term.",
+      "primary": "Sponsor via GitHub Sponsors",
+      "secondary": "Corporate partnerships"
+    },
+    "why": {
+      "eyebrow": "Why sponsor",
+      "title": "You're supporting more than a language.",
+      "items": [
+        { "title": "Long-term specification maintenance", "desc": "The specification needs ongoing proofreading, example verification, and conformance snapshots; sponsorship lets maintainers commit steady time to it." },
+        { "title": "Trilingual docs and localization", "desc": "Guides, specification annotations, and teaching examples in Chinese, English, and Japanese all need professional writing and localization." },
+        { "title": "Cross-platform validation", "desc": "Windows, Linux, macOS, and bare-metal targets need real devices and CI resources for testing." },
+        { "title": "Open infrastructure", "desc": "The website, search, playground, release packaging, and community events all depend on stable infrastructure." }
+      ]
+    },
+    "tiers": {
+      "eyebrow": "Sponsorship tiers",
+      "title": "Choose the way that fits you.",
+      "lead": "Individuals, teams, and companies can all sponsor. All tiers are processed through GitHub Sponsors and can be changed or canceled at any time.",
+      "items": [
+        { "name": "Individual Supporter", "price": "¥30", "period": "per month", "desc": "For individual developers who use Yayan and want the project to keep improving.", "features": ["Supports ongoing language and documentation maintenance", "Name listed as a sponsor (optional)", "Community progress updates"], "cta": "Become a supporter", "featured": false },
+        { "name": "Team Sponsor", "price": "¥300", "period": "per month", "desc": "For teams using Yayan in internal tools, teaching, or products.", "features": ["Everything in Individual Supporter", "Team name and link displayed", "Priority on monthly issue feedback", "Acknowledgement in release notes"], "cta": "Sponsor as a team", "featured": true },
+        { "name": "Corporate Sponsor", "price": "Custom", "period": "Annual partnership", "desc": "For companies that want to engage deeply with language direction, ecosystem building, or talent partnerships.", "features": ["Everything in Team Sponsor", "Corporate partner placement on the website", "Technical exchange and tailored support", "Joint ecosystem events and content"], "cta": "Contact for partnerships", "featured": false }
+      ]
+    },
+    "funds": {
+      "eyebrow": "Where funds go",
+      "title": "Where every sponsorship goes.",
+      "items": [
+        { "label": "Docs and localization", "percent": 30, "desc": "Specification, guides, trilingual translation, and example proofreading" },
+        { "label": "Infrastructure and domains", "percent": 25, "desc": "Website, builds, CI, and release hosting" },
+        { "label": "Community and events", "percent": 20, "desc": "Contributor support, online and offline exchange, and teaching materials" },
+        { "label": "Hardware and cross-platform testing", "percent": 15, "desc": "Real test devices across architectures and operating systems" },
+        { "label": "Reserve", "percent": 10, "desc": "Unexpected expenses and long-term maintenance" }
+      ]
+    },
+    "faq": {
+      "title": "Sponsorship FAQ",
+      "items": [
+        { "q": "How are sponsorship funds used?", "desc": "Mainly for documentation localization, infrastructure, community operations, cross-platform testing, and a reserve. A brief annual review of how funds were used is published on the blog and in the news." },
+        { "q": "Can I designate how my sponsorship is used?", "desc": "Yes. Corporate sponsors can agree on a specific area during partnership discussions, such as documentation localization or cross-platform testing." },
+        { "q": "Are invoices or contracts available?", "desc": "Annual corporate partnerships can negotiate contracts and payment arrangements; please state your country or region and requirements in your partnership inquiry." },
+        { "q": "Does sponsorship influence language design?", "desc": "Language design still follows the public specification, technical review, and community consensus. Sponsors get communication and feedback channels, but do not buy technical decision-making power." },
+        { "q": "How do I cancel a sponsorship?", "desc": "Adjust your tier or cancel at any time through GitHub Sponsors subscription management; charges already incurred are handled under the platform's rules." }
+      ]
+    },
+    "cta": {
+      "title": "Become a Yayan supporter.",
+      "lead": "Individual support starts at one tier per month; for corporate partnerships, feel free to get in touch directly.",
+      "primary": "Open GitHub Sponsors",
+      "secondary": "Meet the team"
+    }
+  }
+}

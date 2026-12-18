@@ -1,0 +1,167 @@
+---
+import { SITE, LANGS, LANG_META, localizePath, PRIMARY_NAV, MORE_NAV } from '../data/site';
+import type { Lang } from '../data/site';
+import { getCommon, text } from '../i18n';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  section: string;
+  currentPath: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
+}
+
+const { lang, section, currentPath, alternatePaths = {} } = Astro.props;
+const c = getCommon(lang);
+const home = localizePath(lang, '/');
+const announceDismissedKey = `yayan-announcement-${SITE.version}-${SITE.devVersion}`;
+
+const localized = (path: string) => localizePath(lang, path);
+const langHref = (target: Lang) => alternatePaths[target] ?? localizePath(target, currentPath);
+
+const isActive = (key: string) => section === key || (key !== 'about' && section.startsWith(key));
+const moreKeys = MORE_NAV.map((item) => item.key);
+const moreActive = moreKeys.includes(section);
+---
+
+<a class="skip-link" href="#main">{c.nav.skip}</a>
+<header class="site-header" data-header>
+  <div class="announcement" data-announcement data-key={announceDismissedKey}>
+    <div class="container-wide announcement-inner">
+      <a class="announcement-link" href={localized('news/roadmap-0-51/')}>
+        <span class="announcement-badge">{c.announcement.badge} {SITE.devVersion}</span>
+        <span class="announcement-text">{c.announcement.text}</span>
+        <Icon name="arrow-right" size={14} class="icon-shift" />
+      </a>
+      <button type="button" class="announcement-close" data-announcement-close aria-label={c.announcement.dismiss}>
+        <Icon name="x" size={14} />
+      </button>
+    </div>
+  </div>
+
+  <div class="header-inner container-wide">
+    <a class="brand" href={home} aria-label={`${SITE.name} ${SITE.latin}`}>
+      <Logo size={36} />
+    </a>
+
+    <nav class="primary-nav" aria-label={lang === 'zh' ? '主导航' : lang === 'ja' ? 'メインナビゲーション' : 'Primary navigation'}>
+      {PRIMARY_NAV.map((item) => (
+        <a
+          class:list={['nav-link', { 'is-active': isActive(item.key) }]}
+          href={localized(item.path)}
+          aria-current={isActive(item.key) ? 'page' : undefined}
+        >
+          {text(c, `nav.${item.key}`)}
+        </a>
+      ))}
+      <div class="nav-dropdown" data-dropdown>
+        <button
+          type="button"
+          class:list={['nav-link nav-more', { 'is-active': moreActive }]}
+          data-dropdown-toggle
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          {c.nav.more}
+          <Icon name="chevron-down" size={14} class="dropdown-caret" />
+        </button>
+        <div class="dropdown-panel" data-dropdown-panel>
+          {MORE_NAV.map((item) => (
+            <a
+              class:list={['dropdown-link', { 'is-active': section === item.key }]}
+              href={localized(item.path)}
+            >
+              <span>{text(c, `nav.${item.key}`)}</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="search-trigger" data-search-open aria-label={c.search.open}>
+        <Icon name="search" size={16} />
+        <span class="search-trigger-label">{c.search.open}</span>
+        <span class="search-trigger-kbd"><span class="kbd">Ctrl</span><span class="kbd">K</span></span>
+      </button>
+
+      <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label={c.theme.toggle} title={c.theme.toggle}>
+        <Icon name="sun" size={18} class="theme-icon theme-icon-sun" />
+        <Icon name="moon" size={18} class="theme-icon theme-icon-moon" />
+      </button>
+
+      <div class="lang-switch nav-dropdown" data-dropdown>
+        <button type="button" class="lang-button" data-dropdown-toggle aria-expanded="false" aria-haspopup="true" aria-label={c.lang.switch}>
+          <Icon name="globe" size={16} />
+          <span>{LANG_META[lang].short}</span>
+          <Icon name="chevron-down" size={13} class="dropdown-caret" />
+        </button>
+        <div class="dropdown-panel dropdown-panel--lang" data-dropdown-panel>
+          {LANGS.map((code) => (
+            <a
+              class:list={['dropdown-link lang-link', { 'is-active': code === lang }]}
+              href={langHref(code)}
+              hreflang={code === 'zh' ? 'zh-CN' : code}
+              lang={code === 'zh' ? 'zh-CN' : code}
+            >
+              <span>{LANG_META[code].label}</span>
+              {code === lang && <Icon name="check" size={14} />}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a class="icon-button header-github" href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <Icon name="brand:github" size={17} />
+      </a>
+
+      <button
+        type="button"
+        class="icon-button menu-toggle"
+        data-menu-toggle
+        aria-label={c.nav.menu}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" size={21} class="menu-icon-open" />
+        <Icon name="x" size={21} class="menu-icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="mobile-nav container-wide" aria-label="Mobile">
+      {PRIMARY_NAV.map((item) => (
+        <a
+          class:list={['mobile-link', { 'is-active': isActive(item.key) }]}
+          href={localized(item.path)}
+        >
+          <span>{text(c, `nav.${item.key}`)}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      ))}
+      <div class="mobile-more">
+        <p class="mobile-more-label">{c.nav.more}</p>
+        <div class="mobile-more-grid">
+          {MORE_NAV.map((item) => (
+            <a class:list={['mobile-chip', { 'is-active': section === item.key }]} href={localized(item.path)}>
+              {text(c, `nav.${item.key}`)}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="mobile-langs">
+        {LANGS.map((code) => (
+          <a class:list={['mobile-lang', { 'is-active': code === lang }]} href={langHref(code)} hreflang={code === 'zh' ? 'zh-CN' : code}>
+            {LANG_META[code].label}
+          </a>
+        ))}
+      </div>
+      <a class="mobile-github btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">
+        <Icon name="brand:github" size={16} /> {c.actions.github}
+      </a>
+    </nav>
+  </div>
+</header>
