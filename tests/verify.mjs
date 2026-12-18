@@ -96,7 +96,7 @@ for (const route of ['/', '/download/', '/learn/', '/playground/', '/docs/', '/a
   await page.click('[data-search-open]');
   await page.waitForSelector('[data-search-dialog][open]');
   await page.fill('[data-search-input]', '原生');
-  await page.waitForTimeout(1600);
+  await page.waitForSelector('.search-result', { timeout: 15000 }).catch(() => {});
   const results = await page.locator('.search-result').count();
   if (results === 0) failures.push('搜索“原生”没有结果');
   await page.screenshot({ path: '.cache/search.png' });
