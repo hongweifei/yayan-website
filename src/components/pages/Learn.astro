@@ -32,6 +32,7 @@ const OUTPUTS: Record<string, string> = {
   日文: '6\n9',
 };
 
+const EXAMPLE_ORDER = ['你好', '文章体', '阶乘', '斐波那契', '九九表', '语法总览', '标准库', '面向对象', '英文', '日文'];
 const examples = (content.examples as any[])
   .filter((example) => l.examples.items[example.name])
   .map((example) => ({
@@ -39,7 +40,8 @@ const examples = (content.examples as any[])
     info: l.examples.items[example.name],
     output: OUTPUTS[example.name] || '',
     html: highlightBlock(example.code, '雅言'),
-  }));
+  }))
+  .sort((a, b) => EXAMPLE_ORDER.indexOf(a.name) - EXAMPLE_ORDER.indexOf(b.name));
 
 const sampleCode = l.syntax.samples.map((sample: any) => ({
   ...sample,
@@ -127,7 +129,7 @@ const pathStats = l.hero.stats.map((value: string, index: number) => value.repla
       </div>
       <div class="example-grid">
         {examples.map((example: any, index: number) => (
-          <details class="example-card reveal" style={`--reveal-delay:${(index % 2) * 60}ms`}>
+          <details class="example-card reveal" name="learn-examples" open={index === 0} style={`--reveal-delay:${(index % 2) * 60}ms`}>
             <summary>
               <span class="example-card-num">{String(index + 1).padStart(2, '0')}</span>
               <span class="example-card-head">
