@@ -1,6 +1,6 @@
 ---
-title: "Yayan 0.51 development build released: the 用 preposition, result capture, and memory built-ins"
-summary: "Yayan 0.51 development build adds 用 as an alternative preposition in instrumental sentences, lets verb-object sentences capture their result with 记作, and introduces three built-ins for text addresses and memory values. Syntax stays backwards compatible."
+title: "Yayan 0.50 released: the 用 preposition, result capture, and memory built-ins"
+summary: "Yayan 0.50 adds 用 as an alternative preposition in instrumental sentences, lets verb-object sentences capture their result with 记作, and introduces three built-ins for text addresses and memory values. Syntax stays backwards compatible."
 date: 2026-12-16
 category: release
 tags: ["Release", "0.50"]
@@ -9,7 +9,7 @@ cover: release
 featured: false
 ---
 
-Yayan 0.51 development build shipped on December 16 (commit `d631ff9`). The release focuses on three everyday places: a more natural preposition in instrumental sentences, a way to keep the result of verb-object sentences, and three low-level built-ins for text and memory.
+Yayan 0.50 shipped on December 16 (commit `d631ff9`). The release focuses on three everyday places: a more natural preposition in instrumental sentences, a way to keep the result of verb-object sentences, and three low-level built-ins for text and memory.
 
 ## 用 is equivalent to 以
 

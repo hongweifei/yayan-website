@@ -174,6 +174,13 @@ function loadCollection(section) {
       if (!data.title) throw new Error(`缺少 title：${section}/${lang}/${file}`);
       if (!data.date) throw new Error(`缺少 date：${section}/${lang}/${file}`);
       if (!data.summary) throw new Error(`缺少 summary：${section}/${lang}/${file}`);
+      const versionSlug = slug.match(/^release-(\d+)-(\d+)$/);
+      if (section === 'news' && versionSlug) {
+        const expected = `${versionSlug[1]}.${versionSlug[2]}`;
+        if (!String(data.title).includes(expected)) {
+          throw new Error(`发布稿标题版本与文件名不一致：${section}/${lang}/${file} 应包含 ${expected}`);
+        }
+      }
       const { html, headings } = renderMarkdown(body);
       byLang[lang].push({
         slug,
