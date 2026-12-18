@@ -1,13 +1,16 @@
 /* 实验场：三栏工作台、编辑器高亮、输出控制台。 */
-.playground-page .page-hero { padding-bottom: 26px; }
-.playground-shell { padding-bottom: 64px; }
-.pg-app { display: grid; grid-template-columns: 236px minmax(0, 1fr) 380px; gap: 14px; height: calc(100vh - var(--header-h) - 230px); min-height: 560px; max-height: 820px; }
+.playground-page .page-hero { padding: 34px 0 20px; }
+.playground-page .page-hero-title { font-size: clamp(28px, 3vw, 38px); }
+.playground-page .page-hero-desc { margin-top: 8px; max-width: 720px; font-size: 14.5px; line-height: 1.7; }
+.playground-page .page-hero-extra { margin-top: 14px; }
+.playground-shell { padding-bottom: 48px; }
+.pg-app { display: grid; grid-template-columns: 248px minmax(0, 1fr) 360px; gap: 14px; height: calc(100vh - 430px); min-height: 430px; max-height: 680px; }
 .pg-sidebar, .pg-editor, .pg-output-panel { min-height: 0; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
 .pg-sidebar { display: flex; flex-direction: column; }
 .pg-sidebar-head { padding: 16px 16px 10px; border-bottom: 1px solid var(--line); }
 .pg-sidebar-head p { margin-top: 7px; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
-.pg-examples { flex: 1; overflow-y: auto; padding: 8px; }
-.pg-example { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 9px; text-align: left; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
+.pg-examples { flex: 1; overflow-y: auto; padding: 8px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--line-strong) 65%, transparent) transparent; }
+.pg-example { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 11px 12px; border: 1px solid transparent; border-radius: 9px; text-align: left; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
 .pg-example:hover { background: var(--surface-2); }
 .pg-example.is-active { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); background: var(--accent-soft); }
 .pg-example-cat { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
@@ -26,7 +29,7 @@
 .pg-status[data-state='error'] .pg-status-dot { background: var(--tok-k); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tok-k) 20%, transparent); }
 .pg-status[data-state='error'] { color: var(--tok-k); }
 .pg-editor-shell { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-.pg-highlight, .pg-input { position: absolute; inset: 0; margin: 0; padding: 16px 18px 16px 62px; border: 0; font-family: var(--font-mono); font-size: 13px; line-height: 1.85; tab-size: 4; white-space: pre; overflow: auto; overscroll-behavior: contain; }
+.pg-highlight, .pg-input { position: absolute; inset: 0; margin: 0; padding: 18px 20px 18px 64px; border: 0; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.9; tab-size: 4; white-space: pre; overflow: auto; overscroll-behavior: contain; }
 .pg-highlight { pointer-events: none; color: var(--code-text); background: transparent; scrollbar-width: none; }
 .pg-highlight::-webkit-scrollbar { display: none; }
 .pg-highlight code { display: block; min-width: max-content; }
@@ -46,7 +49,7 @@
 .pg-output-panel { display: flex; flex-direction: column; background: var(--surface); }
 .pg-output-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 55%, transparent); flex: none; }
 .pg-output-title { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.pg-output { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; background: #10100d; color: #e6dfd0; }
+.pg-output { flex: 1; min-height: 0; overflow: auto; padding: 16px 18px; font-family: var(--font-mono); font-size: 13px; line-height: 1.85; background: #10100d; color: #e6dfd0; }
 .pg-output-empty { color: #7d7668; font-family: var(--font-sans); font-size: 12.5px; line-height: 1.7; }
 .pg-out-line { display: flex; gap: 10px; align-items: baseline; white-space: pre-wrap; word-break: break-word; }
 .pg-out-no { flex: none; width: 22px; text-align: right; color: #5d584e; font-size: 10px; user-select: none; }
@@ -58,6 +61,6 @@
 .pg-output-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; padding: 6px 14px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--faint); flex: none; }
 .pg-meta { color: var(--jade); }
 .pg-run-note { font-family: var(--font-mono); }
-@media (max-width: 1280px) { .pg-app { grid-template-columns: 210px minmax(0, 1fr) 330px; } }
+@media (max-width: 1280px) { .pg-app { grid-template-columns: 232px minmax(0, 1fr) 340px; } }
 @media (max-width: 1080px) { .pg-app { grid-template-columns: 1fr; height: auto; max-height: none; } .pg-sidebar { display: none; } .pg-editor { min-height: 560px; } .pg-output-panel { min-height: 300px; } }
 @media (max-width: 640px) { .pg-editor { min-height: 480px; } .pg-highlight, .pg-input { padding-left: 50px; font-size: 12px; } .pg-toolbar { align-items: flex-start; } .pg-toolbar-right { width: 100%; justify-content: flex-end; } .pg-shortcut { display: none; } }

@@ -166,6 +166,12 @@ function tokenizeYayanZhLine(line, dialect) {
       continue;
     }
 
+    if (isPunct(ch)) {
+      out += token('p', ch);
+      i += 1;
+      continue;
+    }
+
     // 多字关键字与类型，最长优先。
     let matched = false;
     for (let len = Math.min(maxKeyword, line.length - i); len >= 1; len -= 1) {

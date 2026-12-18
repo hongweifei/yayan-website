@@ -76,10 +76,9 @@ if (root) {
     fileName.textContent = example.file;
     renderHighlight();
     renderList();
-    resetOutput();
-    setStatus('ready', labels.statusReady);
-    meta.textContent = labels.verified;
     textarea.scrollTop = 0;
+    meta.textContent = labels.verified;
+    run();
   }
 
   function resetOutput() {
